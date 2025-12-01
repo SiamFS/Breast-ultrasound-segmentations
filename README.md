@@ -94,10 +94,6 @@ Before running any commands, you must place the downloaded files in the correct 
 - **Extract and place the dataset in:** `Dataset_BUSI_with_GT/` (in the root directory of this project)
 - The folder should contain subfolders: `benign/`, `malignant/`, `normal/`
 
-**Model Location:**
-- Download the pre-trained model from: [Google Drive Link](https://drive.google.com/file/d/1qBA3834GsQeYD6fc1ZL-u0XotzZnOEWQ/view?usp=sharing)
-- **Place the model file at:** `models/best_model.pth`
-
 **Example Project Structure After Setup:**
 ```
 breast-ultrasound-segmentations/
