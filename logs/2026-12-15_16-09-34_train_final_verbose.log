@@ -1,0 +1,1656 @@
+2026-12-15 16:09:34,514 | INFO | Log file: logs\2026-12-15_16-09-34_train_final.log
+2026-12-15 16:09:34,514 | INFO | Verbose log file: logs\2026-12-15_16-09-34_train_final_verbose.log
+2026-12-15 16:09:36,496 | INFO | ==================================================
+2026-12-15 16:09:36,496 | INFO | TRAINING STARTED
+2026-12-15 16:09:36,496 | INFO | ==================================================
+2026-12-15 16:09:36,496 | INFO | Using device: cuda
+2026-12-15 16:09:36,496 | DEBUG | PyTorch: 2.15.0+cu132
+2026-12-15 16:09:36,496 | INFO | GPU: NVIDIA GeForce RTX 4070 (12.0 GB)
+2026-12-15 16:09:36,496 | DEBUG | CUDA: 13.2
+2026-12-15 16:09:36,496 | DEBUG | SETTINGS
+2026-12-15 16:09:36,498 | DEBUG |   dataset_path: Dataset_BUSI_with_GT
+2026-12-15 16:09:36,498 | DEBUG |   processed_dir: Dataset_BUSI_with_GT/processed
+2026-12-15 16:09:36,498 | DEBUG |   splits_file: data/splits.csv
+2026-12-15 16:09:36,498 | DEBUG |   published_duplicates: data/published_duplicates.csv
+2026-12-15 16:09:36,498 | DEBUG |   published_exclusions: data/published_exclusions.csv
+2026-12-15 16:09:36,498 | DEBUG |   image_size: 256
+2026-12-15 16:09:36,498 | DEBUG |   split_seed: 42
+2026-12-15 16:09:36,498 | DEBUG |   run_name: final
+2026-12-15 16:09:36,498 | DEBUG |   epochs: 100
+2026-12-15 16:09:36,498 | DEBUG |   patience: 30
+2026-12-15 16:09:36,498 | DEBUG |   batch_size: 16
+2026-12-15 16:09:36,498 | DEBUG |   lr: 0.001
+2026-12-15 16:09:36,498 | DEBUG |   weight_decay: 0.01
+2026-12-15 16:09:36,498 | DEBUG |   warmup_epochs: 3
+2026-12-15 16:09:36,498 | DEBUG |   cls_weight: 0.5
+2026-12-15 16:09:36,498 | DEBUG |   ema_decay: 0.99
+2026-12-15 16:09:36,498 | DEBUG |   fold: 0
+2026-12-15 16:09:36,498 | DEBUG |   seed: 42
+2026-12-15 16:09:36,498 | DEBUG |   augment: True
+2026-12-15 16:09:36,498 | DEBUG |   strong_augment: True
+2026-12-15 16:09:36,498 | DEBUG |   stretch: 0.0
+2026-12-15 16:09:36,498 | DEBUG |   device: auto
+2026-12-15 16:09:36,498 | DEBUG |   amp: True
+2026-12-15 16:09:36,498 | INFO | Training images: 467, validation images: 113
+2026-12-15 16:09:36,498 | DEBUG |   Training classes: {'benign': 277, 'malignant': 123, 'normal': 67}
+2026-12-15 16:09:36,499 | DEBUG |   Validation classes: {'benign': 64, 'malignant': 32, 'normal': 17}
+2026-12-15 16:09:36,499 | DEBUG |   Class weights: {'normal': 1.679, 'benign': 0.406, 'malignant': 0.915}
+2026-12-15 16:09:36,499 | INFO | Parameters: 31,699,268
+2026-12-15 16:09:36,499 | DEBUG | Model:
+MultiTaskUNet(
+  (enc1): ConvBlock(
+    (conv): Sequential(
+      (0): Conv2d(1, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+  )
+  (enc2): ConvBlock(
+    (conv): Sequential(
+      (0): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+  )
+  (enc3): ConvBlock(
+    (conv): Sequential(
+      (0): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+  )
+  (enc4): ConvBlock(
+    (conv): Sequential(
+      (0): Conv2d(256, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+  )
+  (bottleneck): ConvBlock(
+    (conv): Sequential(
+      (0): Conv2d(512, 1024, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(1024, 1024, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+  )
+  (up1): ConvTranspose2d(1024, 512, kernel_size=(2, 2), stride=(2, 2))
+  (dec1): ConvBlock(
+    (conv): Sequential(
+      (0): Conv2d(1024, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+  )
+  (up2): ConvTranspose2d(512, 256, kernel_size=(2, 2), stride=(2, 2))
+  (dec2): ConvBlock(
+    (conv): Sequential(
+      (0): Conv2d(512, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+  )
+  (up3): ConvTranspose2d(256, 128, kernel_size=(2, 2), stride=(2, 2))
+  (dec3): ConvBlock(
+    (conv): Sequential(
+      (0): Conv2d(256, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+  )
+  (up4): ConvTranspose2d(128, 64, kernel_size=(2, 2), stride=(2, 2))
+  (dec4): ConvBlock(
+    (conv): Sequential(
+      (0): Conv2d(128, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+  )
+  (final_conv): Conv2d(64, 1, kernel_size=(1, 1), stride=(1, 1))
+  (pool): AdaptiveAvgPool2d(output_size=(1, 1))
+  (classifier): Sequential(
+    (0): Flatten(start_dim=1, end_dim=-1)
+    (1): Linear(in_features=1024, out_features=512, bias=True)
+    (2): ReLU(inplace=True)
+    (3): Dropout(p=0.5, inplace=False)
+    (4): Linear(in_features=512, out_features=256, bias=True)
+    (5): ReLU(inplace=True)
+    (6): Dropout(p=0.3, inplace=False)
+    (7): Linear(in_features=256, out_features=3, bias=True)
+  )
+  (maxpool): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+)
+2026-12-15 16:10:00,103 | INFO | Epoch 1/100 - Train Loss: 3.0069, Val Loss: 3.6771, Train Acc: 0.3876, Val Acc: 0.4248, Dice: 0.1730, IoU: 0.1018, F1: 0.3375, Malignant Recall: 0.8438, Time: 23.1s (best)
+2026-12-15 16:10:00,103 | DEBUG |   train - BCE: 1.4503, Dice Loss: 0.8970, Classification Loss: 1.3194, Accuracy: 0.3876
+2026-12-15 16:10:00,103 | DEBUG |   val - BCE: 2.4393, Dice Loss: 0.7123, Classification Loss: 1.0511, Accuracy: 0.4248
+2026-12-15 16:10:00,103 | DEBUG |   lesion_iou: 0.1018
+2026-12-15 16:10:00,103 | DEBUG |   lesion_dice: 0.1730
+2026-12-15 16:10:00,103 | DEBUG |   normal_clean_rate: 0.0000
+2026-12-15 16:10:00,103 | DEBUG |   macro_f1: 0.3375
+2026-12-15 16:10:00,103 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:10:00,103 | DEBUG |   malignant_specificity: 0.4568
+2026-12-15 16:10:00,103 | DEBUG |   malignant_auc: 0.7427
+2026-12-15 16:10:00,103 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:00,103 | DEBUG |     normal: [1, 9, 7]
+2026-12-15 16:10:00,104 | DEBUG |     benign: [7, 20, 37]
+2026-12-15 16:10:00,104 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:10:00,104 | DEBUG |   learning_rate: 0.000011
+2026-12-15 16:10:00,104 | DEBUG |   Score: 0.2552, best score: 0.2552
+2026-12-15 16:10:00,104 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:10:00,104 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:10:06,519 | INFO | Epoch 2/100 - Train Loss: 1.7828, Val Loss: 2.1181, Train Acc: 0.4347, Val Acc: 0.4248, Dice: 0.1984, IoU: 0.1185, F1: 0.4240, Malignant Recall: 0.6875, Time: 5.9s (best)
+2026-12-15 16:10:06,527 | DEBUG |   train - BCE: 0.2766, Dice Loss: 0.8215, Classification Loss: 1.3695, Accuracy: 0.4347
+2026-12-15 16:10:06,527 | DEBUG |   val - BCE: 0.8792, Dice Loss: 0.6964, Classification Loss: 1.0851, Accuracy: 0.4248
+2026-12-15 16:10:06,527 | DEBUG |   lesion_iou: 0.1185
+2026-12-15 16:10:06,527 | DEBUG |   lesion_dice: 0.1984
+2026-12-15 16:10:06,527 | DEBUG |   normal_clean_rate: 0.0000
+2026-12-15 16:10:06,527 | DEBUG |   macro_f1: 0.4240
+2026-12-15 16:10:06,527 | DEBUG |   malignant_recall: 0.6875
+2026-12-15 16:10:06,527 | DEBUG |   malignant_specificity: 0.6296
+2026-12-15 16:10:06,527 | DEBUG |   malignant_auc: 0.6794
+2026-12-15 16:10:06,527 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:06,527 | DEBUG |     normal: [11, 3, 3]
+2026-12-15 16:10:06,527 | DEBUG |     benign: [22, 15, 27]
+2026-12-15 16:10:06,527 | DEBUG |     malignant: [4, 6, 22]
+2026-12-15 16:10:06,527 | DEBUG |   learning_rate: 0.000344
+2026-12-15 16:10:06,527 | DEBUG |   Score: 0.3112, best score: 0.3112
+2026-12-15 16:10:06,527 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:10:06,527 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:10:12,849 | INFO | Epoch 3/100 - Train Loss: 1.6823, Val Loss: 1.6552, Train Acc: 0.3640, Val Acc: 0.3628, Dice: 0.2660, IoU: 0.1666, F1: 0.3164, Malignant Recall: 0.8750, Time: 5.9s
+2026-12-15 16:10:12,849 | DEBUG |   train - BCE: 0.2630, Dice Loss: 0.7198, Classification Loss: 1.3988, Accuracy: 0.3640
+2026-12-15 16:10:12,849 | DEBUG |   val - BCE: 0.4306, Dice Loss: 0.6613, Classification Loss: 1.1266, Accuracy: 0.3628
+2026-12-15 16:10:12,849 | DEBUG |   lesion_iou: 0.1666
+2026-12-15 16:10:12,849 | DEBUG |   lesion_dice: 0.2660
+2026-12-15 16:10:12,849 | DEBUG |   normal_clean_rate: 0.0000
+2026-12-15 16:10:12,849 | DEBUG |   macro_f1: 0.3164
+2026-12-15 16:10:12,849 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:10:12,849 | DEBUG |   malignant_specificity: 0.3210
+2026-12-15 16:10:12,849 | DEBUG |   malignant_auc: 0.6941
+2026-12-15 16:10:12,849 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:12,849 | DEBUG |     normal: [4, 1, 12]
+2026-12-15 16:10:12,849 | DEBUG |     benign: [12, 9, 43]
+2026-12-15 16:10:12,849 | DEBUG |     malignant: [3, 1, 28]
+2026-12-15 16:10:12,849 | DEBUG |   learning_rate: 0.000678
+2026-12-15 16:10:12,849 | DEBUG |   Score: 0.2912, best score: 0.3112
+2026-12-15 16:10:12,849 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:10:12,849 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:10:19,122 | INFO | Epoch 4/100 - Train Loss: 1.5395, Val Loss: 1.5066, Train Acc: 0.3533, Val Acc: 0.2478, Dice: 0.3550, IoU: 0.2425, F1: 0.1944, Malignant Recall: 0.7500, Time: 5.9s
+2026-12-15 16:10:19,122 | DEBUG |   train - BCE: 0.2402, Dice Loss: 0.6657, Classification Loss: 1.2671, Accuracy: 0.3533
+2026-12-15 16:10:19,122 | DEBUG |   val - BCE: 0.3164, Dice Loss: 0.5960, Classification Loss: 1.1883, Accuracy: 0.2478
+2026-12-15 16:10:19,122 | DEBUG |   lesion_iou: 0.2425
+2026-12-15 16:10:19,122 | DEBUG |   lesion_dice: 0.3550
+2026-12-15 16:10:19,122 | DEBUG |   normal_clean_rate: 0.0000
+2026-12-15 16:10:19,122 | DEBUG |   macro_f1: 0.1944
+2026-12-15 16:10:19,122 | DEBUG |   malignant_recall: 0.7500
+2026-12-15 16:10:19,122 | DEBUG |   malignant_specificity: 0.3210
+2026-12-15 16:10:19,122 | DEBUG |   malignant_auc: 0.6204
+2026-12-15 16:10:19,122 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:19,122 | DEBUG |     normal: [3, 0, 14]
+2026-12-15 16:10:19,122 | DEBUG |     benign: [22, 1, 41]
+2026-12-15 16:10:19,122 | DEBUG |     malignant: [8, 0, 24]
+2026-12-15 16:10:19,122 | DEBUG |   learning_rate: 0.001000
+2026-12-15 16:10:19,122 | DEBUG |   Score: 0.2747, best score: 0.3112
+2026-12-15 16:10:19,122 | DEBUG |   Early stopping counter: 2 out of 30
+2026-12-15 16:10:19,122 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:10:25,383 | INFO | Epoch 5/100 - Train Loss: 1.4835, Val Loss: 1.4108, Train Acc: 0.3747, Val Acc: 0.2389, Dice: 0.4164, IoU: 0.2961, F1: 0.1960, Malignant Recall: 0.6875, Time: 5.9s
+2026-12-15 16:10:25,384 | DEBUG |   train - BCE: 0.2316, Dice Loss: 0.6295, Classification Loss: 1.2447, Accuracy: 0.3747
+2026-12-15 16:10:25,384 | DEBUG |   val - BCE: 0.2836, Dice Loss: 0.5410, Classification Loss: 1.1724, Accuracy: 0.2389
+2026-12-15 16:10:25,384 | DEBUG |   lesion_iou: 0.2961
+2026-12-15 16:10:25,384 | DEBUG |   lesion_dice: 0.4164
+2026-12-15 16:10:25,384 | DEBUG |   normal_clean_rate: 0.0000
+2026-12-15 16:10:25,384 | DEBUG |   macro_f1: 0.1960
+2026-12-15 16:10:25,384 | DEBUG |   malignant_recall: 0.6875
+2026-12-15 16:10:25,384 | DEBUG |   malignant_specificity: 0.2346
+2026-12-15 16:10:25,384 | DEBUG |   malignant_auc: 0.5174
+2026-12-15 16:10:25,384 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:25,384 | DEBUG |     normal: [4, 0, 13]
+2026-12-15 16:10:25,384 | DEBUG |     benign: [14, 1, 49]
+2026-12-15 16:10:25,384 | DEBUG |     malignant: [10, 0, 22]
+2026-12-15 16:10:25,384 | DEBUG |   learning_rate: 0.001000
+2026-12-15 16:10:25,384 | DEBUG |   Score: 0.3062, best score: 0.3112
+2026-12-15 16:10:25,384 | DEBUG |   Early stopping counter: 3 out of 30
+2026-12-15 16:10:25,384 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:10:31,739 | INFO | Epoch 6/100 - Train Loss: 1.4676, Val Loss: 1.2950, Train Acc: 0.3469, Val Acc: 0.3628, Dice: 0.4730, IoU: 0.3478, F1: 0.2777, Malignant Recall: 0.9062, Time: 5.8s (best)
+2026-12-15 16:10:31,740 | DEBUG |   train - BCE: 0.2370, Dice Loss: 0.6381, Classification Loss: 1.1851, Accuracy: 0.3469
+2026-12-15 16:10:31,740 | DEBUG |   val - BCE: 0.2525, Dice Loss: 0.4987, Classification Loss: 1.0876, Accuracy: 0.3628
+2026-12-15 16:10:31,740 | DEBUG |   lesion_iou: 0.3478
+2026-12-15 16:10:31,740 | DEBUG |   lesion_dice: 0.4730
+2026-12-15 16:10:31,740 | DEBUG |   normal_clean_rate: 0.0000
+2026-12-15 16:10:31,740 | DEBUG |   macro_f1: 0.2777
+2026-12-15 16:10:31,740 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:10:31,740 | DEBUG |   malignant_specificity: 0.1975
+2026-12-15 16:10:31,740 | DEBUG |   malignant_auc: 0.6377
+2026-12-15 16:10:31,740 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:31,740 | DEBUG |     normal: [1, 1, 15]
+2026-12-15 16:10:31,740 | DEBUG |     benign: [3, 11, 50]
+2026-12-15 16:10:31,740 | DEBUG |     malignant: [2, 1, 29]
+2026-12-15 16:10:31,740 | DEBUG |   learning_rate: 0.000999
+2026-12-15 16:10:31,740 | DEBUG |   Score: 0.3753, best score: 0.3753
+2026-12-15 16:10:31,740 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:10:31,740 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:10:38,086 | INFO | Epoch 7/100 - Train Loss: 1.3404, Val Loss: 1.2363, Train Acc: 0.4218, Val Acc: 0.5133, Dice: 0.5085, IoU: 0.3821, F1: 0.3726, Malignant Recall: 0.8125, Time: 5.8s (best)
+2026-12-15 16:10:38,086 | DEBUG |   train - BCE: 0.1961, Dice Loss: 0.5694, Classification Loss: 1.1497, Accuracy: 0.4218
+2026-12-15 16:10:38,086 | DEBUG |   val - BCE: 0.2430, Dice Loss: 0.4618, Classification Loss: 1.0632, Accuracy: 0.5133
+2026-12-15 16:10:38,086 | DEBUG |   lesion_iou: 0.3821
+2026-12-15 16:10:38,086 | DEBUG |   lesion_dice: 0.5085
+2026-12-15 16:10:38,086 | DEBUG |   normal_clean_rate: 0.0000
+2026-12-15 16:10:38,086 | DEBUG |   macro_f1: 0.3726
+2026-12-15 16:10:38,086 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:10:38,086 | DEBUG |   malignant_specificity: 0.4938
+2026-12-15 16:10:38,086 | DEBUG |   malignant_auc: 0.6987
+2026-12-15 16:10:38,086 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:38,086 | DEBUG |     normal: [0, 6, 11]
+2026-12-15 16:10:38,086 | DEBUG |     benign: [2, 32, 30]
+2026-12-15 16:10:38,086 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:10:38,086 | DEBUG |   learning_rate: 0.000998
+2026-12-15 16:10:38,086 | DEBUG |   Score: 0.4406, best score: 0.4406
+2026-12-15 16:10:38,086 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:10:38,087 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:10:44,308 | INFO | Epoch 8/100 - Train Loss: 1.2804, Val Loss: 1.1965, Train Acc: 0.3854, Val Acc: 0.4336, Dice: 0.5431, IoU: 0.4184, F1: 0.3116, Malignant Recall: 0.9688, Time: 5.8s
+2026-12-15 16:10:44,309 | DEBUG |   train - BCE: 0.1842, Dice Loss: 0.5403, Classification Loss: 1.1120, Accuracy: 0.3854
+2026-12-15 16:10:44,309 | DEBUG |   val - BCE: 0.2323, Dice Loss: 0.4314, Classification Loss: 1.0656, Accuracy: 0.4336
+2026-12-15 16:10:44,309 | DEBUG |   lesion_iou: 0.4184
+2026-12-15 16:10:44,309 | DEBUG |   lesion_dice: 0.5431
+2026-12-15 16:10:44,309 | DEBUG |   normal_clean_rate: 0.0000
+2026-12-15 16:10:44,309 | DEBUG |   macro_f1: 0.3116
+2026-12-15 16:10:44,309 | DEBUG |   malignant_recall: 0.9688
+2026-12-15 16:10:44,309 | DEBUG |   malignant_specificity: 0.3086
+2026-12-15 16:10:44,309 | DEBUG |   malignant_auc: 0.8194
+2026-12-15 16:10:44,309 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:44,309 | DEBUG |     normal: [0, 4, 13]
+2026-12-15 16:10:44,309 | DEBUG |     benign: [3, 18, 43]
+2026-12-15 16:10:44,309 | DEBUG |     malignant: [0, 1, 31]
+2026-12-15 16:10:44,309 | DEBUG |   learning_rate: 0.000996
+2026-12-15 16:10:44,309 | DEBUG |   Score: 0.4273, best score: 0.4406
+2026-12-15 16:10:44,309 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:10:44,309 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:10:50,661 | INFO | Epoch 9/100 - Train Loss: 1.2020, Val Loss: 1.1523, Train Acc: 0.4518, Val Acc: 0.5398, Dice: 0.5689, IoU: 0.4443, F1: 0.4849, Malignant Recall: 0.9375, Time: 5.8s (best)
+2026-12-15 16:10:50,661 | DEBUG |   train - BCE: 0.1767, Dice Loss: 0.4916, Classification Loss: 1.0675, Accuracy: 0.4518
+2026-12-15 16:10:50,661 | DEBUG |   val - BCE: 0.2233, Dice Loss: 0.4093, Classification Loss: 1.0394, Accuracy: 0.5398
+2026-12-15 16:10:50,661 | DEBUG |   lesion_iou: 0.4443
+2026-12-15 16:10:50,661 | DEBUG |   lesion_dice: 0.5689
+2026-12-15 16:10:50,661 | DEBUG |   normal_clean_rate: 0.0000
+2026-12-15 16:10:50,661 | DEBUG |   macro_f1: 0.4849
+2026-12-15 16:10:50,661 | DEBUG |   malignant_recall: 0.9375
+2026-12-15 16:10:50,661 | DEBUG |   malignant_specificity: 0.5309
+2026-12-15 16:10:50,661 | DEBUG |   malignant_auc: 0.8414
+2026-12-15 16:10:50,661 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:50,661 | DEBUG |     normal: [4, 8, 5]
+2026-12-15 16:10:50,661 | DEBUG |     benign: [4, 27, 33]
+2026-12-15 16:10:50,661 | DEBUG |     malignant: [0, 2, 30]
+2026-12-15 16:10:50,661 | DEBUG |   learning_rate: 0.000994
+2026-12-15 16:10:50,661 | DEBUG |   Score: 0.5269, best score: 0.5269
+2026-12-15 16:10:50,661 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:10:50,661 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:10:57,012 | INFO | Epoch 10/100 - Train Loss: 1.1967, Val Loss: 1.1006, Train Acc: 0.4475, Val Acc: 0.6106, Dice: 0.5937, IoU: 0.4711, F1: 0.5929, Malignant Recall: 0.9375, Time: 5.8s (best)
+2026-12-15 16:10:57,012 | DEBUG |   train - BCE: 0.1923, Dice Loss: 0.4760, Classification Loss: 1.0567, Accuracy: 0.4475
+2026-12-15 16:10:57,012 | DEBUG |   val - BCE: 0.2131, Dice Loss: 0.3839, Classification Loss: 1.0071, Accuracy: 0.6106
+2026-12-15 16:10:57,012 | DEBUG |   lesion_iou: 0.4711
+2026-12-15 16:10:57,012 | DEBUG |   lesion_dice: 0.5937
+2026-12-15 16:10:57,012 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:10:57,012 | DEBUG |   macro_f1: 0.5929
+2026-12-15 16:10:57,012 | DEBUG |   malignant_recall: 0.9375
+2026-12-15 16:10:57,012 | DEBUG |   malignant_specificity: 0.6790
+2026-12-15 16:10:57,012 | DEBUG |   malignant_auc: 0.8522
+2026-12-15 16:10:57,012 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:10:57,012 | DEBUG |     normal: [9, 7, 1]
+2026-12-15 16:10:57,012 | DEBUG |     benign: [9, 30, 25]
+2026-12-15 16:10:57,012 | DEBUG |     malignant: [0, 2, 30]
+2026-12-15 16:10:57,012 | DEBUG |   learning_rate: 0.000991
+2026-12-15 16:10:57,012 | DEBUG |   Score: 0.5933, best score: 0.5933
+2026-12-15 16:10:57,012 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:10:57,012 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:11:03,265 | INFO | Epoch 11/100 - Train Loss: 1.1566, Val Loss: 1.0424, Train Acc: 0.4668, Val Acc: 0.5752, Dice: 0.6148, IoU: 0.4970, F1: 0.5701, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:11:03,265 | DEBUG |   train - BCE: 0.1697, Dice Loss: 0.4753, Classification Loss: 1.0231, Accuracy: 0.4668
+2026-12-15 16:11:03,265 | DEBUG |   val - BCE: 0.1976, Dice Loss: 0.3651, Classification Loss: 0.9596, Accuracy: 0.5752
+2026-12-15 16:11:03,265 | DEBUG |   lesion_iou: 0.4970
+2026-12-15 16:11:03,265 | DEBUG |   lesion_dice: 0.6148
+2026-12-15 16:11:03,265 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:11:03,265 | DEBUG |   macro_f1: 0.5701
+2026-12-15 16:11:03,265 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:11:03,265 | DEBUG |   malignant_specificity: 0.6420
+2026-12-15 16:11:03,265 | DEBUG |   malignant_auc: 0.8461
+2026-12-15 16:11:03,265 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:11:03,265 | DEBUG |     normal: [10, 6, 1]
+2026-12-15 16:11:03,265 | DEBUG |     benign: [10, 26, 28]
+2026-12-15 16:11:03,265 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:11:03,265 | DEBUG |   learning_rate: 0.000987
+2026-12-15 16:11:03,265 | DEBUG |   Score: 0.5924, best score: 0.5933
+2026-12-15 16:11:03,265 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:11:03,265 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:11:09,651 | INFO | Epoch 12/100 - Train Loss: 1.1719, Val Loss: 1.0226, Train Acc: 0.5460, Val Acc: 0.5841, Dice: 0.6265, IoU: 0.5114, F1: 0.5725, Malignant Recall: 0.9062, Time: 5.8s (best)
+2026-12-15 16:11:09,651 | DEBUG |   train - BCE: 0.2141, Dice Loss: 0.4586, Classification Loss: 0.9984, Accuracy: 0.5460
+2026-12-15 16:11:09,651 | DEBUG |   val - BCE: 0.1972, Dice Loss: 0.3520, Classification Loss: 0.9469, Accuracy: 0.5841
+2026-12-15 16:11:09,651 | DEBUG |   lesion_iou: 0.5114
+2026-12-15 16:11:09,651 | DEBUG |   lesion_dice: 0.6265
+2026-12-15 16:11:09,651 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:11:09,651 | DEBUG |   macro_f1: 0.5725
+2026-12-15 16:11:09,651 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:11:09,651 | DEBUG |   malignant_specificity: 0.6667
+2026-12-15 16:11:09,651 | DEBUG |   malignant_auc: 0.8453
+2026-12-15 16:11:09,651 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:11:09,651 | DEBUG |     normal: [10, 6, 1]
+2026-12-15 16:11:09,651 | DEBUG |     benign: [11, 27, 26]
+2026-12-15 16:11:09,651 | DEBUG |     malignant: [1, 2, 29]
+2026-12-15 16:11:09,651 | DEBUG |   learning_rate: 0.000983
+2026-12-15 16:11:09,652 | DEBUG |   Score: 0.5995, best score: 0.5995
+2026-12-15 16:11:09,652 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:11:09,652 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:11:15,907 | INFO | Epoch 13/100 - Train Loss: 1.1249, Val Loss: 1.0026, Train Acc: 0.5268, Val Acc: 0.5310, Dice: 0.6305, IoU: 0.5183, F1: 0.5242, Malignant Recall: 0.8750, Time: 5.9s
+2026-12-15 16:11:15,907 | DEBUG |   train - BCE: 0.1666, Dice Loss: 0.4735, Classification Loss: 0.9696, Accuracy: 0.5268
+2026-12-15 16:11:15,907 | DEBUG |   val - BCE: 0.1947, Dice Loss: 0.3456, Classification Loss: 0.9246, Accuracy: 0.5310
+2026-12-15 16:11:15,907 | DEBUG |   lesion_iou: 0.5183
+2026-12-15 16:11:15,907 | DEBUG |   lesion_dice: 0.6305
+2026-12-15 16:11:15,907 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:11:15,907 | DEBUG |   macro_f1: 0.5242
+2026-12-15 16:11:15,907 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:11:15,907 | DEBUG |   malignant_specificity: 0.7037
+2026-12-15 16:11:15,907 | DEBUG |   malignant_auc: 0.8519
+2026-12-15 16:11:15,907 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:11:15,907 | DEBUG |     normal: [12, 4, 1]
+2026-12-15 16:11:15,907 | DEBUG |     benign: [21, 20, 23]
+2026-12-15 16:11:15,907 | DEBUG |     malignant: [2, 2, 28]
+2026-12-15 16:11:15,907 | DEBUG |   learning_rate: 0.000979
+2026-12-15 16:11:15,907 | DEBUG |   Score: 0.5773, best score: 0.5995
+2026-12-15 16:11:15,907 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:11:15,908 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:11:22,173 | INFO | Epoch 14/100 - Train Loss: 1.1207, Val Loss: 0.9744, Train Acc: 0.5332, Val Acc: 0.5487, Dice: 0.6359, IoU: 0.5245, F1: 0.5478, Malignant Recall: 0.8438, Time: 5.9s
+2026-12-15 16:11:22,173 | DEBUG |   train - BCE: 0.1771, Dice Loss: 0.4498, Classification Loss: 0.9876, Accuracy: 0.5332
+2026-12-15 16:11:22,173 | DEBUG |   val - BCE: 0.1923, Dice Loss: 0.3409, Classification Loss: 0.8824, Accuracy: 0.5487
+2026-12-15 16:11:22,173 | DEBUG |   lesion_iou: 0.5245
+2026-12-15 16:11:22,173 | DEBUG |   lesion_dice: 0.6359
+2026-12-15 16:11:22,173 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:11:22,173 | DEBUG |   macro_f1: 0.5478
+2026-12-15 16:11:22,173 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:11:22,173 | DEBUG |   malignant_specificity: 0.7407
+2026-12-15 16:11:22,173 | DEBUG |   malignant_auc: 0.8642
+2026-12-15 16:11:22,173 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:11:22,173 | DEBUG |     normal: [16, 0, 1]
+2026-12-15 16:11:22,173 | DEBUG |     benign: [25, 19, 20]
+2026-12-15 16:11:22,173 | DEBUG |     malignant: [4, 1, 27]
+2026-12-15 16:11:22,173 | DEBUG |   learning_rate: 0.000974
+2026-12-15 16:11:22,173 | DEBUG |   Score: 0.5919, best score: 0.5995
+2026-12-15 16:11:22,173 | DEBUG |   Early stopping counter: 2 out of 30
+2026-12-15 16:11:22,173 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:11:28,522 | INFO | Epoch 15/100 - Train Loss: 1.1576, Val Loss: 0.9584, Train Acc: 0.5439, Val Acc: 0.6106, Dice: 0.6373, IoU: 0.5255, F1: 0.6098, Malignant Recall: 0.8750, Time: 5.8s (best)
+2026-12-15 16:11:28,522 | DEBUG |   train - BCE: 0.2203, Dice Loss: 0.4465, Classification Loss: 0.9814, Accuracy: 0.5439
+2026-12-15 16:11:28,522 | DEBUG |   val - BCE: 0.1964, Dice Loss: 0.3354, Classification Loss: 0.8532, Accuracy: 0.6106
+2026-12-15 16:11:28,522 | DEBUG |   lesion_iou: 0.5255
+2026-12-15 16:11:28,522 | DEBUG |   lesion_dice: 0.6373
+2026-12-15 16:11:28,522 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:11:28,522 | DEBUG |   macro_f1: 0.6098
+2026-12-15 16:11:28,522 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:11:28,522 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:11:28,522 | DEBUG |   malignant_auc: 0.8681
+2026-12-15 16:11:28,522 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:11:28,522 | DEBUG |     normal: [16, 0, 1]
+2026-12-15 16:11:28,522 | DEBUG |     benign: [25, 25, 14]
+2026-12-15 16:11:28,522 | DEBUG |     malignant: [2, 2, 28]
+2026-12-15 16:11:28,522 | DEBUG |   learning_rate: 0.000969
+2026-12-15 16:11:28,522 | DEBUG |   Score: 0.6236, best score: 0.6236
+2026-12-15 16:11:28,522 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:11:28,523 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:11:34,924 | INFO | Epoch 16/100 - Train Loss: 1.0441, Val Loss: 0.9437, Train Acc: 0.5846, Val Acc: 0.6283, Dice: 0.6397, IoU: 0.5292, F1: 0.6263, Malignant Recall: 0.8750, Time: 5.9s (best)
+2026-12-15 16:11:34,924 | DEBUG |   train - BCE: 0.1549, Dice Loss: 0.4308, Classification Loss: 0.9169, Accuracy: 0.5846
+2026-12-15 16:11:34,925 | DEBUG |   val - BCE: 0.1957, Dice Loss: 0.3323, Classification Loss: 0.8314, Accuracy: 0.6283
+2026-12-15 16:11:34,925 | DEBUG |   lesion_iou: 0.5292
+2026-12-15 16:11:34,925 | DEBUG |   lesion_dice: 0.6397
+2026-12-15 16:11:34,925 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:11:34,925 | DEBUG |   macro_f1: 0.6263
+2026-12-15 16:11:34,925 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:11:34,925 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:11:34,925 | DEBUG |   malignant_auc: 0.8681
+2026-12-15 16:11:34,925 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:11:34,925 | DEBUG |     normal: [16, 0, 1]
+2026-12-15 16:11:34,925 | DEBUG |     benign: [23, 27, 14]
+2026-12-15 16:11:34,925 | DEBUG |     malignant: [2, 2, 28]
+2026-12-15 16:11:34,925 | DEBUG |   learning_rate: 0.000963
+2026-12-15 16:11:34,925 | DEBUG |   Score: 0.6330, best score: 0.6330
+2026-12-15 16:11:34,925 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:11:34,925 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:11:41,918 | INFO | Epoch 17/100 - Train Loss: 0.9533, Val Loss: 0.9246, Train Acc: 0.6146, Val Acc: 0.6549, Dice: 0.6419, IoU: 0.5338, F1: 0.6521, Malignant Recall: 0.9062, Time: 6.5s (best)
+2026-12-15 16:11:41,918 | DEBUG |   train - BCE: 0.1410, Dice Loss: 0.3932, Classification Loss: 0.8383, Accuracy: 0.6146
+2026-12-15 16:11:41,918 | DEBUG |   val - BCE: 0.1958, Dice Loss: 0.3293, Classification Loss: 0.7990, Accuracy: 0.6549
+2026-12-15 16:11:41,918 | DEBUG |   lesion_iou: 0.5338
+2026-12-15 16:11:41,918 | DEBUG |   lesion_dice: 0.6419
+2026-12-15 16:11:41,918 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:11:41,918 | DEBUG |   macro_f1: 0.6521
+2026-12-15 16:11:41,918 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:11:41,918 | DEBUG |   malignant_specificity: 0.8025
+2026-12-15 16:11:41,918 | DEBUG |   malignant_auc: 0.8723
+2026-12-15 16:11:41,918 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:11:41,918 | DEBUG |     normal: [16, 0, 1]
+2026-12-15 16:11:41,918 | DEBUG |     benign: [20, 29, 15]
+2026-12-15 16:11:41,918 | DEBUG |     malignant: [1, 2, 29]
+2026-12-15 16:11:41,918 | DEBUG |   learning_rate: 0.000957
+2026-12-15 16:11:41,918 | DEBUG |   Score: 0.6470, best score: 0.6470
+2026-12-15 16:11:41,918 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:11:41,918 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:11:48,885 | INFO | Epoch 18/100 - Train Loss: 0.9333, Val Loss: 0.9038, Train Acc: 0.6445, Val Acc: 0.6903, Dice: 0.6473, IoU: 0.5400, F1: 0.6888, Malignant Recall: 0.9062, Time: 6.4s (best)
+2026-12-15 16:11:48,885 | DEBUG |   train - BCE: 0.1416, Dice Loss: 0.3913, Classification Loss: 0.8007, Accuracy: 0.6445
+2026-12-15 16:11:48,885 | DEBUG |   val - BCE: 0.1943, Dice Loss: 0.3242, Classification Loss: 0.7707, Accuracy: 0.6903
+2026-12-15 16:11:48,885 | DEBUG |   lesion_iou: 0.5400
+2026-12-15 16:11:48,885 | DEBUG |   lesion_dice: 0.6473
+2026-12-15 16:11:48,885 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:11:48,885 | DEBUG |   macro_f1: 0.6888
+2026-12-15 16:11:48,885 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:11:48,885 | DEBUG |   malignant_specificity: 0.8025
+2026-12-15 16:11:48,885 | DEBUG |   malignant_auc: 0.8688
+2026-12-15 16:11:48,885 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:11:48,885 | DEBUG |     normal: [16, 0, 1]
+2026-12-15 16:11:48,885 | DEBUG |     benign: [16, 33, 15]
+2026-12-15 16:11:48,885 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:11:48,885 | DEBUG |   learning_rate: 0.000950
+2026-12-15 16:11:48,885 | DEBUG |   Score: 0.6681, best score: 0.6681
+2026-12-15 16:11:48,885 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:11:48,885 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:11:55,228 | INFO | Epoch 19/100 - Train Loss: 0.9638, Val Loss: 0.8927, Train Acc: 0.6424, Val Acc: 0.7257, Dice: 0.6513, IoU: 0.5446, F1: 0.7253, Malignant Recall: 0.9062, Time: 5.8s (best)
+2026-12-15 16:11:55,228 | DEBUG |   train - BCE: 0.1432, Dice Loss: 0.3992, Classification Loss: 0.8426, Accuracy: 0.6424
+2026-12-15 16:11:55,228 | DEBUG |   val - BCE: 0.1931, Dice Loss: 0.3208, Classification Loss: 0.7576, Accuracy: 0.7257
+2026-12-15 16:11:55,228 | DEBUG |   lesion_iou: 0.5446
+2026-12-15 16:11:55,228 | DEBUG |   lesion_dice: 0.6513
+2026-12-15 16:11:55,228 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:11:55,229 | DEBUG |   macro_f1: 0.7253
+2026-12-15 16:11:55,229 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:11:55,229 | DEBUG |   malignant_specificity: 0.8025
+2026-12-15 16:11:55,229 | DEBUG |   malignant_auc: 0.8584
+2026-12-15 16:11:55,229 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:11:55,229 | DEBUG |     normal: [16, 0, 1]
+2026-12-15 16:11:55,229 | DEBUG |     benign: [12, 37, 15]
+2026-12-15 16:11:55,229 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:11:55,229 | DEBUG |   learning_rate: 0.000943
+2026-12-15 16:11:55,229 | DEBUG |   Score: 0.6883, best score: 0.6883
+2026-12-15 16:11:55,229 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:11:55,229 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:01,461 | INFO | Epoch 20/100 - Train Loss: 0.9323, Val Loss: 0.8874, Train Acc: 0.5953, Val Acc: 0.7080, Dice: 0.6539, IoU: 0.5474, F1: 0.7068, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:12:01,461 | DEBUG |   train - BCE: 0.1442, Dice Loss: 0.3888, Classification Loss: 0.7985, Accuracy: 0.5953
+2026-12-15 16:12:01,461 | DEBUG |   val - BCE: 0.1909, Dice Loss: 0.3183, Classification Loss: 0.7564, Accuracy: 0.7080
+2026-12-15 16:12:01,461 | DEBUG |   lesion_iou: 0.5474
+2026-12-15 16:12:01,461 | DEBUG |   lesion_dice: 0.6539
+2026-12-15 16:12:01,461 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:12:01,461 | DEBUG |   macro_f1: 0.7068
+2026-12-15 16:12:01,461 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:01,461 | DEBUG |   malignant_specificity: 0.8025
+2026-12-15 16:12:01,461 | DEBUG |   malignant_auc: 0.8522
+2026-12-15 16:12:01,461 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:01,461 | DEBUG |     normal: [16, 0, 1]
+2026-12-15 16:12:01,461 | DEBUG |     benign: [14, 35, 15]
+2026-12-15 16:12:01,461 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:01,461 | DEBUG |   learning_rate: 0.000935
+2026-12-15 16:12:01,461 | DEBUG |   Score: 0.6803, best score: 0.6883
+2026-12-15 16:12:01,461 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:12:01,461 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:07,694 | INFO | Epoch 21/100 - Train Loss: 0.8963, Val Loss: 0.8663, Train Acc: 0.6445, Val Acc: 0.7168, Dice: 0.6554, IoU: 0.5503, F1: 0.7160, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:12:07,694 | DEBUG |   train - BCE: 0.1464, Dice Loss: 0.3785, Classification Loss: 0.7427, Accuracy: 0.6445
+2026-12-15 16:12:07,694 | DEBUG |   val - BCE: 0.1861, Dice Loss: 0.3162, Classification Loss: 0.7280, Accuracy: 0.7168
+2026-12-15 16:12:07,694 | DEBUG |   lesion_iou: 0.5503
+2026-12-15 16:12:07,694 | DEBUG |   lesion_dice: 0.6554
+2026-12-15 16:12:07,694 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:12:07,694 | DEBUG |   macro_f1: 0.7160
+2026-12-15 16:12:07,694 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:07,694 | DEBUG |   malignant_specificity: 0.8025
+2026-12-15 16:12:07,694 | DEBUG |   malignant_auc: 0.8592
+2026-12-15 16:12:07,694 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:07,694 | DEBUG |     normal: [16, 0, 1]
+2026-12-15 16:12:07,694 | DEBUG |     benign: [13, 36, 15]
+2026-12-15 16:12:07,694 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:07,694 | DEBUG |   learning_rate: 0.000927
+2026-12-15 16:12:07,694 | DEBUG |   Score: 0.6857, best score: 0.6883
+2026-12-15 16:12:07,694 | DEBUG |   Early stopping counter: 2 out of 30
+2026-12-15 16:12:07,695 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:14,045 | INFO | Epoch 22/100 - Train Loss: 0.8852, Val Loss: 0.8411, Train Acc: 0.6617, Val Acc: 0.7522, Dice: 0.6609, IoU: 0.5566, F1: 0.7572, Malignant Recall: 0.9062, Time: 5.8s (best)
+2026-12-15 16:12:14,045 | DEBUG |   train - BCE: 0.1434, Dice Loss: 0.3550, Classification Loss: 0.7737, Accuracy: 0.6617
+2026-12-15 16:12:14,045 | DEBUG |   val - BCE: 0.1797, Dice Loss: 0.3113, Classification Loss: 0.7003, Accuracy: 0.7522
+2026-12-15 16:12:14,045 | DEBUG |   lesion_iou: 0.5566
+2026-12-15 16:12:14,045 | DEBUG |   lesion_dice: 0.6609
+2026-12-15 16:12:14,045 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:12:14,045 | DEBUG |   macro_f1: 0.7572
+2026-12-15 16:12:14,045 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:14,045 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:12:14,045 | DEBUG |   malignant_auc: 0.8619
+2026-12-15 16:12:14,045 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:14,045 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:12:14,045 | DEBUG |     benign: [10, 39, 15]
+2026-12-15 16:12:14,045 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:14,045 | DEBUG |   learning_rate: 0.000918
+2026-12-15 16:12:14,045 | DEBUG |   Score: 0.7091, best score: 0.7091
+2026-12-15 16:12:14,045 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:12:14,045 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:20,389 | INFO | Epoch 23/100 - Train Loss: 0.8573, Val Loss: 0.8331, Train Acc: 0.6381, Val Acc: 0.7522, Dice: 0.6647, IoU: 0.5605, F1: 0.7572, Malignant Recall: 0.9062, Time: 5.8s (best)
+2026-12-15 16:12:20,389 | DEBUG |   train - BCE: 0.1413, Dice Loss: 0.3740, Classification Loss: 0.6841, Accuracy: 0.6381
+2026-12-15 16:12:20,389 | DEBUG |   val - BCE: 0.1821, Dice Loss: 0.3092, Classification Loss: 0.6835, Accuracy: 0.7522
+2026-12-15 16:12:20,389 | DEBUG |   lesion_iou: 0.5605
+2026-12-15 16:12:20,389 | DEBUG |   lesion_dice: 0.6647
+2026-12-15 16:12:20,389 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:12:20,389 | DEBUG |   macro_f1: 0.7572
+2026-12-15 16:12:20,389 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:20,389 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:12:20,389 | DEBUG |   malignant_auc: 0.8711
+2026-12-15 16:12:20,389 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:20,389 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:12:20,389 | DEBUG |     benign: [10, 39, 15]
+2026-12-15 16:12:20,389 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:20,389 | DEBUG |   learning_rate: 0.000909
+2026-12-15 16:12:20,389 | DEBUG |   Score: 0.7110, best score: 0.7110
+2026-12-15 16:12:20,389 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:12:20,390 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:26,741 | INFO | Epoch 24/100 - Train Loss: 0.8567, Val Loss: 0.8161, Train Acc: 0.6895, Val Acc: 0.7522, Dice: 0.6699, IoU: 0.5670, F1: 0.7572, Malignant Recall: 0.9062, Time: 5.8s (best)
+2026-12-15 16:12:26,742 | DEBUG |   train - BCE: 0.1440, Dice Loss: 0.3592, Classification Loss: 0.7071, Accuracy: 0.6895
+2026-12-15 16:12:26,742 | DEBUG |   val - BCE: 0.1801, Dice Loss: 0.3050, Classification Loss: 0.6620, Accuracy: 0.7522
+2026-12-15 16:12:26,742 | DEBUG |   lesion_iou: 0.5670
+2026-12-15 16:12:26,742 | DEBUG |   lesion_dice: 0.6699
+2026-12-15 16:12:26,742 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:12:26,742 | DEBUG |   macro_f1: 0.7572
+2026-12-15 16:12:26,742 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:26,742 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:12:26,742 | DEBUG |   malignant_auc: 0.8723
+2026-12-15 16:12:26,742 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:26,742 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:12:26,742 | DEBUG |     benign: [10, 39, 15]
+2026-12-15 16:12:26,742 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:26,742 | DEBUG |   learning_rate: 0.000900
+2026-12-15 16:12:26,742 | DEBUG |   Score: 0.7136, best score: 0.7136
+2026-12-15 16:12:26,742 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:12:26,742 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:33,083 | INFO | Epoch 25/100 - Train Loss: 0.8708, Val Loss: 0.8021, Train Acc: 0.6895, Val Acc: 0.7611, Dice: 0.6719, IoU: 0.5693, F1: 0.7672, Malignant Recall: 0.9062, Time: 5.8s (best)
+2026-12-15 16:12:33,083 | DEBUG |   train - BCE: 0.1447, Dice Loss: 0.3608, Classification Loss: 0.7307, Accuracy: 0.6895
+2026-12-15 16:12:33,083 | DEBUG |   val - BCE: 0.1761, Dice Loss: 0.3028, Classification Loss: 0.6463, Accuracy: 0.7611
+2026-12-15 16:12:33,083 | DEBUG |   lesion_iou: 0.5693
+2026-12-15 16:12:33,083 | DEBUG |   lesion_dice: 0.6719
+2026-12-15 16:12:33,083 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:12:33,083 | DEBUG |   macro_f1: 0.7672
+2026-12-15 16:12:33,083 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:33,083 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:12:33,083 | DEBUG |   malignant_auc: 0.8750
+2026-12-15 16:12:33,083 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:33,083 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:12:33,083 | DEBUG |     benign: [9, 40, 15]
+2026-12-15 16:12:33,083 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:33,083 | DEBUG |   learning_rate: 0.000890
+2026-12-15 16:12:33,083 | DEBUG |   Score: 0.7195, best score: 0.7195
+2026-12-15 16:12:33,083 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:12:33,083 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:39,440 | INFO | Epoch 26/100 - Train Loss: 0.8498, Val Loss: 0.7868, Train Acc: 0.7366, Val Acc: 0.7699, Dice: 0.6739, IoU: 0.5710, F1: 0.7806, Malignant Recall: 0.9062, Time: 5.9s (best)
+2026-12-15 16:12:39,440 | DEBUG |   train - BCE: 0.1582, Dice Loss: 0.3805, Classification Loss: 0.6222, Accuracy: 0.7366
+2026-12-15 16:12:39,440 | DEBUG |   val - BCE: 0.1731, Dice Loss: 0.3006, Classification Loss: 0.6262, Accuracy: 0.7699
+2026-12-15 16:12:39,440 | DEBUG |   lesion_iou: 0.5710
+2026-12-15 16:12:39,440 | DEBUG |   lesion_dice: 0.6739
+2026-12-15 16:12:39,440 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:12:39,440 | DEBUG |   macro_f1: 0.7806
+2026-12-15 16:12:39,440 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:39,440 | DEBUG |   malignant_specificity: 0.8025
+2026-12-15 16:12:39,440 | DEBUG |   malignant_auc: 0.8812
+2026-12-15 16:12:39,440 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:39,440 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:12:39,440 | DEBUG |     benign: [7, 41, 16]
+2026-12-15 16:12:39,440 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:39,440 | DEBUG |   learning_rate: 0.000880
+2026-12-15 16:12:39,440 | DEBUG |   Score: 0.7272, best score: 0.7272
+2026-12-15 16:12:39,440 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:12:39,440 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:45,692 | INFO | Epoch 27/100 - Train Loss: 0.8170, Val Loss: 0.7812, Train Acc: 0.7323, Val Acc: 0.7699, Dice: 0.6755, IoU: 0.5721, F1: 0.7773, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:12:45,692 | DEBUG |   train - BCE: 0.1553, Dice Loss: 0.3663, Classification Loss: 0.5907, Accuracy: 0.7323
+2026-12-15 16:12:45,692 | DEBUG |   val - BCE: 0.1721, Dice Loss: 0.2990, Classification Loss: 0.6203, Accuracy: 0.7699
+2026-12-15 16:12:45,692 | DEBUG |   lesion_iou: 0.5721
+2026-12-15 16:12:45,692 | DEBUG |   lesion_dice: 0.6755
+2026-12-15 16:12:45,692 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:12:45,692 | DEBUG |   macro_f1: 0.7773
+2026-12-15 16:12:45,692 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:45,692 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:12:45,692 | DEBUG |   malignant_auc: 0.8800
+2026-12-15 16:12:45,692 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:45,692 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:12:45,692 | DEBUG |     benign: [8, 41, 15]
+2026-12-15 16:12:45,692 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:45,692 | DEBUG |   learning_rate: 0.000869
+2026-12-15 16:12:45,692 | DEBUG |   Score: 0.7264, best score: 0.7272
+2026-12-15 16:12:45,692 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:12:45,692 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:52,051 | INFO | Epoch 28/100 - Train Loss: 0.8119, Val Loss: 0.7713, Train Acc: 0.7473, Val Acc: 0.7699, Dice: 0.6786, IoU: 0.5757, F1: 0.7843, Malignant Recall: 0.9062, Time: 5.8s (best)
+2026-12-15 16:12:52,051 | DEBUG |   train - BCE: 0.1303, Dice Loss: 0.3540, Classification Loss: 0.6551, Accuracy: 0.7473
+2026-12-15 16:12:52,051 | DEBUG |   val - BCE: 0.1708, Dice Loss: 0.2966, Classification Loss: 0.6079, Accuracy: 0.7699
+2026-12-15 16:12:52,051 | DEBUG |   lesion_iou: 0.5757
+2026-12-15 16:12:52,051 | DEBUG |   lesion_dice: 0.6786
+2026-12-15 16:12:52,051 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:12:52,051 | DEBUG |   macro_f1: 0.7843
+2026-12-15 16:12:52,051 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:52,051 | DEBUG |   malignant_specificity: 0.7901
+2026-12-15 16:12:52,051 | DEBUG |   malignant_auc: 0.8827
+2026-12-15 16:12:52,051 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:52,051 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:12:52,051 | DEBUG |     benign: [6, 41, 17]
+2026-12-15 16:12:52,051 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:52,051 | DEBUG |   learning_rate: 0.000858
+2026-12-15 16:12:52,051 | DEBUG |   Score: 0.7314, best score: 0.7314
+2026-12-15 16:12:52,051 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:12:52,052 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:12:58,309 | INFO | Epoch 29/100 - Train Loss: 0.7998, Val Loss: 0.7651, Train Acc: 0.7216, Val Acc: 0.7699, Dice: 0.6793, IoU: 0.5770, F1: 0.7791, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:12:58,309 | DEBUG |   train - BCE: 0.1293, Dice Loss: 0.3391, Classification Loss: 0.6628, Accuracy: 0.7216
+2026-12-15 16:12:58,309 | DEBUG |   val - BCE: 0.1719, Dice Loss: 0.2956, Classification Loss: 0.5952, Accuracy: 0.7699
+2026-12-15 16:12:58,309 | DEBUG |   lesion_iou: 0.5770
+2026-12-15 16:12:58,309 | DEBUG |   lesion_dice: 0.6793
+2026-12-15 16:12:58,309 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:12:58,309 | DEBUG |   macro_f1: 0.7791
+2026-12-15 16:12:58,309 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:12:58,309 | DEBUG |   malignant_specificity: 0.8025
+2026-12-15 16:12:58,309 | DEBUG |   malignant_auc: 0.8846
+2026-12-15 16:12:58,309 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:12:58,309 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:12:58,309 | DEBUG |     benign: [6, 42, 16]
+2026-12-15 16:12:58,309 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:12:58,309 | DEBUG |   learning_rate: 0.000846
+2026-12-15 16:12:58,309 | DEBUG |   Score: 0.7292, best score: 0.7314
+2026-12-15 16:12:58,309 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:12:58,309 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:13:04,696 | INFO | Epoch 30/100 - Train Loss: 0.7356, Val Loss: 0.7604, Train Acc: 0.7452, Val Acc: 0.7699, Dice: 0.6828, IoU: 0.5811, F1: 0.7843, Malignant Recall: 0.9062, Time: 5.9s (best)
+2026-12-15 16:13:04,696 | DEBUG |   train - BCE: 0.1354, Dice Loss: 0.3362, Classification Loss: 0.5281, Accuracy: 0.7452
+2026-12-15 16:13:04,696 | DEBUG |   val - BCE: 0.1705, Dice Loss: 0.2933, Classification Loss: 0.5934, Accuracy: 0.7699
+2026-12-15 16:13:04,696 | DEBUG |   lesion_iou: 0.5811
+2026-12-15 16:13:04,696 | DEBUG |   lesion_dice: 0.6828
+2026-12-15 16:13:04,696 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:13:04,696 | DEBUG |   macro_f1: 0.7843
+2026-12-15 16:13:04,696 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:13:04,696 | DEBUG |   malignant_specificity: 0.7901
+2026-12-15 16:13:04,696 | DEBUG |   malignant_auc: 0.8900
+2026-12-15 16:13:04,696 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:13:04,696 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:13:04,696 | DEBUG |     benign: [6, 41, 17]
+2026-12-15 16:13:04,696 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:13:04,696 | DEBUG |   learning_rate: 0.000835
+2026-12-15 16:13:04,696 | DEBUG |   Score: 0.7336, best score: 0.7336
+2026-12-15 16:13:04,696 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:13:04,696 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:13:11,077 | INFO | Epoch 31/100 - Train Loss: 0.7680, Val Loss: 0.7529, Train Acc: 0.7580, Val Acc: 0.7965, Dice: 0.6865, IoU: 0.5849, F1: 0.8054, Malignant Recall: 0.9062, Time: 5.9s (best)
+2026-12-15 16:13:11,077 | DEBUG |   train - BCE: 0.1279, Dice Loss: 0.3415, Classification Loss: 0.5970, Accuracy: 0.7580
+2026-12-15 16:13:11,078 | DEBUG |   val - BCE: 0.1686, Dice Loss: 0.2907, Classification Loss: 0.5871, Accuracy: 0.7965
+2026-12-15 16:13:11,078 | DEBUG |   lesion_iou: 0.5849
+2026-12-15 16:13:11,078 | DEBUG |   lesion_dice: 0.6865
+2026-12-15 16:13:11,078 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:13:11,078 | DEBUG |   macro_f1: 0.8054
+2026-12-15 16:13:11,078 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:13:11,078 | DEBUG |   malignant_specificity: 0.8272
+2026-12-15 16:13:11,078 | DEBUG |   malignant_auc: 0.8900
+2026-12-15 16:13:11,078 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:13:11,078 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:13:11,078 | DEBUG |     benign: [6, 44, 14]
+2026-12-15 16:13:11,078 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:13:11,078 | DEBUG |   learning_rate: 0.000822
+2026-12-15 16:13:11,078 | DEBUG |   Score: 0.7459, best score: 0.7459
+2026-12-15 16:13:11,078 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:13:11,078 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:13:17,343 | INFO | Epoch 32/100 - Train Loss: 0.7759, Val Loss: 0.7457, Train Acc: 0.7473, Val Acc: 0.7876, Dice: 0.6869, IoU: 0.5855, F1: 0.7983, Malignant Recall: 0.9062, Time: 5.9s
+2026-12-15 16:13:17,343 | DEBUG |   train - BCE: 0.1350, Dice Loss: 0.3490, Classification Loss: 0.5836, Accuracy: 0.7473
+2026-12-15 16:13:17,343 | DEBUG |   val - BCE: 0.1687, Dice Loss: 0.2900, Classification Loss: 0.5740, Accuracy: 0.7876
+2026-12-15 16:13:17,343 | DEBUG |   lesion_iou: 0.5855
+2026-12-15 16:13:17,343 | DEBUG |   lesion_dice: 0.6869
+2026-12-15 16:13:17,343 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:13:17,343 | DEBUG |   macro_f1: 0.7983
+2026-12-15 16:13:17,343 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:13:17,343 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:13:17,343 | DEBUG |   malignant_auc: 0.8931
+2026-12-15 16:13:17,343 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:13:17,343 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:13:17,343 | DEBUG |     benign: [6, 43, 15]
+2026-12-15 16:13:17,343 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:13:17,343 | DEBUG |   learning_rate: 0.000810
+2026-12-15 16:13:17,343 | DEBUG |   Score: 0.7426, best score: 0.7459
+2026-12-15 16:13:17,343 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:13:17,343 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:13:23,718 | INFO | Epoch 33/100 - Train Loss: 0.7588, Val Loss: 0.7300, Train Acc: 0.7730, Val Acc: 0.8053, Dice: 0.6883, IoU: 0.5882, F1: 0.8125, Malignant Recall: 0.9062, Time: 5.9s (best)
+2026-12-15 16:13:23,718 | DEBUG |   train - BCE: 0.1385, Dice Loss: 0.3326, Classification Loss: 0.5752, Accuracy: 0.7730
+2026-12-15 16:13:23,718 | DEBUG |   val - BCE: 0.1684, Dice Loss: 0.2871, Classification Loss: 0.5488, Accuracy: 0.8053
+2026-12-15 16:13:23,718 | DEBUG |   lesion_iou: 0.5882
+2026-12-15 16:13:23,718 | DEBUG |   lesion_dice: 0.6883
+2026-12-15 16:13:23,718 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:13:23,718 | DEBUG |   macro_f1: 0.8125
+2026-12-15 16:13:23,718 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:13:23,718 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:13:23,718 | DEBUG |   malignant_auc: 0.8974
+2026-12-15 16:13:23,718 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:13:23,718 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:13:23,718 | DEBUG |     benign: [6, 45, 13]
+2026-12-15 16:13:23,718 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:13:23,719 | DEBUG |   learning_rate: 0.000797
+2026-12-15 16:13:23,719 | DEBUG |   Score: 0.7504, best score: 0.7504
+2026-12-15 16:13:23,719 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:13:23,719 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:13:30,046 | INFO | Epoch 34/100 - Train Loss: 0.7297, Val Loss: 0.7356, Train Acc: 0.7602, Val Acc: 0.8230, Dice: 0.6881, IoU: 0.5882, F1: 0.8267, Malignant Recall: 0.9062, Time: 5.8s (best)
+2026-12-15 16:13:30,046 | DEBUG |   train - BCE: 0.1192, Dice Loss: 0.3355, Classification Loss: 0.5500, Accuracy: 0.7602
+2026-12-15 16:13:30,046 | DEBUG |   val - BCE: 0.1674, Dice Loss: 0.2864, Classification Loss: 0.5634, Accuracy: 0.8230
+2026-12-15 16:13:30,046 | DEBUG |   lesion_iou: 0.5882
+2026-12-15 16:13:30,046 | DEBUG |   lesion_dice: 0.6881
+2026-12-15 16:13:30,046 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:13:30,046 | DEBUG |   macro_f1: 0.8267
+2026-12-15 16:13:30,046 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:13:30,046 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:13:30,046 | DEBUG |   malignant_auc: 0.8862
+2026-12-15 16:13:30,046 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:13:30,046 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:13:30,046 | DEBUG |     benign: [6, 47, 11]
+2026-12-15 16:13:30,046 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:13:30,046 | DEBUG |   learning_rate: 0.000784
+2026-12-15 16:13:30,046 | DEBUG |   Score: 0.7574, best score: 0.7574
+2026-12-15 16:13:30,046 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:13:30,046 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:13:36,277 | INFO | Epoch 35/100 - Train Loss: 0.7271, Val Loss: 0.7352, Train Acc: 0.7259, Val Acc: 0.8053, Dice: 0.6901, IoU: 0.5910, F1: 0.8125, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:13:36,277 | DEBUG |   train - BCE: 0.1235, Dice Loss: 0.3202, Classification Loss: 0.5668, Accuracy: 0.7259
+2026-12-15 16:13:36,277 | DEBUG |   val - BCE: 0.1658, Dice Loss: 0.2845, Classification Loss: 0.5699, Accuracy: 0.8053
+2026-12-15 16:13:36,277 | DEBUG |   lesion_iou: 0.5910
+2026-12-15 16:13:36,277 | DEBUG |   lesion_dice: 0.6901
+2026-12-15 16:13:36,277 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:13:36,277 | DEBUG |   macro_f1: 0.8125
+2026-12-15 16:13:36,277 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:13:36,277 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:13:36,277 | DEBUG |   malignant_auc: 0.8877
+2026-12-15 16:13:36,277 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:13:36,277 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:13:36,277 | DEBUG |     benign: [6, 45, 13]
+2026-12-15 16:13:36,277 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:13:36,277 | DEBUG |   learning_rate: 0.000771
+2026-12-15 16:13:36,277 | DEBUG |   Score: 0.7513, best score: 0.7574
+2026-12-15 16:13:36,277 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:13:36,277 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:13:42,515 | INFO | Epoch 36/100 - Train Loss: 0.7844, Val Loss: 0.7365, Train Acc: 0.7409, Val Acc: 0.7876, Dice: 0.6923, IoU: 0.5939, F1: 0.7983, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:13:42,515 | DEBUG |   train - BCE: 0.1419, Dice Loss: 0.3405, Classification Loss: 0.6040, Accuracy: 0.7409
+2026-12-15 16:13:42,515 | DEBUG |   val - BCE: 0.1635, Dice Loss: 0.2837, Classification Loss: 0.5786, Accuracy: 0.7876
+2026-12-15 16:13:42,515 | DEBUG |   lesion_iou: 0.5939
+2026-12-15 16:13:42,515 | DEBUG |   lesion_dice: 0.6923
+2026-12-15 16:13:42,515 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:13:42,515 | DEBUG |   macro_f1: 0.7983
+2026-12-15 16:13:42,515 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:13:42,515 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:13:42,515 | DEBUG |   malignant_auc: 0.8931
+2026-12-15 16:13:42,515 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:13:42,515 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:13:42,515 | DEBUG |     benign: [6, 43, 15]
+2026-12-15 16:13:42,515 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:13:42,515 | DEBUG |   learning_rate: 0.000757
+2026-12-15 16:13:42,515 | DEBUG |   Score: 0.7453, best score: 0.7574
+2026-12-15 16:13:42,515 | DEBUG |   Early stopping counter: 2 out of 30
+2026-12-15 16:13:42,515 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:13:48,747 | INFO | Epoch 37/100 - Train Loss: 0.7851, Val Loss: 0.7508, Train Acc: 0.7559, Val Acc: 0.7788, Dice: 0.6908, IoU: 0.5917, F1: 0.7913, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:13:48,747 | DEBUG |   train - BCE: 0.1479, Dice Loss: 0.3412, Classification Loss: 0.5920, Accuracy: 0.7559
+2026-12-15 16:13:48,747 | DEBUG |   val - BCE: 0.1648, Dice Loss: 0.2857, Classification Loss: 0.6006, Accuracy: 0.7788
+2026-12-15 16:13:48,747 | DEBUG |   lesion_iou: 0.5917
+2026-12-15 16:13:48,747 | DEBUG |   lesion_dice: 0.6908
+2026-12-15 16:13:48,747 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:13:48,747 | DEBUG |   macro_f1: 0.7913
+2026-12-15 16:13:48,747 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:13:48,747 | DEBUG |   malignant_specificity: 0.8025
+2026-12-15 16:13:48,747 | DEBUG |   malignant_auc: 0.8958
+2026-12-15 16:13:48,747 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:13:48,747 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:13:48,747 | DEBUG |     benign: [6, 42, 16]
+2026-12-15 16:13:48,747 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:13:48,747 | DEBUG |   learning_rate: 0.000743
+2026-12-15 16:13:48,747 | DEBUG |   Score: 0.7411, best score: 0.7574
+2026-12-15 16:13:48,747 | DEBUG |   Early stopping counter: 3 out of 30
+2026-12-15 16:13:48,747 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:13:55,019 | INFO | Epoch 38/100 - Train Loss: 0.6911, Val Loss: 0.7536, Train Acc: 0.7623, Val Acc: 0.7876, Dice: 0.6913, IoU: 0.5929, F1: 0.7983, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:13:55,019 | DEBUG |   train - BCE: 0.1138, Dice Loss: 0.3175, Classification Loss: 0.5196, Accuracy: 0.7623
+2026-12-15 16:13:55,019 | DEBUG |   val - BCE: 0.1664, Dice Loss: 0.2852, Classification Loss: 0.6041, Accuracy: 0.7876
+2026-12-15 16:13:55,019 | DEBUG |   lesion_iou: 0.5929
+2026-12-15 16:13:55,019 | DEBUG |   lesion_dice: 0.6913
+2026-12-15 16:13:55,019 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:13:55,019 | DEBUG |   macro_f1: 0.7983
+2026-12-15 16:13:55,019 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:13:55,019 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:13:55,019 | DEBUG |   malignant_auc: 0.8924
+2026-12-15 16:13:55,019 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:13:55,019 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:13:55,019 | DEBUG |     benign: [6, 43, 15]
+2026-12-15 16:13:55,019 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:13:55,019 | DEBUG |   learning_rate: 0.000729
+2026-12-15 16:13:55,019 | DEBUG |   Score: 0.7448, best score: 0.7574
+2026-12-15 16:13:55,019 | DEBUG |   Early stopping counter: 4 out of 30
+2026-12-15 16:13:55,019 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:01,272 | INFO | Epoch 39/100 - Train Loss: 0.6862, Val Loss: 0.7462, Train Acc: 0.8009, Val Acc: 0.7788, Dice: 0.6967, IoU: 0.5997, F1: 0.7905, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:14:01,272 | DEBUG |   train - BCE: 0.1134, Dice Loss: 0.3046, Classification Loss: 0.5362, Accuracy: 0.8009
+2026-12-15 16:14:01,272 | DEBUG |   val - BCE: 0.1655, Dice Loss: 0.2810, Classification Loss: 0.5994, Accuracy: 0.7788
+2026-12-15 16:14:01,272 | DEBUG |   lesion_iou: 0.5997
+2026-12-15 16:14:01,272 | DEBUG |   lesion_dice: 0.6967
+2026-12-15 16:14:01,272 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:14:01,272 | DEBUG |   macro_f1: 0.7905
+2026-12-15 16:14:01,272 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:14:01,272 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:14:01,272 | DEBUG |   malignant_auc: 0.8889
+2026-12-15 16:14:01,272 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:01,272 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:01,272 | DEBUG |     benign: [6, 43, 15]
+2026-12-15 16:14:01,272 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:14:01,272 | DEBUG |   learning_rate: 0.000715
+2026-12-15 16:14:01,272 | DEBUG |   Score: 0.7436, best score: 0.7574
+2026-12-15 16:14:01,272 | DEBUG |   Early stopping counter: 5 out of 30
+2026-12-15 16:14:01,272 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:07,532 | INFO | Epoch 40/100 - Train Loss: 0.7640, Val Loss: 0.7461, Train Acc: 0.7559, Val Acc: 0.7876, Dice: 0.6962, IoU: 0.5985, F1: 0.7940, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:14:07,532 | DEBUG |   train - BCE: 0.1182, Dice Loss: 0.3252, Classification Loss: 0.6413, Accuracy: 0.7559
+2026-12-15 16:14:07,532 | DEBUG |   val - BCE: 0.1657, Dice Loss: 0.2810, Classification Loss: 0.5989, Accuracy: 0.7876
+2026-12-15 16:14:07,532 | DEBUG |   lesion_iou: 0.5985
+2026-12-15 16:14:07,532 | DEBUG |   lesion_dice: 0.6962
+2026-12-15 16:14:07,533 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:14:07,533 | DEBUG |   macro_f1: 0.7940
+2026-12-15 16:14:07,533 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:14:07,533 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:14:07,533 | DEBUG |   malignant_auc: 0.8843
+2026-12-15 16:14:07,533 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:07,533 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:07,533 | DEBUG |     benign: [7, 44, 13]
+2026-12-15 16:14:07,533 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:14:07,533 | DEBUG |   learning_rate: 0.000700
+2026-12-15 16:14:07,533 | DEBUG |   Score: 0.7451, best score: 0.7574
+2026-12-15 16:14:07,533 | DEBUG |   Early stopping counter: 6 out of 30
+2026-12-15 16:14:07,533 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:13,778 | INFO | Epoch 41/100 - Train Loss: 0.7282, Val Loss: 0.7398, Train Acc: 0.7816, Val Acc: 0.8053, Dice: 0.7026, IoU: 0.6060, F1: 0.8116, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:14:13,778 | DEBUG |   train - BCE: 0.1329, Dice Loss: 0.3123, Classification Loss: 0.5659, Accuracy: 0.7816
+2026-12-15 16:14:13,778 | DEBUG |   val - BCE: 0.1628, Dice Loss: 0.2764, Classification Loss: 0.6012, Accuracy: 0.8053
+2026-12-15 16:14:13,778 | DEBUG |   lesion_iou: 0.6060
+2026-12-15 16:14:13,778 | DEBUG |   lesion_dice: 0.7026
+2026-12-15 16:14:13,778 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:14:13,778 | DEBUG |   macro_f1: 0.8116
+2026-12-15 16:14:13,778 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:14:13,778 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:14:13,778 | DEBUG |   malignant_auc: 0.8839
+2026-12-15 16:14:13,778 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:13,778 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:13,778 | DEBUG |     benign: [6, 46, 12]
+2026-12-15 16:14:13,778 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:14:13,778 | DEBUG |   learning_rate: 0.000685
+2026-12-15 16:14:13,778 | DEBUG |   Score: 0.7571, best score: 0.7574
+2026-12-15 16:14:13,778 | DEBUG |   Early stopping counter: 7 out of 30
+2026-12-15 16:14:13,778 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:20,053 | INFO | Epoch 42/100 - Train Loss: 0.6605, Val Loss: 0.7399, Train Acc: 0.8180, Val Acc: 0.7965, Dice: 0.6975, IoU: 0.5987, F1: 0.8045, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:14:20,053 | DEBUG |   train - BCE: 0.1130, Dice Loss: 0.3226, Classification Loss: 0.4499, Accuracy: 0.8180
+2026-12-15 16:14:20,053 | DEBUG |   val - BCE: 0.1600, Dice Loss: 0.2771, Classification Loss: 0.6055, Accuracy: 0.7965
+2026-12-15 16:14:20,053 | DEBUG |   lesion_iou: 0.5987
+2026-12-15 16:14:20,053 | DEBUG |   lesion_dice: 0.6975
+2026-12-15 16:14:20,053 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:14:20,053 | DEBUG |   macro_f1: 0.8045
+2026-12-15 16:14:20,053 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:14:20,053 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:14:20,053 | DEBUG |   malignant_auc: 0.8812
+2026-12-15 16:14:20,053 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:20,053 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:20,053 | DEBUG |     benign: [6, 45, 13]
+2026-12-15 16:14:20,053 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:14:20,053 | DEBUG |   learning_rate: 0.000670
+2026-12-15 16:14:20,053 | DEBUG |   Score: 0.7510, best score: 0.7574
+2026-12-15 16:14:20,053 | DEBUG |   Early stopping counter: 8 out of 30
+2026-12-15 16:14:20,054 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:26,339 | INFO | Epoch 43/100 - Train Loss: 0.6985, Val Loss: 0.7517, Train Acc: 0.7666, Val Acc: 0.7965, Dice: 0.6958, IoU: 0.5965, F1: 0.8045, Malignant Recall: 0.8750, Time: 5.9s
+2026-12-15 16:14:26,339 | DEBUG |   train - BCE: 0.1160, Dice Loss: 0.3142, Classification Loss: 0.5366, Accuracy: 0.7666
+2026-12-15 16:14:26,339 | DEBUG |   val - BCE: 0.1593, Dice Loss: 0.2769, Classification Loss: 0.6308, Accuracy: 0.7965
+2026-12-15 16:14:26,339 | DEBUG |   lesion_iou: 0.5965
+2026-12-15 16:14:26,339 | DEBUG |   lesion_dice: 0.6958
+2026-12-15 16:14:26,339 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:14:26,339 | DEBUG |   macro_f1: 0.8045
+2026-12-15 16:14:26,339 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:14:26,339 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:14:26,339 | DEBUG |   malignant_auc: 0.8800
+2026-12-15 16:14:26,339 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:26,339 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:26,339 | DEBUG |     benign: [6, 45, 13]
+2026-12-15 16:14:26,339 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:14:26,339 | DEBUG |   learning_rate: 0.000655
+2026-12-15 16:14:26,339 | DEBUG |   Score: 0.7502, best score: 0.7574
+2026-12-15 16:14:26,339 | DEBUG |   Early stopping counter: 9 out of 30
+2026-12-15 16:14:26,339 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:32,609 | INFO | Epoch 44/100 - Train Loss: 0.6833, Val Loss: 0.7492, Train Acc: 0.7901, Val Acc: 0.7965, Dice: 0.6969, IoU: 0.5977, F1: 0.8045, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:14:32,609 | DEBUG |   train - BCE: 0.1224, Dice Loss: 0.3252, Classification Loss: 0.4713, Accuracy: 0.7901
+2026-12-15 16:14:32,609 | DEBUG |   val - BCE: 0.1573, Dice Loss: 0.2774, Classification Loss: 0.6290, Accuracy: 0.7965
+2026-12-15 16:14:32,609 | DEBUG |   lesion_iou: 0.5977
+2026-12-15 16:14:32,609 | DEBUG |   lesion_dice: 0.6969
+2026-12-15 16:14:32,609 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:14:32,609 | DEBUG |   macro_f1: 0.8045
+2026-12-15 16:14:32,609 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:14:32,609 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:14:32,609 | DEBUG |   malignant_auc: 0.8812
+2026-12-15 16:14:32,609 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:32,609 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:32,609 | DEBUG |     benign: [6, 45, 13]
+2026-12-15 16:14:32,609 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:14:32,609 | DEBUG |   learning_rate: 0.000640
+2026-12-15 16:14:32,609 | DEBUG |   Score: 0.7507, best score: 0.7574
+2026-12-15 16:14:32,609 | DEBUG |   Early stopping counter: 10 out of 30
+2026-12-15 16:14:32,609 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:39,257 | INFO | Epoch 45/100 - Train Loss: 0.6680, Val Loss: 0.7406, Train Acc: 0.8094, Val Acc: 0.7965, Dice: 0.6981, IoU: 0.5989, F1: 0.8045, Malignant Recall: 0.8750, Time: 6.2s
+2026-12-15 16:14:39,257 | DEBUG |   train - BCE: 0.1317, Dice Loss: 0.3057, Classification Loss: 0.4612, Accuracy: 0.8094
+2026-12-15 16:14:39,257 | DEBUG |   val - BCE: 0.1559, Dice Loss: 0.2742, Classification Loss: 0.6209, Accuracy: 0.7965
+2026-12-15 16:14:39,257 | DEBUG |   lesion_iou: 0.5989
+2026-12-15 16:14:39,257 | DEBUG |   lesion_dice: 0.6981
+2026-12-15 16:14:39,257 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:14:39,257 | DEBUG |   macro_f1: 0.8045
+2026-12-15 16:14:39,257 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:14:39,257 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:14:39,257 | DEBUG |   malignant_auc: 0.8835
+2026-12-15 16:14:39,257 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:39,257 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:39,257 | DEBUG |     benign: [6, 45, 13]
+2026-12-15 16:14:39,257 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:14:39,257 | DEBUG |   learning_rate: 0.000624
+2026-12-15 16:14:39,257 | DEBUG |   Score: 0.7513, best score: 0.7574
+2026-12-15 16:14:39,257 | DEBUG |   Early stopping counter: 11 out of 30
+2026-12-15 16:14:39,257 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:45,471 | INFO | Epoch 46/100 - Train Loss: 0.6346, Val Loss: 0.7404, Train Acc: 0.7752, Val Acc: 0.7965, Dice: 0.6960, IoU: 0.5964, F1: 0.8045, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:14:45,471 | DEBUG |   train - BCE: 0.1098, Dice Loss: 0.2921, Classification Loss: 0.4653, Accuracy: 0.7752
+2026-12-15 16:14:45,471 | DEBUG |   val - BCE: 0.1576, Dice Loss: 0.2765, Classification Loss: 0.6128, Accuracy: 0.7965
+2026-12-15 16:14:45,471 | DEBUG |   lesion_iou: 0.5964
+2026-12-15 16:14:45,471 | DEBUG |   lesion_dice: 0.6960
+2026-12-15 16:14:45,471 | DEBUG |   normal_clean_rate: 0.4118
+2026-12-15 16:14:45,471 | DEBUG |   macro_f1: 0.8045
+2026-12-15 16:14:45,471 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:14:45,471 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:14:45,471 | DEBUG |   malignant_auc: 0.8839
+2026-12-15 16:14:45,471 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:45,471 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:45,471 | DEBUG |     benign: [6, 45, 13]
+2026-12-15 16:14:45,471 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:14:45,471 | DEBUG |   learning_rate: 0.000608
+2026-12-15 16:14:45,471 | DEBUG |   Score: 0.7503, best score: 0.7574
+2026-12-15 16:14:45,471 | DEBUG |   Early stopping counter: 12 out of 30
+2026-12-15 16:14:45,471 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:51,700 | INFO | Epoch 47/100 - Train Loss: 0.6444, Val Loss: 0.7303, Train Acc: 0.8051, Val Acc: 0.8053, Dice: 0.6986, IoU: 0.6001, F1: 0.8153, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:14:51,700 | DEBUG |   train - BCE: 0.1095, Dice Loss: 0.2964, Classification Loss: 0.4769, Accuracy: 0.8051
+2026-12-15 16:14:51,700 | DEBUG |   val - BCE: 0.1570, Dice Loss: 0.2746, Classification Loss: 0.5976, Accuracy: 0.8053
+2026-12-15 16:14:51,700 | DEBUG |   lesion_iou: 0.6001
+2026-12-15 16:14:51,700 | DEBUG |   lesion_dice: 0.6986
+2026-12-15 16:14:51,700 | DEBUG |   normal_clean_rate: 0.4118
+2026-12-15 16:14:51,700 | DEBUG |   macro_f1: 0.8153
+2026-12-15 16:14:51,700 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:14:51,700 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:14:51,700 | DEBUG |   malignant_auc: 0.8831
+2026-12-15 16:14:51,700 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:51,700 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:51,700 | DEBUG |     benign: [5, 46, 13]
+2026-12-15 16:14:51,700 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:14:51,700 | DEBUG |   learning_rate: 0.000593
+2026-12-15 16:14:51,700 | DEBUG |   Score: 0.7570, best score: 0.7574
+2026-12-15 16:14:51,700 | DEBUG |   Early stopping counter: 13 out of 30
+2026-12-15 16:14:51,700 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:14:57,953 | INFO | Epoch 48/100 - Train Loss: 0.6235, Val Loss: 0.7177, Train Acc: 0.8201, Val Acc: 0.7965, Dice: 0.7028, IoU: 0.6066, F1: 0.8073, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:14:57,953 | DEBUG |   train - BCE: 0.1345, Dice Loss: 0.3027, Classification Loss: 0.3728, Accuracy: 0.8201
+2026-12-15 16:14:57,953 | DEBUG |   val - BCE: 0.1544, Dice Loss: 0.2719, Classification Loss: 0.5827, Accuracy: 0.7965
+2026-12-15 16:14:57,953 | DEBUG |   lesion_iou: 0.6066
+2026-12-15 16:14:57,953 | DEBUG |   lesion_dice: 0.7028
+2026-12-15 16:14:57,953 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:14:57,953 | DEBUG |   macro_f1: 0.8073
+2026-12-15 16:14:57,953 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:14:57,954 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:14:57,954 | DEBUG |   malignant_auc: 0.8908
+2026-12-15 16:14:57,954 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:14:57,954 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:14:57,954 | DEBUG |     benign: [5, 46, 13]
+2026-12-15 16:14:57,954 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:14:57,954 | DEBUG |   learning_rate: 0.000577
+2026-12-15 16:14:57,954 | DEBUG |   Score: 0.7550, best score: 0.7574
+2026-12-15 16:14:57,954 | DEBUG |   Early stopping counter: 14 out of 30
+2026-12-15 16:14:57,954 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:15:04,219 | INFO | Epoch 49/100 - Train Loss: 0.6387, Val Loss: 0.7110, Train Acc: 0.7987, Val Acc: 0.7876, Dice: 0.7082, IoU: 0.6148, F1: 0.7911, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:15:04,219 | DEBUG |   train - BCE: 0.1246, Dice Loss: 0.2926, Classification Loss: 0.4430, Accuracy: 0.7987
+2026-12-15 16:15:04,219 | DEBUG |   val - BCE: 0.1557, Dice Loss: 0.2669, Classification Loss: 0.5768, Accuracy: 0.7876
+2026-12-15 16:15:04,219 | DEBUG |   lesion_iou: 0.6148
+2026-12-15 16:15:04,219 | DEBUG |   lesion_dice: 0.7082
+2026-12-15 16:15:04,219 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:15:04,219 | DEBUG |   macro_f1: 0.7911
+2026-12-15 16:15:04,219 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:15:04,219 | DEBUG |   malignant_specificity: 0.8148
+2026-12-15 16:15:04,219 | DEBUG |   malignant_auc: 0.8939
+2026-12-15 16:15:04,219 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:15:04,219 | DEBUG |     normal: [15, 0, 2]
+2026-12-15 16:15:04,219 | DEBUG |     benign: [4, 47, 13]
+2026-12-15 16:15:04,220 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:15:04,220 | DEBUG |   learning_rate: 0.000561
+2026-12-15 16:15:04,220 | DEBUG |   Score: 0.7497, best score: 0.7574
+2026-12-15 16:15:04,220 | DEBUG |   Early stopping counter: 15 out of 30
+2026-12-15 16:15:04,220 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:15:10,484 | INFO | Epoch 50/100 - Train Loss: 0.6350, Val Loss: 0.7012, Train Acc: 0.7944, Val Acc: 0.7876, Dice: 0.7084, IoU: 0.6150, F1: 0.7951, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:15:10,484 | DEBUG |   train - BCE: 0.1137, Dice Loss: 0.3053, Classification Loss: 0.4320, Accuracy: 0.7944
+2026-12-15 16:15:10,484 | DEBUG |   val - BCE: 0.1557, Dice Loss: 0.2666, Classification Loss: 0.5576, Accuracy: 0.7876
+2026-12-15 16:15:10,484 | DEBUG |   lesion_iou: 0.6150
+2026-12-15 16:15:10,484 | DEBUG |   lesion_dice: 0.7084
+2026-12-15 16:15:10,484 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:15:10,484 | DEBUG |   macro_f1: 0.7951
+2026-12-15 16:15:10,484 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:15:10,484 | DEBUG |   malignant_specificity: 0.8395
+2026-12-15 16:15:10,484 | DEBUG |   malignant_auc: 0.8974
+2026-12-15 16:15:10,484 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:15:10,484 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:15:10,484 | DEBUG |     benign: [5, 46, 13]
+2026-12-15 16:15:10,484 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:15:10,484 | DEBUG |   learning_rate: 0.000545
+2026-12-15 16:15:10,484 | DEBUG |   Score: 0.7518, best score: 0.7574
+2026-12-15 16:15:10,484 | DEBUG |   Early stopping counter: 16 out of 30
+2026-12-15 16:15:10,484 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:15:16,832 | INFO | Epoch 51/100 - Train Loss: 0.5876, Val Loss: 0.6841, Train Acc: 0.8266, Val Acc: 0.8407, Dice: 0.7097, IoU: 0.6169, F1: 0.8550, Malignant Recall: 0.8438, Time: 5.8s (best)
+2026-12-15 16:15:16,832 | DEBUG |   train - BCE: 0.1131, Dice Loss: 0.2840, Classification Loss: 0.3811, Accuracy: 0.8266
+2026-12-15 16:15:16,832 | DEBUG |   val - BCE: 0.1543, Dice Loss: 0.2658, Classification Loss: 0.5280, Accuracy: 0.8407
+2026-12-15 16:15:16,832 | DEBUG |   lesion_iou: 0.6169
+2026-12-15 16:15:16,832 | DEBUG |   lesion_dice: 0.7097
+2026-12-15 16:15:16,832 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:15:16,832 | DEBUG |   macro_f1: 0.8550
+2026-12-15 16:15:16,832 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:15:16,832 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:15:16,832 | DEBUG |   malignant_auc: 0.9032
+2026-12-15 16:15:16,832 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:15:16,832 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:15:16,832 | DEBUG |     benign: [1, 52, 11]
+2026-12-15 16:15:16,832 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:15:16,832 | DEBUG |   learning_rate: 0.000529
+2026-12-15 16:15:16,832 | DEBUG |   Score: 0.7823, best score: 0.7823
+2026-12-15 16:15:16,832 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:15:16,833 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:15:23,182 | INFO | Epoch 52/100 - Train Loss: 0.6326, Val Loss: 0.6743, Train Acc: 0.8373, Val Acc: 0.8584, Dice: 0.7127, IoU: 0.6209, F1: 0.8634, Malignant Recall: 0.8750, Time: 5.8s (best)
+2026-12-15 16:15:23,182 | DEBUG |   train - BCE: 0.1315, Dice Loss: 0.3142, Classification Loss: 0.3739, Accuracy: 0.8373
+2026-12-15 16:15:23,182 | DEBUG |   val - BCE: 0.1514, Dice Loss: 0.2652, Classification Loss: 0.5156, Accuracy: 0.8584
+2026-12-15 16:15:23,182 | DEBUG |   lesion_iou: 0.6209
+2026-12-15 16:15:23,182 | DEBUG |   lesion_dice: 0.7127
+2026-12-15 16:15:23,182 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:15:23,182 | DEBUG |   macro_f1: 0.8634
+2026-12-15 16:15:23,182 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:15:23,182 | DEBUG |   malignant_specificity: 0.8765
+2026-12-15 16:15:23,182 | DEBUG |   malignant_auc: 0.9074
+2026-12-15 16:15:23,182 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:15:23,182 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:15:23,182 | DEBUG |     benign: [1, 53, 10]
+2026-12-15 16:15:23,183 | DEBUG |     malignant: [1, 3, 28]
+2026-12-15 16:15:23,183 | DEBUG |   learning_rate: 0.000513
+2026-12-15 16:15:23,183 | DEBUG |   Score: 0.7881, best score: 0.7881
+2026-12-15 16:15:23,183 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:15:23,183 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:15:29,529 | INFO | Epoch 53/100 - Train Loss: 0.6145, Val Loss: 0.6742, Train Acc: 0.8287, Val Acc: 0.8673, Dice: 0.7118, IoU: 0.6206, F1: 0.8812, Malignant Recall: 0.8750, Time: 5.8s (best)
+2026-12-15 16:15:29,529 | DEBUG |   train - BCE: 0.1070, Dice Loss: 0.2903, Classification Loss: 0.4343, Accuracy: 0.8287
+2026-12-15 16:15:29,529 | DEBUG |   val - BCE: 0.1516, Dice Loss: 0.2662, Classification Loss: 0.5126, Accuracy: 0.8673
+2026-12-15 16:15:29,529 | DEBUG |   lesion_iou: 0.6206
+2026-12-15 16:15:29,529 | DEBUG |   lesion_dice: 0.7118
+2026-12-15 16:15:29,529 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:15:29,529 | DEBUG |   macro_f1: 0.8812
+2026-12-15 16:15:29,529 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:15:29,529 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:15:29,529 | DEBUG |   malignant_auc: 0.9097
+2026-12-15 16:15:29,529 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:15:29,529 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:15:29,529 | DEBUG |     benign: [0, 53, 11]
+2026-12-15 16:15:29,529 | DEBUG |     malignant: [1, 3, 28]
+2026-12-15 16:15:29,529 | DEBUG |   learning_rate: 0.000497
+2026-12-15 16:15:29,529 | DEBUG |   Score: 0.7965, best score: 0.7965
+2026-12-15 16:15:29,529 | DEBUG |   Early stopping counter: 0 out of 30
+2026-12-15 16:15:29,529 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:15:35,758 | INFO | Epoch 54/100 - Train Loss: 0.6063, Val Loss: 0.6685, Train Acc: 0.8266, Val Acc: 0.8496, Dice: 0.7130, IoU: 0.6211, F1: 0.8574, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:15:35,758 | DEBUG |   train - BCE: 0.1069, Dice Loss: 0.3004, Classification Loss: 0.3979, Accuracy: 0.8266
+2026-12-15 16:15:35,758 | DEBUG |   val - BCE: 0.1503, Dice Loss: 0.2656, Classification Loss: 0.5051, Accuracy: 0.8496
+2026-12-15 16:15:35,758 | DEBUG |   lesion_iou: 0.6211
+2026-12-15 16:15:35,758 | DEBUG |   lesion_dice: 0.7130
+2026-12-15 16:15:35,759 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:15:35,759 | DEBUG |   macro_f1: 0.8574
+2026-12-15 16:15:35,759 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:15:35,759 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:15:35,759 | DEBUG |   malignant_auc: 0.9090
+2026-12-15 16:15:35,759 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:15:35,759 | DEBUG |     normal: [17, 0, 0]
+2026-12-15 16:15:35,759 | DEBUG |     benign: [2, 51, 11]
+2026-12-15 16:15:35,759 | DEBUG |     malignant: [1, 3, 28]
+2026-12-15 16:15:35,759 | DEBUG |   learning_rate: 0.000481
+2026-12-15 16:15:35,759 | DEBUG |   Score: 0.7852, best score: 0.7965
+2026-12-15 16:15:35,759 | DEBUG |   Early stopping counter: 1 out of 30
+2026-12-15 16:15:35,759 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:15:41,995 | INFO | Epoch 55/100 - Train Loss: 0.5528, Val Loss: 0.6671, Train Acc: 0.8544, Val Acc: 0.8407, Dice: 0.7145, IoU: 0.6230, F1: 0.8522, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:15:41,996 | DEBUG |   train - BCE: 0.1102, Dice Loss: 0.2834, Classification Loss: 0.3183, Accuracy: 0.8544
+2026-12-15 16:15:41,996 | DEBUG |   val - BCE: 0.1493, Dice Loss: 0.2652, Classification Loss: 0.5051, Accuracy: 0.8407
+2026-12-15 16:15:41,996 | DEBUG |   lesion_iou: 0.6230
+2026-12-15 16:15:41,996 | DEBUG |   lesion_dice: 0.7145
+2026-12-15 16:15:41,996 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:15:41,996 | DEBUG |   macro_f1: 0.8522
+2026-12-15 16:15:41,996 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:15:41,996 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:15:41,996 | DEBUG |   malignant_auc: 0.9066
+2026-12-15 16:15:41,996 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:15:41,996 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:15:41,996 | DEBUG |     benign: [0, 53, 11]
+2026-12-15 16:15:41,996 | DEBUG |     malignant: [1, 5, 26]
+2026-12-15 16:15:41,996 | DEBUG |   learning_rate: 0.000465
+2026-12-15 16:15:41,996 | DEBUG |   Score: 0.7833, best score: 0.7965
+2026-12-15 16:15:41,996 | DEBUG |   Early stopping counter: 2 out of 30
+2026-12-15 16:15:41,996 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:15:48,220 | INFO | Epoch 56/100 - Train Loss: 0.5468, Val Loss: 0.6661, Train Acc: 0.8565, Val Acc: 0.8496, Dice: 0.7150, IoU: 0.6230, F1: 0.8676, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:15:48,220 | DEBUG |   train - BCE: 0.1085, Dice Loss: 0.2693, Classification Loss: 0.3381, Accuracy: 0.8565
+2026-12-15 16:15:48,220 | DEBUG |   val - BCE: 0.1507, Dice Loss: 0.2634, Classification Loss: 0.5041, Accuracy: 0.8496
+2026-12-15 16:15:48,220 | DEBUG |   lesion_iou: 0.6230
+2026-12-15 16:15:48,220 | DEBUG |   lesion_dice: 0.7150
+2026-12-15 16:15:48,220 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:15:48,220 | DEBUG |   macro_f1: 0.8676
+2026-12-15 16:15:48,220 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:15:48,220 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:15:48,220 | DEBUG |   malignant_auc: 0.9109
+2026-12-15 16:15:48,220 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:15:48,220 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:15:48,220 | DEBUG |     benign: [0, 53, 11]
+2026-12-15 16:15:48,220 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:15:48,220 | DEBUG |   learning_rate: 0.000449
+2026-12-15 16:15:48,220 | DEBUG |   Score: 0.7913, best score: 0.7965
+2026-12-15 16:15:48,220 | DEBUG |   Early stopping counter: 3 out of 30
+2026-12-15 16:15:48,220 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:15:54,440 | INFO | Epoch 57/100 - Train Loss: 0.5475, Val Loss: 0.6632, Train Acc: 0.8544, Val Acc: 0.8584, Dice: 0.7125, IoU: 0.6201, F1: 0.8770, Malignant Recall: 0.9062, Time: 5.8s
+2026-12-15 16:15:54,440 | DEBUG |   train - BCE: 0.1111, Dice Loss: 0.2730, Classification Loss: 0.3269, Accuracy: 0.8544
+2026-12-15 16:15:54,440 | DEBUG |   val - BCE: 0.1509, Dice Loss: 0.2642, Classification Loss: 0.4961, Accuracy: 0.8584
+2026-12-15 16:15:54,440 | DEBUG |   lesion_iou: 0.6201
+2026-12-15 16:15:54,440 | DEBUG |   lesion_dice: 0.7125
+2026-12-15 16:15:54,440 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:15:54,440 | DEBUG |   macro_f1: 0.8770
+2026-12-15 16:15:54,440 | DEBUG |   malignant_recall: 0.9062
+2026-12-15 16:15:54,440 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:15:54,441 | DEBUG |   malignant_auc: 0.9113
+2026-12-15 16:15:54,441 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:15:54,441 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:15:54,441 | DEBUG |     benign: [0, 52, 12]
+2026-12-15 16:15:54,441 | DEBUG |     malignant: [0, 3, 29]
+2026-12-15 16:15:54,441 | DEBUG |   learning_rate: 0.000433
+2026-12-15 16:15:54,441 | DEBUG |   Score: 0.7947, best score: 0.7965
+2026-12-15 16:15:54,441 | DEBUG |   Early stopping counter: 4 out of 30
+2026-12-15 16:15:54,441 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:00,674 | INFO | Epoch 58/100 - Train Loss: 0.6247, Val Loss: 0.6645, Train Acc: 0.8330, Val Acc: 0.8496, Dice: 0.7127, IoU: 0.6215, F1: 0.8690, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:16:00,674 | DEBUG |   train - BCE: 0.1181, Dice Loss: 0.2807, Classification Loss: 0.4518, Accuracy: 0.8330
+2026-12-15 16:16:00,674 | DEBUG |   val - BCE: 0.1526, Dice Loss: 0.2640, Classification Loss: 0.4958, Accuracy: 0.8496
+2026-12-15 16:16:00,674 | DEBUG |   lesion_iou: 0.6215
+2026-12-15 16:16:00,674 | DEBUG |   lesion_dice: 0.7127
+2026-12-15 16:16:00,674 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:16:00,674 | DEBUG |   macro_f1: 0.8690
+2026-12-15 16:16:00,674 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:16:00,674 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:16:00,674 | DEBUG |   malignant_auc: 0.9136
+2026-12-15 16:16:00,674 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:00,674 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:16:00,674 | DEBUG |     benign: [0, 52, 12]
+2026-12-15 16:16:00,674 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:16:00,674 | DEBUG |   learning_rate: 0.000417
+2026-12-15 16:16:00,674 | DEBUG |   Score: 0.7909, best score: 0.7965
+2026-12-15 16:16:00,674 | DEBUG |   Early stopping counter: 5 out of 30
+2026-12-15 16:16:00,674 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:06,926 | INFO | Epoch 59/100 - Train Loss: 0.6048, Val Loss: 0.6650, Train Acc: 0.8330, Val Acc: 0.8496, Dice: 0.7146, IoU: 0.6227, F1: 0.8690, Malignant Recall: 0.8750, Time: 5.8s
+2026-12-15 16:16:06,926 | DEBUG |   train - BCE: 0.1065, Dice Loss: 0.2868, Classification Loss: 0.4229, Accuracy: 0.8330
+2026-12-15 16:16:06,926 | DEBUG |   val - BCE: 0.1516, Dice Loss: 0.2631, Classification Loss: 0.5007, Accuracy: 0.8496
+2026-12-15 16:16:06,926 | DEBUG |   lesion_iou: 0.6227
+2026-12-15 16:16:06,926 | DEBUG |   lesion_dice: 0.7146
+2026-12-15 16:16:06,926 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:16:06,926 | DEBUG |   macro_f1: 0.8690
+2026-12-15 16:16:06,926 | DEBUG |   malignant_recall: 0.8750
+2026-12-15 16:16:06,926 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:16:06,926 | DEBUG |   malignant_auc: 0.9109
+2026-12-15 16:16:06,926 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:06,926 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:16:06,926 | DEBUG |     benign: [0, 52, 12]
+2026-12-15 16:16:06,926 | DEBUG |     malignant: [0, 4, 28]
+2026-12-15 16:16:06,926 | DEBUG |   learning_rate: 0.000402
+2026-12-15 16:16:06,926 | DEBUG |   Score: 0.7918, best score: 0.7965
+2026-12-15 16:16:06,926 | DEBUG |   Early stopping counter: 6 out of 30
+2026-12-15 16:16:06,926 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:13,171 | INFO | Epoch 60/100 - Train Loss: 0.6067, Val Loss: 0.6442, Train Acc: 0.8180, Val Acc: 0.8319, Dice: 0.7214, IoU: 0.6319, F1: 0.8395, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:16:13,171 | DEBUG |   train - BCE: 0.1105, Dice Loss: 0.2781, Classification Loss: 0.4363, Accuracy: 0.8180
+2026-12-15 16:16:13,171 | DEBUG |   val - BCE: 0.1488, Dice Loss: 0.2555, Classification Loss: 0.4797, Accuracy: 0.8319
+2026-12-15 16:16:13,171 | DEBUG |   lesion_iou: 0.6319
+2026-12-15 16:16:13,171 | DEBUG |   lesion_dice: 0.7214
+2026-12-15 16:16:13,171 | DEBUG |   normal_clean_rate: 0.2941
+2026-12-15 16:16:13,171 | DEBUG |   macro_f1: 0.8395
+2026-12-15 16:16:13,171 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:16:13,171 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:16:13,171 | DEBUG |   malignant_auc: 0.9128
+2026-12-15 16:16:13,171 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:13,171 | DEBUG |     normal: [14, 2, 1]
+2026-12-15 16:16:13,171 | DEBUG |     benign: [0, 53, 11]
+2026-12-15 16:16:13,171 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:16:13,171 | DEBUG |   learning_rate: 0.000386
+2026-12-15 16:16:13,171 | DEBUG |   Score: 0.7805, best score: 0.7965
+2026-12-15 16:16:13,171 | DEBUG |   Early stopping counter: 7 out of 30
+2026-12-15 16:16:13,171 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:19,416 | INFO | Epoch 61/100 - Train Loss: 0.6414, Val Loss: 0.6381, Train Acc: 0.8287, Val Acc: 0.8319, Dice: 0.7205, IoU: 0.6308, F1: 0.8455, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:16:19,417 | DEBUG |   train - BCE: 0.1076, Dice Loss: 0.2883, Classification Loss: 0.4911, Accuracy: 0.8287
+2026-12-15 16:16:19,417 | DEBUG |   val - BCE: 0.1497, Dice Loss: 0.2555, Classification Loss: 0.4656, Accuracy: 0.8319
+2026-12-15 16:16:19,417 | DEBUG |   lesion_iou: 0.6308
+2026-12-15 16:16:19,417 | DEBUG |   lesion_dice: 0.7205
+2026-12-15 16:16:19,417 | DEBUG |   normal_clean_rate: 0.2353
+2026-12-15 16:16:19,417 | DEBUG |   macro_f1: 0.8455
+2026-12-15 16:16:19,417 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:16:19,417 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:16:19,417 | DEBUG |   malignant_auc: 0.9149
+2026-12-15 16:16:19,417 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:19,417 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:16:19,417 | DEBUG |     benign: [0, 52, 12]
+2026-12-15 16:16:19,417 | DEBUG |     malignant: [1, 5, 26]
+2026-12-15 16:16:19,417 | DEBUG |   learning_rate: 0.000370
+2026-12-15 16:16:19,417 | DEBUG |   Score: 0.7830, best score: 0.7965
+2026-12-15 16:16:19,417 | DEBUG |   Early stopping counter: 8 out of 30
+2026-12-15 16:16:19,417 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:25,672 | INFO | Epoch 62/100 - Train Loss: 0.5114, Val Loss: 0.6362, Train Acc: 0.8608, Val Acc: 0.8496, Dice: 0.7187, IoU: 0.6285, F1: 0.8676, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:16:25,672 | DEBUG |   train - BCE: 0.1035, Dice Loss: 0.2581, Classification Loss: 0.2998, Accuracy: 0.8608
+2026-12-15 16:16:25,672 | DEBUG |   val - BCE: 0.1528, Dice Loss: 0.2562, Classification Loss: 0.4545, Accuracy: 0.8496
+2026-12-15 16:16:25,672 | DEBUG |   lesion_iou: 0.6285
+2026-12-15 16:16:25,672 | DEBUG |   lesion_dice: 0.7187
+2026-12-15 16:16:25,672 | DEBUG |   normal_clean_rate: 0.3529
+2026-12-15 16:16:25,672 | DEBUG |   macro_f1: 0.8676
+2026-12-15 16:16:25,672 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:16:25,672 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:16:25,672 | DEBUG |   malignant_auc: 0.9178
+2026-12-15 16:16:25,672 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:25,672 | DEBUG |     normal: [16, 1, 0]
+2026-12-15 16:16:25,672 | DEBUG |     benign: [0, 53, 11]
+2026-12-15 16:16:25,672 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:16:25,672 | DEBUG |   learning_rate: 0.000355
+2026-12-15 16:16:25,672 | DEBUG |   Score: 0.7932, best score: 0.7965
+2026-12-15 16:16:25,672 | DEBUG |   Early stopping counter: 9 out of 30
+2026-12-15 16:16:25,672 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:31,881 | INFO | Epoch 63/100 - Train Loss: 0.5563, Val Loss: 0.6432, Train Acc: 0.8587, Val Acc: 0.8496, Dice: 0.7196, IoU: 0.6293, F1: 0.8614, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:16:31,881 | DEBUG |   train - BCE: 0.1033, Dice Loss: 0.2689, Classification Loss: 0.3683, Accuracy: 0.8587
+2026-12-15 16:16:31,881 | DEBUG |   val - BCE: 0.1521, Dice Loss: 0.2557, Classification Loss: 0.4710, Accuracy: 0.8496
+2026-12-15 16:16:31,881 | DEBUG |   lesion_iou: 0.6293
+2026-12-15 16:16:31,881 | DEBUG |   lesion_dice: 0.7196
+2026-12-15 16:16:31,881 | DEBUG |   normal_clean_rate: 0.4118
+2026-12-15 16:16:31,881 | DEBUG |   macro_f1: 0.8614
+2026-12-15 16:16:31,881 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:16:31,881 | DEBUG |   malignant_specificity: 0.8765
+2026-12-15 16:16:31,881 | DEBUG |   malignant_auc: 0.9163
+2026-12-15 16:16:31,881 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:31,881 | DEBUG |     normal: [15, 2, 0]
+2026-12-15 16:16:31,881 | DEBUG |     benign: [0, 54, 10]
+2026-12-15 16:16:31,881 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:16:31,881 | DEBUG |   learning_rate: 0.000340
+2026-12-15 16:16:31,881 | DEBUG |   Score: 0.7905, best score: 0.7965
+2026-12-15 16:16:31,881 | DEBUG |   Early stopping counter: 10 out of 30
+2026-12-15 16:16:31,882 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:38,089 | INFO | Epoch 64/100 - Train Loss: 0.4798, Val Loss: 0.6443, Train Acc: 0.8951, Val Acc: 0.8496, Dice: 0.7208, IoU: 0.6304, F1: 0.8545, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:16:38,089 | DEBUG |   train - BCE: 0.0973, Dice Loss: 0.2506, Classification Loss: 0.2639, Accuracy: 0.8951
+2026-12-15 16:16:38,089 | DEBUG |   val - BCE: 0.1530, Dice Loss: 0.2538, Classification Loss: 0.4751, Accuracy: 0.8496
+2026-12-15 16:16:38,089 | DEBUG |   lesion_iou: 0.6304
+2026-12-15 16:16:38,089 | DEBUG |   lesion_dice: 0.7208
+2026-12-15 16:16:38,089 | DEBUG |   normal_clean_rate: 0.4118
+2026-12-15 16:16:38,089 | DEBUG |   macro_f1: 0.8545
+2026-12-15 16:16:38,089 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:16:38,089 | DEBUG |   malignant_specificity: 0.8889
+2026-12-15 16:16:38,089 | DEBUG |   malignant_auc: 0.9163
+2026-12-15 16:16:38,089 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:38,089 | DEBUG |     normal: [14, 3, 0]
+2026-12-15 16:16:38,089 | DEBUG |     benign: [0, 55, 9]
+2026-12-15 16:16:38,089 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:16:38,089 | DEBUG |   learning_rate: 0.000325
+2026-12-15 16:16:38,089 | DEBUG |   Score: 0.7877, best score: 0.7965
+2026-12-15 16:16:38,089 | DEBUG |   Early stopping counter: 11 out of 30
+2026-12-15 16:16:38,089 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:44,299 | INFO | Epoch 65/100 - Train Loss: 0.5328, Val Loss: 0.6498, Train Acc: 0.8565, Val Acc: 0.8496, Dice: 0.7180, IoU: 0.6271, F1: 0.8599, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:16:44,299 | DEBUG |   train - BCE: 0.1107, Dice Loss: 0.2680, Classification Loss: 0.3083, Accuracy: 0.8565
+2026-12-15 16:16:44,299 | DEBUG |   val - BCE: 0.1533, Dice Loss: 0.2558, Classification Loss: 0.4816, Accuracy: 0.8496
+2026-12-15 16:16:44,299 | DEBUG |   lesion_iou: 0.6271
+2026-12-15 16:16:44,299 | DEBUG |   lesion_dice: 0.7180
+2026-12-15 16:16:44,299 | DEBUG |   normal_clean_rate: 0.4706
+2026-12-15 16:16:44,299 | DEBUG |   macro_f1: 0.8599
+2026-12-15 16:16:44,299 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:16:44,299 | DEBUG |   malignant_specificity: 0.8889
+2026-12-15 16:16:44,299 | DEBUG |   malignant_auc: 0.9144
+2026-12-15 16:16:44,299 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:44,299 | DEBUG |     normal: [15, 2, 0]
+2026-12-15 16:16:44,299 | DEBUG |     benign: [0, 55, 9]
+2026-12-15 16:16:44,299 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:16:44,299 | DEBUG |   learning_rate: 0.000310
+2026-12-15 16:16:44,299 | DEBUG |   Score: 0.7889, best score: 0.7965
+2026-12-15 16:16:44,299 | DEBUG |   Early stopping counter: 12 out of 30
+2026-12-15 16:16:44,299 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:50,502 | INFO | Epoch 66/100 - Train Loss: 0.4909, Val Loss: 0.6500, Train Acc: 0.8844, Val Acc: 0.8496, Dice: 0.7206, IoU: 0.6310, F1: 0.8614, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:16:50,502 | DEBUG |   train - BCE: 0.0951, Dice Loss: 0.2699, Classification Loss: 0.2519, Accuracy: 0.8844
+2026-12-15 16:16:50,502 | DEBUG |   val - BCE: 0.1538, Dice Loss: 0.2535, Classification Loss: 0.4854, Accuracy: 0.8496
+2026-12-15 16:16:50,502 | DEBUG |   lesion_iou: 0.6310
+2026-12-15 16:16:50,502 | DEBUG |   lesion_dice: 0.7206
+2026-12-15 16:16:50,502 | DEBUG |   normal_clean_rate: 0.5882
+2026-12-15 16:16:50,502 | DEBUG |   macro_f1: 0.8614
+2026-12-15 16:16:50,502 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:16:50,502 | DEBUG |   malignant_specificity: 0.8765
+2026-12-15 16:16:50,502 | DEBUG |   malignant_auc: 0.9194
+2026-12-15 16:16:50,502 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:50,502 | DEBUG |     normal: [15, 2, 0]
+2026-12-15 16:16:50,502 | DEBUG |     benign: [0, 54, 10]
+2026-12-15 16:16:50,502 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:16:50,502 | DEBUG |   learning_rate: 0.000295
+2026-12-15 16:16:50,502 | DEBUG |   Score: 0.7910, best score: 0.7965
+2026-12-15 16:16:50,502 | DEBUG |   Early stopping counter: 13 out of 30
+2026-12-15 16:16:50,502 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:16:56,752 | INFO | Epoch 67/100 - Train Loss: 0.5290, Val Loss: 0.6591, Train Acc: 0.8908, Val Acc: 0.8407, Dice: 0.7228, IoU: 0.6333, F1: 0.8477, Malignant Recall: 0.8438, Time: 5.8s
+2026-12-15 16:16:56,752 | DEBUG |   train - BCE: 0.0976, Dice Loss: 0.2474, Classification Loss: 0.3680, Accuracy: 0.8908
+2026-12-15 16:16:56,752 | DEBUG |   val - BCE: 0.1542, Dice Loss: 0.2515, Classification Loss: 0.5068, Accuracy: 0.8407
+2026-12-15 16:16:56,752 | DEBUG |   lesion_iou: 0.6333
+2026-12-15 16:16:56,752 | DEBUG |   lesion_dice: 0.7228
+2026-12-15 16:16:56,752 | DEBUG |   normal_clean_rate: 0.5882
+2026-12-15 16:16:56,752 | DEBUG |   macro_f1: 0.8477
+2026-12-15 16:16:56,752 | DEBUG |   malignant_recall: 0.8438
+2026-12-15 16:16:56,752 | DEBUG |   malignant_specificity: 0.8765
+2026-12-15 16:16:56,752 | DEBUG |   malignant_auc: 0.9225
+2026-12-15 16:16:56,752 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:16:56,752 | DEBUG |     normal: [14, 3, 0]
+2026-12-15 16:16:56,752 | DEBUG |     benign: [0, 54, 10]
+2026-12-15 16:16:56,752 | DEBUG |     malignant: [0, 5, 27]
+2026-12-15 16:16:56,752 | DEBUG |   learning_rate: 0.000281
+2026-12-15 16:16:56,752 | DEBUG |   Score: 0.7852, best score: 0.7965
+2026-12-15 16:16:56,752 | DEBUG |   Early stopping counter: 14 out of 30
+2026-12-15 16:16:56,752 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:02,971 | INFO | Epoch 68/100 - Train Loss: 0.5257, Val Loss: 0.6572, Train Acc: 0.8565, Val Acc: 0.8407, Dice: 0.7213, IoU: 0.6316, F1: 0.8447, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:02,972 | DEBUG |   train - BCE: 0.0983, Dice Loss: 0.2589, Classification Loss: 0.3370, Accuracy: 0.8565
+2026-12-15 16:17:02,972 | DEBUG |   val - BCE: 0.1550, Dice Loss: 0.2526, Classification Loss: 0.4992, Accuracy: 0.8407
+2026-12-15 16:17:02,972 | DEBUG |   lesion_iou: 0.6316
+2026-12-15 16:17:02,972 | DEBUG |   lesion_dice: 0.7213
+2026-12-15 16:17:02,972 | DEBUG |   normal_clean_rate: 0.4706
+2026-12-15 16:17:02,972 | DEBUG |   macro_f1: 0.8447
+2026-12-15 16:17:02,972 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:02,972 | DEBUG |   malignant_specificity: 0.8765
+2026-12-15 16:17:02,972 | DEBUG |   malignant_auc: 0.9190
+2026-12-15 16:17:02,972 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:02,972 | DEBUG |     normal: [14, 2, 1]
+2026-12-15 16:17:02,972 | DEBUG |     benign: [0, 55, 9]
+2026-12-15 16:17:02,972 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:02,972 | DEBUG |   learning_rate: 0.000267
+2026-12-15 16:17:02,972 | DEBUG |   Score: 0.7830, best score: 0.7965
+2026-12-15 16:17:02,972 | DEBUG |   Early stopping counter: 15 out of 30
+2026-12-15 16:17:02,972 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:09,210 | INFO | Epoch 69/100 - Train Loss: 0.4832, Val Loss: 0.6594, Train Acc: 0.8608, Val Acc: 0.8496, Dice: 0.7216, IoU: 0.6317, F1: 0.8531, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:09,210 | DEBUG |   train - BCE: 0.0951, Dice Loss: 0.2412, Classification Loss: 0.2939, Accuracy: 0.8608
+2026-12-15 16:17:09,210 | DEBUG |   val - BCE: 0.1550, Dice Loss: 0.2534, Classification Loss: 0.5019, Accuracy: 0.8496
+2026-12-15 16:17:09,210 | DEBUG |   lesion_iou: 0.6317
+2026-12-15 16:17:09,210 | DEBUG |   lesion_dice: 0.7216
+2026-12-15 16:17:09,210 | DEBUG |   normal_clean_rate: 0.4118
+2026-12-15 16:17:09,210 | DEBUG |   macro_f1: 0.8531
+2026-12-15 16:17:09,210 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:09,210 | DEBUG |   malignant_specificity: 0.9012
+2026-12-15 16:17:09,210 | DEBUG |   malignant_auc: 0.9167
+2026-12-15 16:17:09,210 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:09,210 | DEBUG |     normal: [14, 3, 0]
+2026-12-15 16:17:09,210 | DEBUG |     benign: [0, 56, 8]
+2026-12-15 16:17:09,210 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:09,210 | DEBUG |   learning_rate: 0.000253
+2026-12-15 16:17:09,210 | DEBUG |   Score: 0.7874, best score: 0.7965
+2026-12-15 16:17:09,210 | DEBUG |   Early stopping counter: 16 out of 30
+2026-12-15 16:17:09,210 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:15,422 | INFO | Epoch 70/100 - Train Loss: 0.4941, Val Loss: 0.6626, Train Acc: 0.8865, Val Acc: 0.8407, Dice: 0.7214, IoU: 0.6322, F1: 0.8462, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:15,422 | DEBUG |   train - BCE: 0.1015, Dice Loss: 0.2634, Classification Loss: 0.2586, Accuracy: 0.8865
+2026-12-15 16:17:15,422 | DEBUG |   val - BCE: 0.1540, Dice Loss: 0.2548, Classification Loss: 0.5074, Accuracy: 0.8407
+2026-12-15 16:17:15,422 | DEBUG |   lesion_iou: 0.6322
+2026-12-15 16:17:15,422 | DEBUG |   lesion_dice: 0.7214
+2026-12-15 16:17:15,422 | DEBUG |   normal_clean_rate: 0.4706
+2026-12-15 16:17:15,422 | DEBUG |   macro_f1: 0.8462
+2026-12-15 16:17:15,422 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:15,422 | DEBUG |   malignant_specificity: 0.8889
+2026-12-15 16:17:15,422 | DEBUG |   malignant_auc: 0.9159
+2026-12-15 16:17:15,422 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:15,422 | DEBUG |     normal: [14, 3, 0]
+2026-12-15 16:17:15,422 | DEBUG |     benign: [0, 55, 9]
+2026-12-15 16:17:15,422 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:15,422 | DEBUG |   learning_rate: 0.000239
+2026-12-15 16:17:15,422 | DEBUG |   Score: 0.7838, best score: 0.7965
+2026-12-15 16:17:15,422 | DEBUG |   Early stopping counter: 17 out of 30
+2026-12-15 16:17:15,422 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:21,682 | INFO | Epoch 71/100 - Train Loss: 0.4610, Val Loss: 0.6624, Train Acc: 0.8865, Val Acc: 0.8142, Dice: 0.7249, IoU: 0.6353, F1: 0.8260, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:21,682 | DEBUG |   train - BCE: 0.0970, Dice Loss: 0.2409, Classification Loss: 0.2461, Accuracy: 0.8865
+2026-12-15 16:17:21,682 | DEBUG |   val - BCE: 0.1527, Dice Loss: 0.2526, Classification Loss: 0.5142, Accuracy: 0.8142
+2026-12-15 16:17:21,682 | DEBUG |   lesion_iou: 0.6353
+2026-12-15 16:17:21,682 | DEBUG |   lesion_dice: 0.7249
+2026-12-15 16:17:21,682 | DEBUG |   normal_clean_rate: 0.4118
+2026-12-15 16:17:21,682 | DEBUG |   macro_f1: 0.8260
+2026-12-15 16:17:21,682 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:21,682 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:17:21,682 | DEBUG |   malignant_auc: 0.9198
+2026-12-15 16:17:21,682 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:21,682 | DEBUG |     normal: [14, 3, 0]
+2026-12-15 16:17:21,682 | DEBUG |     benign: [0, 52, 12]
+2026-12-15 16:17:21,682 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:21,682 | DEBUG |   learning_rate: 0.000226
+2026-12-15 16:17:21,682 | DEBUG |   Score: 0.7754, best score: 0.7965
+2026-12-15 16:17:21,682 | DEBUG |   Early stopping counter: 18 out of 30
+2026-12-15 16:17:21,682 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:27,902 | INFO | Epoch 72/100 - Train Loss: 0.4666, Val Loss: 0.6681, Train Acc: 0.9101, Val Acc: 0.8407, Dice: 0.7219, IoU: 0.6339, F1: 0.8462, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:27,903 | DEBUG |   train - BCE: 0.0965, Dice Loss: 0.2560, Classification Loss: 0.2281, Accuracy: 0.9101
+2026-12-15 16:17:27,903 | DEBUG |   val - BCE: 0.1556, Dice Loss: 0.2553, Classification Loss: 0.5144, Accuracy: 0.8407
+2026-12-15 16:17:27,903 | DEBUG |   lesion_iou: 0.6339
+2026-12-15 16:17:27,903 | DEBUG |   lesion_dice: 0.7219
+2026-12-15 16:17:27,903 | DEBUG |   normal_clean_rate: 0.5294
+2026-12-15 16:17:27,903 | DEBUG |   macro_f1: 0.8462
+2026-12-15 16:17:27,903 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:27,903 | DEBUG |   malignant_specificity: 0.8889
+2026-12-15 16:17:27,903 | DEBUG |   malignant_auc: 0.9186
+2026-12-15 16:17:27,903 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:27,903 | DEBUG |     normal: [14, 3, 0]
+2026-12-15 16:17:27,903 | DEBUG |     benign: [0, 55, 9]
+2026-12-15 16:17:27,903 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:27,903 | DEBUG |   learning_rate: 0.000213
+2026-12-15 16:17:27,903 | DEBUG |   Score: 0.7841, best score: 0.7965
+2026-12-15 16:17:27,903 | DEBUG |   Early stopping counter: 19 out of 30
+2026-12-15 16:17:27,903 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:34,118 | INFO | Epoch 73/100 - Train Loss: 0.4621, Val Loss: 0.6680, Train Acc: 0.9036, Val Acc: 0.8407, Dice: 0.7227, IoU: 0.6348, F1: 0.8462, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:34,118 | DEBUG |   train - BCE: 0.0867, Dice Loss: 0.2456, Classification Loss: 0.2594, Accuracy: 0.9036
+2026-12-15 16:17:34,118 | DEBUG |   val - BCE: 0.1554, Dice Loss: 0.2544, Classification Loss: 0.5165, Accuracy: 0.8407
+2026-12-15 16:17:34,118 | DEBUG |   lesion_iou: 0.6348
+2026-12-15 16:17:34,118 | DEBUG |   lesion_dice: 0.7227
+2026-12-15 16:17:34,118 | DEBUG |   normal_clean_rate: 0.5294
+2026-12-15 16:17:34,118 | DEBUG |   macro_f1: 0.8462
+2026-12-15 16:17:34,118 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:34,118 | DEBUG |   malignant_specificity: 0.8889
+2026-12-15 16:17:34,118 | DEBUG |   malignant_auc: 0.9201
+2026-12-15 16:17:34,118 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:34,119 | DEBUG |     normal: [14, 3, 0]
+2026-12-15 16:17:34,119 | DEBUG |     benign: [0, 55, 9]
+2026-12-15 16:17:34,119 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:34,119 | DEBUG |   learning_rate: 0.000200
+2026-12-15 16:17:34,119 | DEBUG |   Score: 0.7845, best score: 0.7965
+2026-12-15 16:17:34,119 | DEBUG |   Early stopping counter: 20 out of 30
+2026-12-15 16:17:34,119 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:40,348 | INFO | Epoch 74/100 - Train Loss: 0.4533, Val Loss: 0.6734, Train Acc: 0.9079, Val Acc: 0.8230, Dice: 0.7236, IoU: 0.6350, F1: 0.8327, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:40,348 | DEBUG |   train - BCE: 0.0992, Dice Loss: 0.2398, Classification Loss: 0.2285, Accuracy: 0.9079
+2026-12-15 16:17:40,348 | DEBUG |   val - BCE: 0.1547, Dice Loss: 0.2525, Classification Loss: 0.5324, Accuracy: 0.8230
+2026-12-15 16:17:40,348 | DEBUG |   lesion_iou: 0.6350
+2026-12-15 16:17:40,348 | DEBUG |   lesion_dice: 0.7236
+2026-12-15 16:17:40,348 | DEBUG |   normal_clean_rate: 0.4706
+2026-12-15 16:17:40,348 | DEBUG |   macro_f1: 0.8327
+2026-12-15 16:17:40,348 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:40,348 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:17:40,348 | DEBUG |   malignant_auc: 0.9182
+2026-12-15 16:17:40,348 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:40,348 | DEBUG |     normal: [14, 3, 0]
+2026-12-15 16:17:40,348 | DEBUG |     benign: [0, 53, 11]
+2026-12-15 16:17:40,348 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:40,348 | DEBUG |   learning_rate: 0.000188
+2026-12-15 16:17:40,348 | DEBUG |   Score: 0.7782, best score: 0.7965
+2026-12-15 16:17:40,348 | DEBUG |   Early stopping counter: 21 out of 30
+2026-12-15 16:17:40,348 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:46,546 | INFO | Epoch 75/100 - Train Loss: 0.4633, Val Loss: 0.6777, Train Acc: 0.8951, Val Acc: 0.8230, Dice: 0.7242, IoU: 0.6359, F1: 0.8327, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:46,547 | DEBUG |   train - BCE: 0.0900, Dice Loss: 0.2376, Classification Loss: 0.2713, Accuracy: 0.8951
+2026-12-15 16:17:46,547 | DEBUG |   val - BCE: 0.1544, Dice Loss: 0.2521, Classification Loss: 0.5424, Accuracy: 0.8230
+2026-12-15 16:17:46,547 | DEBUG |   lesion_iou: 0.6359
+2026-12-15 16:17:46,547 | DEBUG |   lesion_dice: 0.7242
+2026-12-15 16:17:46,547 | DEBUG |   normal_clean_rate: 0.5882
+2026-12-15 16:17:46,547 | DEBUG |   macro_f1: 0.8327
+2026-12-15 16:17:46,547 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:46,547 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:17:46,547 | DEBUG |   malignant_auc: 0.9178
+2026-12-15 16:17:46,547 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:46,547 | DEBUG |     normal: [14, 3, 0]
+2026-12-15 16:17:46,547 | DEBUG |     benign: [0, 53, 11]
+2026-12-15 16:17:46,547 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:46,547 | DEBUG |   learning_rate: 0.000175
+2026-12-15 16:17:46,547 | DEBUG |   Score: 0.7785, best score: 0.7965
+2026-12-15 16:17:46,547 | DEBUG |   Early stopping counter: 22 out of 30
+2026-12-15 16:17:46,547 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:52,761 | INFO | Epoch 76/100 - Train Loss: 0.4159, Val Loss: 0.6809, Train Acc: 0.9122, Val Acc: 0.8142, Dice: 0.7267, IoU: 0.6374, F1: 0.8169, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:52,761 | DEBUG |   train - BCE: 0.0913, Dice Loss: 0.2375, Classification Loss: 0.1743, Accuracy: 0.9122
+2026-12-15 16:17:52,761 | DEBUG |   val - BCE: 0.1547, Dice Loss: 0.2507, Classification Loss: 0.5510, Accuracy: 0.8142
+2026-12-15 16:17:52,761 | DEBUG |   lesion_iou: 0.6374
+2026-12-15 16:17:52,761 | DEBUG |   lesion_dice: 0.7267
+2026-12-15 16:17:52,761 | DEBUG |   normal_clean_rate: 0.6471
+2026-12-15 16:17:52,761 | DEBUG |   macro_f1: 0.8169
+2026-12-15 16:17:52,761 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:52,761 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:17:52,761 | DEBUG |   malignant_auc: 0.9171
+2026-12-15 16:17:52,761 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:52,761 | DEBUG |     normal: [13, 3, 1]
+2026-12-15 16:17:52,761 | DEBUG |     benign: [0, 53, 11]
+2026-12-15 16:17:52,761 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:52,761 | DEBUG |   learning_rate: 0.000164
+2026-12-15 16:17:52,761 | DEBUG |   Score: 0.7718, best score: 0.7965
+2026-12-15 16:17:52,762 | DEBUG |   Early stopping counter: 23 out of 30
+2026-12-15 16:17:52,762 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:17:58,964 | INFO | Epoch 77/100 - Train Loss: 0.4303, Val Loss: 0.6822, Train Acc: 0.9186, Val Acc: 0.8142, Dice: 0.7294, IoU: 0.6395, F1: 0.8169, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:17:58,964 | DEBUG |   train - BCE: 0.0826, Dice Loss: 0.2305, Classification Loss: 0.2343, Accuracy: 0.9186
+2026-12-15 16:17:58,964 | DEBUG |   val - BCE: 0.1539, Dice Loss: 0.2480, Classification Loss: 0.5606, Accuracy: 0.8142
+2026-12-15 16:17:58,964 | DEBUG |   lesion_iou: 0.6395
+2026-12-15 16:17:58,964 | DEBUG |   lesion_dice: 0.7294
+2026-12-15 16:17:58,964 | DEBUG |   normal_clean_rate: 0.6471
+2026-12-15 16:17:58,964 | DEBUG |   macro_f1: 0.8169
+2026-12-15 16:17:58,964 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:17:58,964 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:17:58,964 | DEBUG |   malignant_auc: 0.9201
+2026-12-15 16:17:58,964 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:17:58,964 | DEBUG |     normal: [13, 3, 1]
+2026-12-15 16:17:58,964 | DEBUG |     benign: [0, 53, 11]
+2026-12-15 16:17:58,964 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:17:58,964 | DEBUG |   learning_rate: 0.000152
+2026-12-15 16:17:58,964 | DEBUG |   Score: 0.7732, best score: 0.7965
+2026-12-15 16:17:58,964 | DEBUG |   Early stopping counter: 24 out of 30
+2026-12-15 16:17:58,965 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:18:05,187 | INFO | Epoch 78/100 - Train Loss: 0.4458, Val Loss: 0.6723, Train Acc: 0.9122, Val Acc: 0.8230, Dice: 0.7301, IoU: 0.6402, F1: 0.8250, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:18:05,187 | DEBUG |   train - BCE: 0.1023, Dice Loss: 0.2405, Classification Loss: 0.2060, Accuracy: 0.9122
+2026-12-15 16:18:05,187 | DEBUG |   val - BCE: 0.1544, Dice Loss: 0.2471, Classification Loss: 0.5417, Accuracy: 0.8230
+2026-12-15 16:18:05,187 | DEBUG |   lesion_iou: 0.6402
+2026-12-15 16:18:05,187 | DEBUG |   lesion_dice: 0.7301
+2026-12-15 16:18:05,187 | DEBUG |   normal_clean_rate: 0.6471
+2026-12-15 16:18:05,187 | DEBUG |   macro_f1: 0.8250
+2026-12-15 16:18:05,187 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:18:05,187 | DEBUG |   malignant_specificity: 0.8765
+2026-12-15 16:18:05,187 | DEBUG |   malignant_auc: 0.9178
+2026-12-15 16:18:05,187 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:18:05,187 | DEBUG |     normal: [13, 4, 0]
+2026-12-15 16:18:05,187 | DEBUG |     benign: [0, 54, 10]
+2026-12-15 16:18:05,187 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:18:05,187 | DEBUG |   learning_rate: 0.000141
+2026-12-15 16:18:05,187 | DEBUG |   Score: 0.7776, best score: 0.7965
+2026-12-15 16:18:05,187 | DEBUG |   Early stopping counter: 25 out of 30
+2026-12-15 16:18:05,187 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:18:11,386 | INFO | Epoch 79/100 - Train Loss: 0.4563, Val Loss: 0.6717, Train Acc: 0.9143, Val Acc: 0.8230, Dice: 0.7307, IoU: 0.6397, F1: 0.8222, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:18:11,386 | DEBUG |   train - BCE: 0.0953, Dice Loss: 0.2286, Classification Loss: 0.2647, Accuracy: 0.9143
+2026-12-15 16:18:11,386 | DEBUG |   val - BCE: 0.1534, Dice Loss: 0.2461, Classification Loss: 0.5444, Accuracy: 0.8230
+2026-12-15 16:18:11,386 | DEBUG |   lesion_iou: 0.6397
+2026-12-15 16:18:11,386 | DEBUG |   lesion_dice: 0.7307
+2026-12-15 16:18:11,386 | DEBUG |   normal_clean_rate: 0.5882
+2026-12-15 16:18:11,386 | DEBUG |   macro_f1: 0.8222
+2026-12-15 16:18:11,386 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:18:11,386 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:18:11,386 | DEBUG |   malignant_auc: 0.9163
+2026-12-15 16:18:11,386 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:18:11,386 | DEBUG |     normal: [13, 2, 2]
+2026-12-15 16:18:11,386 | DEBUG |     benign: [0, 54, 10]
+2026-12-15 16:18:11,386 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:18:11,386 | DEBUG |   learning_rate: 0.000130
+2026-12-15 16:18:11,386 | DEBUG |   Score: 0.7765, best score: 0.7965
+2026-12-15 16:18:11,386 | DEBUG |   Early stopping counter: 26 out of 30
+2026-12-15 16:18:11,386 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:18:17,591 | INFO | Epoch 80/100 - Train Loss: 0.4212, Val Loss: 0.6771, Train Acc: 0.9208, Val Acc: 0.8230, Dice: 0.7278, IoU: 0.6378, F1: 0.8222, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:18:17,592 | DEBUG |   train - BCE: 0.0901, Dice Loss: 0.2357, Classification Loss: 0.1909, Accuracy: 0.9208
+2026-12-15 16:18:17,592 | DEBUG |   val - BCE: 0.1543, Dice Loss: 0.2483, Classification Loss: 0.5491, Accuracy: 0.8230
+2026-12-15 16:18:17,592 | DEBUG |   lesion_iou: 0.6378
+2026-12-15 16:18:17,592 | DEBUG |   lesion_dice: 0.7278
+2026-12-15 16:18:17,592 | DEBUG |   normal_clean_rate: 0.5882
+2026-12-15 16:18:17,592 | DEBUG |   macro_f1: 0.8222
+2026-12-15 16:18:17,592 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:18:17,592 | DEBUG |   malignant_specificity: 0.8519
+2026-12-15 16:18:17,592 | DEBUG |   malignant_auc: 0.9178
+2026-12-15 16:18:17,592 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:18:17,592 | DEBUG |     normal: [13, 2, 2]
+2026-12-15 16:18:17,592 | DEBUG |     benign: [0, 54, 10]
+2026-12-15 16:18:17,592 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:18:17,592 | DEBUG |   learning_rate: 0.000120
+2026-12-15 16:18:17,592 | DEBUG |   Score: 0.7750, best score: 0.7965
+2026-12-15 16:18:17,592 | DEBUG |   Early stopping counter: 27 out of 30
+2026-12-15 16:18:17,592 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:18:23,826 | INFO | Epoch 81/100 - Train Loss: 0.4663, Val Loss: 0.6751, Train Acc: 0.8908, Val Acc: 0.8230, Dice: 0.7297, IoU: 0.6386, F1: 0.8236, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:18:23,826 | DEBUG |   train - BCE: 0.0881, Dice Loss: 0.2261, Classification Loss: 0.3043, Accuracy: 0.8908
+2026-12-15 16:18:23,826 | DEBUG |   val - BCE: 0.1532, Dice Loss: 0.2469, Classification Loss: 0.5500, Accuracy: 0.8230
+2026-12-15 16:18:23,826 | DEBUG |   lesion_iou: 0.6386
+2026-12-15 16:18:23,826 | DEBUG |   lesion_dice: 0.7297
+2026-12-15 16:18:23,826 | DEBUG |   normal_clean_rate: 0.5882
+2026-12-15 16:18:23,826 | DEBUG |   macro_f1: 0.8236
+2026-12-15 16:18:23,826 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:18:23,826 | DEBUG |   malignant_specificity: 0.8642
+2026-12-15 16:18:23,826 | DEBUG |   malignant_auc: 0.9182
+2026-12-15 16:18:23,826 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:18:23,826 | DEBUG |     normal: [13, 3, 1]
+2026-12-15 16:18:23,826 | DEBUG |     benign: [0, 54, 10]
+2026-12-15 16:18:23,826 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:18:23,826 | DEBUG |   learning_rate: 0.000110
+2026-12-15 16:18:23,826 | DEBUG |   Score: 0.7766, best score: 0.7965
+2026-12-15 16:18:23,826 | DEBUG |   Early stopping counter: 28 out of 30
+2026-12-15 16:18:23,826 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:18:30,046 | INFO | Epoch 82/100 - Train Loss: 0.4024, Val Loss: 0.6643, Train Acc: 0.9251, Val Acc: 0.8319, Dice: 0.7350, IoU: 0.6434, F1: 0.8318, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:18:30,046 | DEBUG |   train - BCE: 0.0825, Dice Loss: 0.2188, Classification Loss: 0.2022, Accuracy: 0.9251
+2026-12-15 16:18:30,046 | DEBUG |   val - BCE: 0.1524, Dice Loss: 0.2412, Classification Loss: 0.5414, Accuracy: 0.8319
+2026-12-15 16:18:30,046 | DEBUG |   lesion_iou: 0.6434
+2026-12-15 16:18:30,046 | DEBUG |   lesion_dice: 0.7350
+2026-12-15 16:18:30,046 | DEBUG |   normal_clean_rate: 0.5882
+2026-12-15 16:18:30,046 | DEBUG |   macro_f1: 0.8318
+2026-12-15 16:18:30,046 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:18:30,046 | DEBUG |   malignant_specificity: 0.8889
+2026-12-15 16:18:30,046 | DEBUG |   malignant_auc: 0.9198
+2026-12-15 16:18:30,046 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:18:30,046 | DEBUG |     normal: [13, 4, 0]
+2026-12-15 16:18:30,046 | DEBUG |     benign: [0, 55, 9]
+2026-12-15 16:18:30,046 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:18:30,046 | DEBUG |   learning_rate: 0.000101
+2026-12-15 16:18:30,046 | DEBUG |   Score: 0.7834, best score: 0.7965
+2026-12-15 16:18:30,046 | DEBUG |   Early stopping counter: 29 out of 30
+2026-12-15 16:18:30,047 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:18:36,264 | INFO | Epoch 83/100 - Train Loss: 0.4056, Val Loss: 0.6691, Train Acc: 0.9293, Val Acc: 0.8319, Dice: 0.7348, IoU: 0.6436, F1: 0.8318, Malignant Recall: 0.8125, Time: 5.8s
+2026-12-15 16:18:36,264 | DEBUG |   train - BCE: 0.0840, Dice Loss: 0.2209, Classification Loss: 0.2014, Accuracy: 0.9293
+2026-12-15 16:18:36,264 | DEBUG |   val - BCE: 0.1528, Dice Loss: 0.2415, Classification Loss: 0.5496, Accuracy: 0.8319
+2026-12-15 16:18:36,264 | DEBUG |   lesion_iou: 0.6436
+2026-12-15 16:18:36,264 | DEBUG |   lesion_dice: 0.7348
+2026-12-15 16:18:36,264 | DEBUG |   normal_clean_rate: 0.5882
+2026-12-15 16:18:36,264 | DEBUG |   macro_f1: 0.8318
+2026-12-15 16:18:36,264 | DEBUG |   malignant_recall: 0.8125
+2026-12-15 16:18:36,264 | DEBUG |   malignant_specificity: 0.8889
+2026-12-15 16:18:36,264 | DEBUG |   malignant_auc: 0.9205
+2026-12-15 16:18:36,264 | DEBUG |   Confusion Matrix (rows: true, columns: predicted, normal, benign, malignant)
+2026-12-15 16:18:36,264 | DEBUG |     normal: [13, 4, 0]
+2026-12-15 16:18:36,264 | DEBUG |     benign: [0, 55, 9]
+2026-12-15 16:18:36,264 | DEBUG |     malignant: [0, 6, 26]
+2026-12-15 16:18:36,264 | DEBUG |   learning_rate: 0.000092
+2026-12-15 16:18:36,264 | DEBUG |   Score: 0.7833, best score: 0.7965
+2026-12-15 16:18:36,264 | DEBUG |   Early stopping counter: 30 out of 30
+2026-12-15 16:18:36,264 | DEBUG |   GPU memory: 5.06 GB
+2026-12-15 16:18:36,264 | INFO | Early stopping triggered!
+2026-12-15 16:18:36,632 | INFO | Training finished in 8.4 minutes, best epoch: 53
+2026-12-15 16:18:42,539 | INFO | Distance limit: 1.061, confidence limit: 0.842
+2026-12-15 16:18:42,539 | INFO | BEST VALIDATION RESULTS
+2026-12-15 16:18:42,540 | INFO | lesion_iou: 0.6206303238868713
+2026-12-15 16:18:42,540 | INFO | lesion_dice: 0.7118372917175293
+2026-12-15 16:18:42,540 | INFO | normal_clean_rate: 0.29411764705882354
+2026-12-15 16:18:42,540 | INFO | accuracy: 0.8672566371681416
+2026-12-15 16:18:42,540 | INFO | macro_f1: 0.8811647663760339
+2026-12-15 16:18:42,540 | INFO | malignant_recall: 0.875
+2026-12-15 16:18:42,540 | INFO | malignant_specificity: 0.8641975308641975
+2026-12-15 16:18:42,540 | INFO | malignant_auc: 0.9097222222222222
+2026-12-15 16:18:42,540 | INFO | confusion: [[17, 0, 0], [0, 53, 11], [1, 3, 28]]
+2026-12-15 16:18:42,540 | INFO | Model and curves saved to runs\final

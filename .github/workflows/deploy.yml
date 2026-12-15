@@ -1,0 +1,56 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only one run at a time, so an old version never replaces a new one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: huggingface/requirements*.txt
+
+      # Same versions as the live app, PyTorch without GPU is much smaller
+      - name: Install packages
+        run: pip install -r huggingface/requirements-ci.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+      # Code, data split, results and the published model. Nothing is trained on the dataset
+      - name: Run the tests
+        run: python -m pytest -v
+
+  # Runs only on main, and only if all tests pass
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'SiamFS/Breast-ultrasound-segmentations'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install packages
+        run: pip install huggingface_hub==2.7.0 gradio_client==2.7.2
+
+      - name: Update the live app
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python huggingface/deploy.py

@@ -1,0 +1,213 @@
+/* ------------------- COLORS ------------------- */
+
+:root {
+    --page: #eef3f6;
+    --panel: #ffffff;
+    --ink: #14242e;
+    --soft-ink: #4c606d;
+    --line: #cbd7de;
+    --gel: #14679a;          /* blue of ultrasound gel */
+    --gel-dark: #0e4f78;
+    --normal: #00b894;       /* same class colors as in the plots */
+    --benign: #257de0;
+    --malignant: #f47230;
+    --uncertain: #8a6d00;
+}
+
+.dark {
+    --page: #10191f;
+    --panel: #18242c;
+    --ink: #e9f0f4;
+    --soft-ink: #a4b5c0;
+    --line: #2f414d;
+    --gel: #2b86bf;
+    --gel-dark: #3a98d2;
+    --uncertain: #e0b93a;
+}
+
+/* ------------------- PAGE ------------------- */
+
+body, .gradio-container {
+    background: var(--page) !important;
+    color: var(--ink) !important;
+}
+
+.gradio-container main {
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+}
+
+/* Same left and right edge as the scans. Rules start with .flat to be stronger than the Gradio styles */
+.flat, .flat .html-container, .flat .prose {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.flat header h1 {
+    margin: 0 0 6px;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.flat header p {
+    margin: 0;
+    max-width: 75ch;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--soft-ink);
+}
+
+.flat header .notice {
+    margin-top: 14px;
+    max-width: none;
+    padding: 10px 14px;
+    border-left: 4px solid var(--malignant);
+    background: var(--panel);
+    font-size: 0.95rem;
+    color: var(--ink);
+}
+
+/* ------------------- SCANS ------------------- */
+
+/* Black like an ultrasound screen */
+.viewer, .viewer .image-container, .viewer .upload-container, .viewer .empty, .viewer button.center {
+    background: #000 !important;
+    color: #c9d6de !important;
+}
+
+.viewer {
+    border: 1px solid #000 !important;
+    border-radius: 6px !important;
+}
+
+.viewer img {
+    object-fit: contain;
+}
+
+/* ------------------- RESULT ------------------- */
+
+.flat .result {
+    padding: 18px 20px;
+    border-left: 4px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+}
+
+.flat .result.normal { border-color: var(--normal); }
+.flat .result.benign { border-color: var(--benign); }
+.flat .result.malignant { border-color: var(--malignant); }
+.flat .result.uncertain { border-color: var(--uncertain); }
+
+.flat .result h2 {
+    margin: 0 0 4px;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.flat .result p {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--soft-ink);
+}
+
+.flat .result .details {
+    margin-top: 14px;
+    color: var(--ink);
+}
+
+.flat .result .warning {
+    margin-top: 6px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* Name, bar and number always in the same three columns */
+.flat .bar {
+    display: grid;
+    grid-template-columns: 172px 1fr 72px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.flat .bar:first-of-type { margin-top: 16px; }
+.flat .bar .number { text-align: right; font-variant-numeric: tabular-nums; }
+.flat .track { height: 12px; background: var(--page); border-radius: 2px; overflow: hidden; }
+.flat .fill { height: 100%; border-radius: 2px; }
+.flat .bar.normal .fill { background: var(--normal); }
+.flat .bar.benign .fill { background: var(--benign); }
+.flat .bar.malignant .fill { background: var(--malignant); }
+
+/* ------------------- BUTTON AND HELP ------------------- */
+
+button.primary {
+    background: var(--gel) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 6px !important;
+}
+
+button.primary:hover { background: var(--gel-dark) !important; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--benign) !important; outline-offset: 2px; }
+
+.flat .note { margin: 0; color: var(--soft-ink); }
+
+/* Link field and Load button in one line, same edges as the Analyze button */
+#link, .form:has(#link) {
+    padding: 0 !important;
+    border: none !important;
+    background: none !important;
+    overflow: visible !important;
+}
+
+#link .input-container {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+#link input {
+    background: var(--panel) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 6px !important;
+    color: var(--ink) !important;
+}
+
+#link button {
+    height: auto;
+    margin: 0;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink);
+}
+
+#link button:hover { border-color: var(--gel); }
+
+#help {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+#help p {
+    max-width: 85ch;
+    line-height: 1.55;
+    color: var(--soft-ink);
+}
+
+/* ------------------- PHONE ------------------- */
+
+@media (max-width: 640px) {
+    .viewer { height: 280px !important; }
+    .flat header h1 { font-size: 1.6rem; }
+
+    /* Name above the bar */
+    .flat .bar { grid-template-columns: 1fr 72px; gap: 4px 12px; }
+    .flat .bar span:first-child { grid-column: 1 / -1; }
+}

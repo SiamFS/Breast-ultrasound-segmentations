@@ -1,0 +1,13 @@
+Log file: logs\2026-12-15_16-18-49_evaluate_val_final.log
+Verbose log file: logs\2026-12-15_16-18-49_evaluate_val_final_verbose.log
+EVALUATION RESULTS (val, 113 images)
+lesion_iou: 0.6206 (95% CI: 0.5431 - 0.6938)
+lesion_dice: 0.7118 (95% CI: 0.6332 - 0.7856)
+normal_clean_rate: 0.2941 (95% CI: 0.0000 - 0.6667)
+accuracy: 0.8673 (95% CI: 0.7826 - 0.9406)
+macro_f1: 0.8812 (95% CI: 0.8014 - 0.9468)
+malignant_recall: 0.8750 (95% CI: 0.7428 - 0.9722)
+malignant_specificity: 0.8642 (95% CI: 0.7500 - 0.9600)
+malignant_auc: 0.9097 (95% CI: 0.8320 - 0.9701)
+confusion matrix: [[17, 0, 0], [0, 53, 11], [1, 3, 28]]
+Results saved to results\val

@@ -1,0 +1,13 @@
+2026-12-15 17:23:27,618 | INFO | Log file: logs\2026-12-15_17-23-27_evaluate_test_final.log
+2026-12-15 17:23:27,618 | INFO | Verbose log file: logs\2026-12-15_17-23-27_evaluate_test_final_verbose.log
+2026-12-15 17:23:40,279 | INFO | EVALUATION RESULTS (test, 104 images)
+2026-12-15 17:23:40,279 | INFO | lesion_iou: 0.6697 (95% CI: 0.6119 - 0.7227)
+2026-12-15 17:23:40,279 | INFO | lesion_dice: 0.7738 (95% CI: 0.7197 - 0.8228)
+2026-12-15 17:23:40,279 | INFO | normal_clean_rate: 0.2778 (95% CI: 0.0000 - 0.5714)
+2026-12-15 17:23:40,279 | INFO | accuracy: 0.8365 (95% CI: 0.7500 - 0.9151)
+2026-12-15 17:23:40,279 | INFO | macro_f1: 0.8260 (95% CI: 0.7219 - 0.9134)
+2026-12-15 17:23:40,279 | INFO | malignant_recall: 0.8929 (95% CI: 0.7241 - 1.0000)
+2026-12-15 17:23:40,279 | INFO | malignant_specificity: 0.8553 (95% CI: 0.7600 - 0.9375)
+2026-12-15 17:23:40,279 | INFO | malignant_auc: 0.9539 (95% CI: 0.8959 - 0.9937)
+2026-12-15 17:23:40,279 | INFO | confusion matrix: [[16, 0, 2], [3, 46, 9], [2, 1, 25]]
+2026-12-15 17:23:40,279 | INFO | Results saved to results\test

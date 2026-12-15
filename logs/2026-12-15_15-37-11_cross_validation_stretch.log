@@ -1,0 +1,359 @@
+Log file: logs\2026-12-15_15-37-11_cross_validation_stretch.log
+Verbose log file: logs\2026-12-15_15-37-11_cross_validation_stretch_verbose.log
+Fold 1/5
+==================================================
+TRAINING STARTED
+==================================================
+Using device: cuda
+GPU: NVIDIA GeForce RTX 4070 (12.0 GB)
+Training images: 467, validation images: 113
+Parameters: 31,699,268
+Epoch 1/60 - Train Loss: 3.0629, Val Loss: 3.6065, Train Acc: 0.4154, Val Acc: 0.4513, Dice: 0.1724, IoU: 0.1014, F1: 0.3294, Malignant Recall: 0.8750, Time: 19.0s (best)
+Epoch 2/60 - Train Loss: 1.7460, Val Loss: 1.8778, Train Acc: 0.4047, Val Acc: 0.4071, Dice: 0.1945, IoU: 0.1140, F1: 0.3359, Malignant Recall: 0.6875, Time: 5.7s (best)
+Epoch 3/60 - Train Loss: 1.5686, Val Loss: 1.4629, Train Acc: 0.3940, Val Acc: 0.4248, Dice: 0.3217, IoU: 0.2072, F1: 0.4122, Malignant Recall: 0.6875, Time: 5.7s (best)
+Epoch 4/60 - Train Loss: 1.4800, Val Loss: 1.3209, Train Acc: 0.4368, Val Acc: 0.4690, Dice: 0.4291, IoU: 0.3072, F1: 0.4524, Malignant Recall: 0.6250, Time: 5.7s (best)
+Epoch 5/60 - Train Loss: 1.4094, Val Loss: 1.2388, Train Acc: 0.3790, Val Acc: 0.4425, Dice: 0.4944, IoU: 0.3697, F1: 0.4424, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 6/60 - Train Loss: 1.3133, Val Loss: 1.1751, Train Acc: 0.5396, Val Acc: 0.5310, Dice: 0.5400, IoU: 0.4141, F1: 0.5225, Malignant Recall: 0.9062, Time: 5.7s (best)
+Epoch 7/60 - Train Loss: 1.2532, Val Loss: 1.1363, Train Acc: 0.4218, Val Acc: 0.5752, Dice: 0.5498, IoU: 0.4284, F1: 0.5535, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 8/60 - Train Loss: 1.2467, Val Loss: 1.1154, Train Acc: 0.4561, Val Acc: 0.5752, Dice: 0.5543, IoU: 0.4378, F1: 0.5697, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 9/60 - Train Loss: 1.1515, Val Loss: 1.0943, Train Acc: 0.4261, Val Acc: 0.4248, Dice: 0.5681, IoU: 0.4516, F1: 0.4141, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 10/60 - Train Loss: 1.1126, Val Loss: 1.0624, Train Acc: 0.4561, Val Acc: 0.3982, Dice: 0.5887, IoU: 0.4712, F1: 0.3803, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 11/60 - Train Loss: 1.1167, Val Loss: 1.0444, Train Acc: 0.5739, Val Acc: 0.5841, Dice: 0.5988, IoU: 0.4837, F1: 0.5489, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 12/60 - Train Loss: 1.0853, Val Loss: 1.0192, Train Acc: 0.4111, Val Acc: 0.5841, Dice: 0.6102, IoU: 0.4943, F1: 0.5821, Malignant Recall: 0.9062, Time: 5.7s (best)
+Epoch 13/60 - Train Loss: 1.0416, Val Loss: 0.9927, Train Acc: 0.5546, Val Acc: 0.5841, Dice: 0.6221, IoU: 0.5080, F1: 0.5799, Malignant Recall: 0.9062, Time: 5.8s (best)
+Epoch 14/60 - Train Loss: 1.0491, Val Loss: 0.9695, Train Acc: 0.5396, Val Acc: 0.5929, Dice: 0.6266, IoU: 0.5136, F1: 0.5855, Malignant Recall: 0.9062, Time: 5.7s (best)
+Epoch 15/60 - Train Loss: 1.0375, Val Loss: 0.9549, Train Acc: 0.5846, Val Acc: 0.5664, Dice: 0.6289, IoU: 0.5172, F1: 0.5594, Malignant Recall: 0.8750, Time: 5.7s
+Epoch 16/60 - Train Loss: 0.9997, Val Loss: 0.9342, Train Acc: 0.6103, Val Acc: 0.6372, Dice: 0.6355, IoU: 0.5256, F1: 0.6265, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 17/60 - Train Loss: 0.9219, Val Loss: 0.9165, Train Acc: 0.6595, Val Acc: 0.6814, Dice: 0.6345, IoU: 0.5233, F1: 0.6648, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 18/60 - Train Loss: 0.9629, Val Loss: 0.8890, Train Acc: 0.6488, Val Acc: 0.7257, Dice: 0.6407, IoU: 0.5321, F1: 0.7167, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 19/60 - Train Loss: 0.9174, Val Loss: 0.8741, Train Acc: 0.6146, Val Acc: 0.7168, Dice: 0.6466, IoU: 0.5392, F1: 0.7098, Malignant Recall: 0.8750, Time: 5.7s
+Epoch 20/60 - Train Loss: 0.8891, Val Loss: 0.8537, Train Acc: 0.6574, Val Acc: 0.7257, Dice: 0.6527, IoU: 0.5476, F1: 0.7293, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 21/60 - Train Loss: 0.8816, Val Loss: 0.8329, Train Acc: 0.6916, Val Acc: 0.7434, Dice: 0.6566, IoU: 0.5528, F1: 0.7465, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 22/60 - Train Loss: 0.9000, Val Loss: 0.8071, Train Acc: 0.6745, Val Acc: 0.7699, Dice: 0.6613, IoU: 0.5576, F1: 0.7738, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 23/60 - Train Loss: 0.8228, Val Loss: 0.7952, Train Acc: 0.6938, Val Acc: 0.7611, Dice: 0.6645, IoU: 0.5636, F1: 0.7668, Malignant Recall: 0.8750, Time: 5.7s
+Epoch 24/60 - Train Loss: 0.8401, Val Loss: 0.7827, Train Acc: 0.6767, Val Acc: 0.7611, Dice: 0.6664, IoU: 0.5675, F1: 0.7668, Malignant Recall: 0.8750, Time: 5.7s
+Epoch 25/60 - Train Loss: 0.8889, Val Loss: 0.7693, Train Acc: 0.7238, Val Acc: 0.7611, Dice: 0.6710, IoU: 0.5717, F1: 0.7617, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 26/60 - Train Loss: 0.7729, Val Loss: 0.7658, Train Acc: 0.6916, Val Acc: 0.7522, Dice: 0.6742, IoU: 0.5747, F1: 0.7508, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 27/60 - Train Loss: 0.7595, Val Loss: 0.7574, Train Acc: 0.7687, Val Acc: 0.7611, Dice: 0.6746, IoU: 0.5756, F1: 0.7617, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 28/60 - Train Loss: 0.7784, Val Loss: 0.7508, Train Acc: 0.7516, Val Acc: 0.7699, Dice: 0.6773, IoU: 0.5790, F1: 0.7747, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 29/60 - Train Loss: 0.7852, Val Loss: 0.7481, Train Acc: 0.7473, Val Acc: 0.7611, Dice: 0.6750, IoU: 0.5769, F1: 0.7676, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 30/60 - Train Loss: 0.7250, Val Loss: 0.7465, Train Acc: 0.7645, Val Acc: 0.7611, Dice: 0.6777, IoU: 0.5809, F1: 0.7676, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 31/60 - Train Loss: 0.7283, Val Loss: 0.7423, Train Acc: 0.7323, Val Acc: 0.7611, Dice: 0.6835, IoU: 0.5875, F1: 0.7676, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 32/60 - Train Loss: 0.7065, Val Loss: 0.7484, Train Acc: 0.7923, Val Acc: 0.7611, Dice: 0.6858, IoU: 0.5912, F1: 0.7676, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 33/60 - Train Loss: 0.7058, Val Loss: 0.7425, Train Acc: 0.7880, Val Acc: 0.7788, Dice: 0.6871, IoU: 0.5925, F1: 0.7798, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 34/60 - Train Loss: 0.7857, Val Loss: 0.7362, Train Acc: 0.7794, Val Acc: 0.7965, Dice: 0.6875, IoU: 0.5927, F1: 0.8008, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 35/60 - Train Loss: 0.6461, Val Loss: 0.7348, Train Acc: 0.8051, Val Acc: 0.8053, Dice: 0.6891, IoU: 0.5959, F1: 0.8131, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 36/60 - Train Loss: 0.6168, Val Loss: 0.7279, Train Acc: 0.8244, Val Acc: 0.8230, Dice: 0.6909, IoU: 0.5974, F1: 0.8310, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 37/60 - Train Loss: 0.6569, Val Loss: 0.7218, Train Acc: 0.7944, Val Acc: 0.8319, Dice: 0.6930, IoU: 0.6019, F1: 0.8379, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 38/60 - Train Loss: 0.6400, Val Loss: 0.7228, Train Acc: 0.8073, Val Acc: 0.8319, Dice: 0.6943, IoU: 0.6029, F1: 0.8379, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 39/60 - Train Loss: 0.6057, Val Loss: 0.7211, Train Acc: 0.8158, Val Acc: 0.8230, Dice: 0.6945, IoU: 0.6021, F1: 0.8310, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 40/60 - Train Loss: 0.6234, Val Loss: 0.7171, Train Acc: 0.8351, Val Acc: 0.8496, Dice: 0.6946, IoU: 0.6031, F1: 0.8552, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 41/60 - Train Loss: 0.5727, Val Loss: 0.7141, Train Acc: 0.8501, Val Acc: 0.8496, Dice: 0.6933, IoU: 0.6011, F1: 0.8492, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 42/60 - Train Loss: 0.5360, Val Loss: 0.7069, Train Acc: 0.8158, Val Acc: 0.8407, Dice: 0.6971, IoU: 0.6057, F1: 0.8423, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 43/60 - Train Loss: 0.6048, Val Loss: 0.7039, Train Acc: 0.8458, Val Acc: 0.8496, Dice: 0.7009, IoU: 0.6091, F1: 0.8593, Malignant Recall: 0.8125, Time: 5.7s (best)
+Epoch 44/60 - Train Loss: 0.5698, Val Loss: 0.7034, Train Acc: 0.8373, Val Acc: 0.8496, Dice: 0.7024, IoU: 0.6109, F1: 0.8593, Malignant Recall: 0.8125, Time: 5.7s (best)
+Epoch 45/60 - Train Loss: 0.5669, Val Loss: 0.7013, Train Acc: 0.8373, Val Acc: 0.8496, Dice: 0.7014, IoU: 0.6102, F1: 0.8593, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 46/60 - Train Loss: 0.5313, Val Loss: 0.6992, Train Acc: 0.8587, Val Acc: 0.8584, Dice: 0.7054, IoU: 0.6142, F1: 0.8677, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 47/60 - Train Loss: 0.5127, Val Loss: 0.7005, Train Acc: 0.8672, Val Acc: 0.8584, Dice: 0.7054, IoU: 0.6139, F1: 0.8677, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 48/60 - Train Loss: 0.5259, Val Loss: 0.6993, Train Acc: 0.8758, Val Acc: 0.8584, Dice: 0.7093, IoU: 0.6171, F1: 0.8677, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 49/60 - Train Loss: 0.5166, Val Loss: 0.7012, Train Acc: 0.8801, Val Acc: 0.8496, Dice: 0.7094, IoU: 0.6173, F1: 0.8608, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 50/60 - Train Loss: 0.4727, Val Loss: 0.7101, Train Acc: 0.9079, Val Acc: 0.8496, Dice: 0.7112, IoU: 0.6185, F1: 0.8608, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 51/60 - Train Loss: 0.4863, Val Loss: 0.7196, Train Acc: 0.9165, Val Acc: 0.8496, Dice: 0.7106, IoU: 0.6185, F1: 0.8608, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 52/60 - Train Loss: 0.4610, Val Loss: 0.7205, Train Acc: 0.9101, Val Acc: 0.8319, Dice: 0.7134, IoU: 0.6209, F1: 0.8354, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 53/60 - Train Loss: 0.4998, Val Loss: 0.7192, Train Acc: 0.8865, Val Acc: 0.8319, Dice: 0.7148, IoU: 0.6218, F1: 0.8354, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 54/60 - Train Loss: 0.4603, Val Loss: 0.7218, Train Acc: 0.9079, Val Acc: 0.8230, Dice: 0.7172, IoU: 0.6237, F1: 0.8218, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 55/60 - Train Loss: 0.4588, Val Loss: 0.7215, Train Acc: 0.9058, Val Acc: 0.8142, Dice: 0.7179, IoU: 0.6246, F1: 0.8136, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 56/60 - Train Loss: 0.4925, Val Loss: 0.7206, Train Acc: 0.8994, Val Acc: 0.8142, Dice: 0.7204, IoU: 0.6266, F1: 0.8136, Malignant Recall: 0.8125, Time: 5.8s
+Epoch 57/60 - Train Loss: 0.4457, Val Loss: 0.7231, Train Acc: 0.9143, Val Acc: 0.8142, Dice: 0.7204, IoU: 0.6264, F1: 0.8136, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 58/60 - Train Loss: 0.4478, Val Loss: 0.7244, Train Acc: 0.9208, Val Acc: 0.8230, Dice: 0.7203, IoU: 0.6264, F1: 0.8272, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 59/60 - Train Loss: 0.4627, Val Loss: 0.7254, Train Acc: 0.8865, Val Acc: 0.8230, Dice: 0.7210, IoU: 0.6269, F1: 0.8272, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 60/60 - Train Loss: 0.4465, Val Loss: 0.7269, Train Acc: 0.9122, Val Acc: 0.8230, Dice: 0.7207, IoU: 0.6265, F1: 0.8272, Malignant Recall: 0.8125, Time: 5.7s
+Training finished in 5.9 minutes, best epoch: 48
+Fold 2/5
+==================================================
+TRAINING STARTED
+==================================================
+Using device: cuda
+GPU: NVIDIA GeForce RTX 4070 (12.0 GB)
+Training images: 463, validation images: 117
+Parameters: 31,699,268
+Epoch 1/60 - Train Loss: 3.0298, Val Loss: 3.7694, Train Acc: 0.3844, Val Acc: 0.5812, Dice: 0.1144, IoU: 0.0661, F1: 0.4049, Malignant Recall: 0.6562, Time: 12.4s (best)
+Epoch 2/60 - Train Loss: 1.7557, Val Loss: 1.9797, Train Acc: 0.3996, Val Acc: 0.5556, Dice: 0.1395, IoU: 0.0800, F1: 0.3926, Malignant Recall: 0.6562, Time: 5.7s (best)
+Epoch 3/60 - Train Loss: 1.5539, Val Loss: 1.4662, Train Acc: 0.4190, Val Acc: 0.5470, Dice: 0.2667, IoU: 0.1666, F1: 0.3885, Malignant Recall: 0.6562, Time: 5.7s (best)
+Epoch 4/60 - Train Loss: 1.4930, Val Loss: 1.3480, Train Acc: 0.3996, Val Acc: 0.5214, Dice: 0.3696, IoU: 0.2512, F1: 0.4059, Malignant Recall: 0.7188, Time: 5.7s (best)
+Epoch 5/60 - Train Loss: 1.4146, Val Loss: 1.2940, Train Acc: 0.4514, Val Acc: 0.5128, Dice: 0.3963, IoU: 0.2787, F1: 0.3977, Malignant Recall: 0.5938, Time: 5.7s (best)
+Epoch 6/60 - Train Loss: 1.2966, Val Loss: 1.2512, Train Acc: 0.4428, Val Acc: 0.4701, Dice: 0.4352, IoU: 0.3185, F1: 0.4273, Malignant Recall: 0.6250, Time: 5.7s (best)
+Epoch 7/60 - Train Loss: 1.2651, Val Loss: 1.1893, Train Acc: 0.4989, Val Acc: 0.4359, Dice: 0.4625, IoU: 0.3439, F1: 0.4227, Malignant Recall: 0.5938, Time: 5.7s (best)
+Epoch 8/60 - Train Loss: 1.2207, Val Loss: 1.1364, Train Acc: 0.4795, Val Acc: 0.5470, Dice: 0.4855, IoU: 0.3690, F1: 0.5310, Malignant Recall: 0.5938, Time: 5.7s (best)
+Epoch 9/60 - Train Loss: 1.2246, Val Loss: 1.1141, Train Acc: 0.5313, Val Acc: 0.5470, Dice: 0.4971, IoU: 0.3776, F1: 0.5366, Malignant Recall: 0.5938, Time: 5.7s (best)
+Epoch 10/60 - Train Loss: 1.1391, Val Loss: 1.0782, Train Acc: 0.5680, Val Acc: 0.5299, Dice: 0.5224, IoU: 0.3996, F1: 0.5321, Malignant Recall: 0.5938, Time: 5.7s (best)
+Epoch 11/60 - Train Loss: 1.1519, Val Loss: 1.0380, Train Acc: 0.6069, Val Acc: 0.5470, Dice: 0.5374, IoU: 0.4143, F1: 0.5518, Malignant Recall: 0.6875, Time: 5.7s (best)
+Epoch 12/60 - Train Loss: 1.1309, Val Loss: 1.0038, Train Acc: 0.6242, Val Acc: 0.5385, Dice: 0.5545, IoU: 0.4300, F1: 0.5473, Malignant Recall: 0.6875, Time: 5.7s (best)
+Epoch 13/60 - Train Loss: 1.0635, Val Loss: 0.9732, Train Acc: 0.6220, Val Acc: 0.5385, Dice: 0.5662, IoU: 0.4378, F1: 0.5477, Malignant Recall: 0.6875, Time: 5.7s (best)
+Epoch 14/60 - Train Loss: 1.0153, Val Loss: 0.9415, Train Acc: 0.6371, Val Acc: 0.5812, Dice: 0.5782, IoU: 0.4501, F1: 0.5845, Malignant Recall: 0.7188, Time: 5.7s (best)
+Epoch 15/60 - Train Loss: 1.0129, Val Loss: 0.9147, Train Acc: 0.6717, Val Acc: 0.6068, Dice: 0.5943, IoU: 0.4695, F1: 0.6044, Malignant Recall: 0.7188, Time: 5.7s (best)
+Epoch 16/60 - Train Loss: 0.9458, Val Loss: 0.8894, Train Acc: 0.6631, Val Acc: 0.6325, Dice: 0.6072, IoU: 0.4846, F1: 0.6272, Malignant Recall: 0.7188, Time: 5.7s (best)
+Epoch 17/60 - Train Loss: 0.9741, Val Loss: 0.8620, Train Acc: 0.6868, Val Acc: 0.6325, Dice: 0.6253, IoU: 0.5043, F1: 0.6269, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 18/60 - Train Loss: 0.9276, Val Loss: 0.8407, Train Acc: 0.6998, Val Acc: 0.6581, Dice: 0.6361, IoU: 0.5154, F1: 0.6486, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 19/60 - Train Loss: 0.8796, Val Loss: 0.8137, Train Acc: 0.7300, Val Acc: 0.7009, Dice: 0.6441, IoU: 0.5241, F1: 0.6870, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 20/60 - Train Loss: 0.8836, Val Loss: 0.7947, Train Acc: 0.7300, Val Acc: 0.7265, Dice: 0.6496, IoU: 0.5289, F1: 0.7094, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 21/60 - Train Loss: 0.8592, Val Loss: 0.7662, Train Acc: 0.7624, Val Acc: 0.7521, Dice: 0.6578, IoU: 0.5376, F1: 0.7358, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 22/60 - Train Loss: 0.8870, Val Loss: 0.7517, Train Acc: 0.6998, Val Acc: 0.7863, Dice: 0.6616, IoU: 0.5412, F1: 0.7704, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 23/60 - Train Loss: 0.8289, Val Loss: 0.7446, Train Acc: 0.7387, Val Acc: 0.7692, Dice: 0.6691, IoU: 0.5497, F1: 0.7474, Malignant Recall: 0.7500, Time: 5.7s
+Epoch 24/60 - Train Loss: 0.8288, Val Loss: 0.7317, Train Acc: 0.7365, Val Acc: 0.7607, Dice: 0.6788, IoU: 0.5615, F1: 0.7413, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 25/60 - Train Loss: 0.8483, Val Loss: 0.7317, Train Acc: 0.7667, Val Acc: 0.7949, Dice: 0.6780, IoU: 0.5607, F1: 0.7822, Malignant Recall: 0.8125, Time: 5.7s (best)
+Epoch 26/60 - Train Loss: 0.7874, Val Loss: 0.7290, Train Acc: 0.7732, Val Acc: 0.7949, Dice: 0.6795, IoU: 0.5622, F1: 0.7808, Malignant Recall: 0.7500, Time: 5.7s
+Epoch 27/60 - Train Loss: 0.7562, Val Loss: 0.7137, Train Acc: 0.7775, Val Acc: 0.7949, Dice: 0.6864, IoU: 0.5688, F1: 0.7803, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 28/60 - Train Loss: 0.7591, Val Loss: 0.7078, Train Acc: 0.7538, Val Acc: 0.7863, Dice: 0.6908, IoU: 0.5737, F1: 0.7713, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 29/60 - Train Loss: 0.7710, Val Loss: 0.7004, Train Acc: 0.7754, Val Acc: 0.7863, Dice: 0.6937, IoU: 0.5766, F1: 0.7713, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 30/60 - Train Loss: 0.7409, Val Loss: 0.6852, Train Acc: 0.7819, Val Acc: 0.8034, Dice: 0.6972, IoU: 0.5802, F1: 0.7880, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 31/60 - Train Loss: 0.7046, Val Loss: 0.6839, Train Acc: 0.7927, Val Acc: 0.7949, Dice: 0.6961, IoU: 0.5794, F1: 0.7801, Malignant Recall: 0.7500, Time: 5.7s
+Epoch 32/60 - Train Loss: 0.7385, Val Loss: 0.6756, Train Acc: 0.7862, Val Acc: 0.7949, Dice: 0.6971, IoU: 0.5808, F1: 0.7801, Malignant Recall: 0.7500, Time: 5.7s
+Epoch 33/60 - Train Loss: 0.7055, Val Loss: 0.6676, Train Acc: 0.8013, Val Acc: 0.7863, Dice: 0.6990, IoU: 0.5821, F1: 0.7726, Malignant Recall: 0.7500, Time: 5.7s
+Epoch 34/60 - Train Loss: 0.6518, Val Loss: 0.6625, Train Acc: 0.8315, Val Acc: 0.7949, Dice: 0.6986, IoU: 0.5818, F1: 0.7813, Malignant Recall: 0.7812, Time: 5.7s
+Epoch 35/60 - Train Loss: 0.6828, Val Loss: 0.6648, Train Acc: 0.8272, Val Acc: 0.7949, Dice: 0.6956, IoU: 0.5787, F1: 0.7801, Malignant Recall: 0.7500, Time: 5.7s
+Epoch 36/60 - Train Loss: 0.6458, Val Loss: 0.6642, Train Acc: 0.8337, Val Acc: 0.7863, Dice: 0.7012, IoU: 0.5856, F1: 0.7713, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 37/60 - Train Loss: 0.6372, Val Loss: 0.6716, Train Acc: 0.8445, Val Acc: 0.7949, Dice: 0.7042, IoU: 0.5907, F1: 0.7790, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 38/60 - Train Loss: 0.6092, Val Loss: 0.6633, Train Acc: 0.8575, Val Acc: 0.8034, Dice: 0.7090, IoU: 0.5974, F1: 0.7880, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 39/60 - Train Loss: 0.5771, Val Loss: 0.6618, Train Acc: 0.8488, Val Acc: 0.8120, Dice: 0.7114, IoU: 0.6002, F1: 0.7961, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 40/60 - Train Loss: 0.6016, Val Loss: 0.6594, Train Acc: 0.8726, Val Acc: 0.8034, Dice: 0.7145, IoU: 0.6053, F1: 0.7871, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 41/60 - Train Loss: 0.5523, Val Loss: 0.6595, Train Acc: 0.8683, Val Acc: 0.8120, Dice: 0.7172, IoU: 0.6094, F1: 0.7953, Malignant Recall: 0.7188, Time: 5.7s (best)
+Epoch 42/60 - Train Loss: 0.5901, Val Loss: 0.6587, Train Acc: 0.8596, Val Acc: 0.8205, Dice: 0.7168, IoU: 0.6098, F1: 0.8030, Malignant Recall: 0.7188, Time: 6.0s (best)
+Epoch 43/60 - Train Loss: 0.5745, Val Loss: 0.6570, Train Acc: 0.8618, Val Acc: 0.8205, Dice: 0.7171, IoU: 0.6103, F1: 0.8030, Malignant Recall: 0.7188, Time: 5.7s (best)
+Epoch 44/60 - Train Loss: 0.5298, Val Loss: 0.6479, Train Acc: 0.8963, Val Acc: 0.8291, Dice: 0.7232, IoU: 0.6173, F1: 0.8114, Malignant Recall: 0.7188, Time: 5.7s (best)
+Epoch 45/60 - Train Loss: 0.5720, Val Loss: 0.6519, Train Acc: 0.8510, Val Acc: 0.8291, Dice: 0.7239, IoU: 0.6174, F1: 0.8127, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 46/60 - Train Loss: 0.5246, Val Loss: 0.6574, Train Acc: 0.8769, Val Acc: 0.8291, Dice: 0.7244, IoU: 0.6184, F1: 0.8121, Malignant Recall: 0.7500, Time: 5.7s
+Epoch 47/60 - Train Loss: 0.4970, Val Loss: 0.6574, Train Acc: 0.9006, Val Acc: 0.8376, Dice: 0.7249, IoU: 0.6193, F1: 0.8204, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 48/60 - Train Loss: 0.5042, Val Loss: 0.6648, Train Acc: 0.9093, Val Acc: 0.8291, Dice: 0.7215, IoU: 0.6164, F1: 0.8121, Malignant Recall: 0.7500, Time: 5.7s
+Epoch 49/60 - Train Loss: 0.5025, Val Loss: 0.6768, Train Acc: 0.8963, Val Acc: 0.8291, Dice: 0.7212, IoU: 0.6169, F1: 0.8109, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 50/60 - Train Loss: 0.4758, Val Loss: 0.6799, Train Acc: 0.9028, Val Acc: 0.8205, Dice: 0.7218, IoU: 0.6181, F1: 0.8030, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 51/60 - Train Loss: 0.4858, Val Loss: 0.6774, Train Acc: 0.9028, Val Acc: 0.8205, Dice: 0.7196, IoU: 0.6158, F1: 0.8030, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 52/60 - Train Loss: 0.4642, Val Loss: 0.6737, Train Acc: 0.9136, Val Acc: 0.8291, Dice: 0.7195, IoU: 0.6156, F1: 0.8109, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 53/60 - Train Loss: 0.4756, Val Loss: 0.6767, Train Acc: 0.9222, Val Acc: 0.8291, Dice: 0.7174, IoU: 0.6136, F1: 0.8109, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 54/60 - Train Loss: 0.4466, Val Loss: 0.6845, Train Acc: 0.9136, Val Acc: 0.8291, Dice: 0.7151, IoU: 0.6108, F1: 0.8109, Malignant Recall: 0.7188, Time: 5.7s
+Epoch 55/60 - Train Loss: 0.4566, Val Loss: 0.6882, Train Acc: 0.9222, Val Acc: 0.8205, Dice: 0.7159, IoU: 0.6114, F1: 0.7985, Malignant Recall: 0.6875, Time: 5.7s
+Epoch 56/60 - Train Loss: 0.4432, Val Loss: 0.6910, Train Acc: 0.9395, Val Acc: 0.8205, Dice: 0.7153, IoU: 0.6104, F1: 0.7985, Malignant Recall: 0.6875, Time: 5.7s
+Epoch 57/60 - Train Loss: 0.4640, Val Loss: 0.6915, Train Acc: 0.9114, Val Acc: 0.8205, Dice: 0.7172, IoU: 0.6124, F1: 0.7969, Malignant Recall: 0.6562, Time: 5.7s
+Epoch 58/60 - Train Loss: 0.4370, Val Loss: 0.6939, Train Acc: 0.9287, Val Acc: 0.8205, Dice: 0.7188, IoU: 0.6145, F1: 0.7969, Malignant Recall: 0.6562, Time: 5.7s
+Epoch 59/60 - Train Loss: 0.4060, Val Loss: 0.6978, Train Acc: 0.9201, Val Acc: 0.8205, Dice: 0.7191, IoU: 0.6149, F1: 0.7969, Malignant Recall: 0.6562, Time: 5.7s
+Epoch 60/60 - Train Loss: 0.4326, Val Loss: 0.7016, Train Acc: 0.9352, Val Acc: 0.8205, Dice: 0.7180, IoU: 0.6137, F1: 0.7969, Malignant Recall: 0.6562, Time: 5.7s
+Training finished in 5.8 minutes, best epoch: 47
+Fold 3/5
+==================================================
+TRAINING STARTED
+==================================================
+Using device: cuda
+GPU: NVIDIA GeForce RTX 4070 (12.0 GB)
+Training images: 463, validation images: 117
+Parameters: 31,699,268
+Epoch 1/60 - Train Loss: 3.0433, Val Loss: 3.8319, Train Acc: 0.3866, Val Acc: 0.4957, Dice: 0.1433, IoU: 0.0839, F1: 0.4466, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 2/60 - Train Loss: 1.7418, Val Loss: 2.1384, Train Acc: 0.4320, Val Acc: 0.3504, Dice: 0.1646, IoU: 0.0946, F1: 0.3309, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 3/60 - Train Loss: 1.5769, Val Loss: 1.5748, Train Acc: 0.4298, Val Acc: 0.4957, Dice: 0.3094, IoU: 0.1943, F1: 0.4442, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 4/60 - Train Loss: 1.4791, Val Loss: 1.3569, Train Acc: 0.4125, Val Acc: 0.4615, Dice: 0.4315, IoU: 0.3035, F1: 0.3395, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 5/60 - Train Loss: 1.4275, Val Loss: 1.2613, Train Acc: 0.3801, Val Acc: 0.3846, Dice: 0.5115, IoU: 0.3822, F1: 0.2776, Malignant Recall: 0.9375, Time: 5.7s (best)
+Epoch 6/60 - Train Loss: 1.4056, Val Loss: 1.2272, Train Acc: 0.4536, Val Acc: 0.4615, Dice: 0.5280, IoU: 0.4007, F1: 0.3996, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 7/60 - Train Loss: 1.3157, Val Loss: 1.1479, Train Acc: 0.4708, Val Acc: 0.5983, Dice: 0.5510, IoU: 0.4261, F1: 0.5274, Malignant Recall: 0.8125, Time: 5.7s (best)
+Epoch 8/60 - Train Loss: 1.2522, Val Loss: 1.1295, Train Acc: 0.4428, Val Acc: 0.5385, Dice: 0.5640, IoU: 0.4406, F1: 0.4863, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 9/60 - Train Loss: 1.2300, Val Loss: 1.1047, Train Acc: 0.4773, Val Acc: 0.5641, Dice: 0.5729, IoU: 0.4506, F1: 0.5135, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 10/60 - Train Loss: 1.1703, Val Loss: 1.0604, Train Acc: 0.5097, Val Acc: 0.5470, Dice: 0.5954, IoU: 0.4757, F1: 0.5096, Malignant Recall: 0.8125, Time: 5.7s (best)
+Epoch 11/60 - Train Loss: 1.1410, Val Loss: 1.0251, Train Acc: 0.5400, Val Acc: 0.5812, Dice: 0.6006, IoU: 0.4801, F1: 0.5446, Malignant Recall: 0.8125, Time: 5.7s (best)
+Epoch 12/60 - Train Loss: 1.0764, Val Loss: 0.9948, Train Acc: 0.5551, Val Acc: 0.5726, Dice: 0.6131, IoU: 0.4935, F1: 0.5393, Malignant Recall: 0.8125, Time: 5.8s (best)
+Epoch 13/60 - Train Loss: 1.1059, Val Loss: 0.9627, Train Acc: 0.5940, Val Acc: 0.6239, Dice: 0.6277, IoU: 0.5083, F1: 0.5799, Malignant Recall: 0.8125, Time: 5.8s (best)
+Epoch 14/60 - Train Loss: 1.0424, Val Loss: 0.9320, Train Acc: 0.5961, Val Acc: 0.6838, Dice: 0.6407, IoU: 0.5216, F1: 0.6586, Malignant Recall: 0.8438, Time: 5.8s (best)
+Epoch 15/60 - Train Loss: 1.0491, Val Loss: 0.9003, Train Acc: 0.6350, Val Acc: 0.7094, Dice: 0.6521, IoU: 0.5348, F1: 0.6849, Malignant Recall: 0.8438, Time: 6.4s (best)
+Epoch 16/60 - Train Loss: 1.0438, Val Loss: 0.8837, Train Acc: 0.5896, Val Acc: 0.7607, Dice: 0.6577, IoU: 0.5407, F1: 0.7339, Malignant Recall: 0.8438, Time: 6.3s (best)
+Epoch 17/60 - Train Loss: 0.9847, Val Loss: 0.8676, Train Acc: 0.6587, Val Acc: 0.7692, Dice: 0.6599, IoU: 0.5421, F1: 0.7415, Malignant Recall: 0.8438, Time: 6.3s (best)
+Epoch 18/60 - Train Loss: 0.9286, Val Loss: 0.8399, Train Acc: 0.7041, Val Acc: 0.7778, Dice: 0.6666, IoU: 0.5496, F1: 0.7493, Malignant Recall: 0.8438, Time: 6.3s (best)
+Epoch 19/60 - Train Loss: 0.9142, Val Loss: 0.8230, Train Acc: 0.7041, Val Acc: 0.7778, Dice: 0.6707, IoU: 0.5538, F1: 0.7427, Malignant Recall: 0.8438, Time: 5.8s
+Epoch 20/60 - Train Loss: 0.8969, Val Loss: 0.8100, Train Acc: 0.7235, Val Acc: 0.7863, Dice: 0.6722, IoU: 0.5547, F1: 0.7506, Malignant Recall: 0.8438, Time: 6.4s (best)
+Epoch 21/60 - Train Loss: 0.8473, Val Loss: 0.7822, Train Acc: 0.7538, Val Acc: 0.7863, Dice: 0.6780, IoU: 0.5611, F1: 0.7506, Malignant Recall: 0.8438, Time: 6.3s (best)
+Epoch 22/60 - Train Loss: 0.9003, Val Loss: 0.7593, Train Acc: 0.7041, Val Acc: 0.7949, Dice: 0.6815, IoU: 0.5657, F1: 0.7588, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 23/60 - Train Loss: 0.8375, Val Loss: 0.7594, Train Acc: 0.7279, Val Acc: 0.8034, Dice: 0.6848, IoU: 0.5703, F1: 0.7767, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 24/60 - Train Loss: 0.8102, Val Loss: 0.7441, Train Acc: 0.7516, Val Acc: 0.8120, Dice: 0.6915, IoU: 0.5795, F1: 0.7855, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 25/60 - Train Loss: 0.8109, Val Loss: 0.7217, Train Acc: 0.7495, Val Acc: 0.8120, Dice: 0.6990, IoU: 0.5891, F1: 0.7855, Malignant Recall: 0.8438, Time: 5.8s (best)
+Epoch 26/60 - Train Loss: 0.8184, Val Loss: 0.7161, Train Acc: 0.7711, Val Acc: 0.8120, Dice: 0.6988, IoU: 0.5900, F1: 0.7862, Malignant Recall: 0.8125, Time: 6.3s (best)
+Epoch 27/60 - Train Loss: 0.7446, Val Loss: 0.7119, Train Acc: 0.7883, Val Acc: 0.8120, Dice: 0.6994, IoU: 0.5919, F1: 0.7862, Malignant Recall: 0.8125, Time: 6.0s (best)
+Epoch 28/60 - Train Loss: 0.7575, Val Loss: 0.7071, Train Acc: 0.7538, Val Acc: 0.8291, Dice: 0.7010, IoU: 0.5945, F1: 0.8037, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 29/60 - Train Loss: 0.7828, Val Loss: 0.6922, Train Acc: 0.7603, Val Acc: 0.8291, Dice: 0.7061, IoU: 0.6016, F1: 0.8037, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 30/60 - Train Loss: 0.7623, Val Loss: 0.6724, Train Acc: 0.7970, Val Acc: 0.8291, Dice: 0.7125, IoU: 0.6093, F1: 0.8037, Malignant Recall: 0.8438, Time: 5.7s (best)
+Epoch 31/60 - Train Loss: 0.7288, Val Loss: 0.6616, Train Acc: 0.7991, Val Acc: 0.8376, Dice: 0.7196, IoU: 0.6174, F1: 0.8162, Malignant Recall: 0.8750, Time: 5.7s (best)
+Epoch 32/60 - Train Loss: 0.7071, Val Loss: 0.6594, Train Acc: 0.7948, Val Acc: 0.8120, Dice: 0.7189, IoU: 0.6174, F1: 0.7801, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 33/60 - Train Loss: 0.6637, Val Loss: 0.6557, Train Acc: 0.8164, Val Acc: 0.8034, Dice: 0.7228, IoU: 0.6226, F1: 0.7643, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 34/60 - Train Loss: 0.6488, Val Loss: 0.6538, Train Acc: 0.8251, Val Acc: 0.8034, Dice: 0.7228, IoU: 0.6236, F1: 0.7670, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 35/60 - Train Loss: 0.6104, Val Loss: 0.6529, Train Acc: 0.8143, Val Acc: 0.8034, Dice: 0.7226, IoU: 0.6240, F1: 0.7670, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 36/60 - Train Loss: 0.6558, Val Loss: 0.6534, Train Acc: 0.8056, Val Acc: 0.8120, Dice: 0.7219, IoU: 0.6233, F1: 0.7751, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 37/60 - Train Loss: 0.6814, Val Loss: 0.6590, Train Acc: 0.8337, Val Acc: 0.7949, Dice: 0.7218, IoU: 0.6232, F1: 0.7519, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 38/60 - Train Loss: 0.6210, Val Loss: 0.6561, Train Acc: 0.8359, Val Acc: 0.7949, Dice: 0.7247, IoU: 0.6278, F1: 0.7519, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 39/60 - Train Loss: 0.5819, Val Loss: 0.6533, Train Acc: 0.8575, Val Acc: 0.8034, Dice: 0.7251, IoU: 0.6290, F1: 0.7685, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 40/60 - Train Loss: 0.5945, Val Loss: 0.6649, Train Acc: 0.8380, Val Acc: 0.7949, Dice: 0.7233, IoU: 0.6274, F1: 0.7438, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 41/60 - Train Loss: 0.5780, Val Loss: 0.6687, Train Acc: 0.8683, Val Acc: 0.8034, Dice: 0.7208, IoU: 0.6249, F1: 0.7613, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 42/60 - Train Loss: 0.5884, Val Loss: 0.6603, Train Acc: 0.8380, Val Acc: 0.8205, Dice: 0.7240, IoU: 0.6282, F1: 0.7912, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 43/60 - Train Loss: 0.5730, Val Loss: 0.6533, Train Acc: 0.8531, Val Acc: 0.8205, Dice: 0.7253, IoU: 0.6301, F1: 0.7912, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 44/60 - Train Loss: 0.5776, Val Loss: 0.6472, Train Acc: 0.8704, Val Acc: 0.8205, Dice: 0.7236, IoU: 0.6277, F1: 0.7912, Malignant Recall: 0.8438, Time: 5.8s
+Epoch 45/60 - Train Loss: 0.5653, Val Loss: 0.6453, Train Acc: 0.8704, Val Acc: 0.8205, Dice: 0.7246, IoU: 0.6279, F1: 0.7912, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 46/60 - Train Loss: 0.5672, Val Loss: 0.6420, Train Acc: 0.8704, Val Acc: 0.8291, Dice: 0.7252, IoU: 0.6291, F1: 0.7910, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 47/60 - Train Loss: 0.5280, Val Loss: 0.6466, Train Acc: 0.8877, Val Acc: 0.8291, Dice: 0.7224, IoU: 0.6269, F1: 0.7874, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 48/60 - Train Loss: 0.5257, Val Loss: 0.6485, Train Acc: 0.8855, Val Acc: 0.8291, Dice: 0.7231, IoU: 0.6276, F1: 0.7859, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 49/60 - Train Loss: 0.5221, Val Loss: 0.6477, Train Acc: 0.9050, Val Acc: 0.8376, Dice: 0.7223, IoU: 0.6267, F1: 0.7927, Malignant Recall: 0.8125, Time: 5.7s
+Epoch 50/60 - Train Loss: 0.4918, Val Loss: 0.6486, Train Acc: 0.9050, Val Acc: 0.8462, Dice: 0.7231, IoU: 0.6281, F1: 0.8061, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 51/60 - Train Loss: 0.4827, Val Loss: 0.6520, Train Acc: 0.8985, Val Acc: 0.8462, Dice: 0.7245, IoU: 0.6295, F1: 0.8061, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 52/60 - Train Loss: 0.4952, Val Loss: 0.6575, Train Acc: 0.9028, Val Acc: 0.8462, Dice: 0.7243, IoU: 0.6290, F1: 0.8061, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 53/60 - Train Loss: 0.4901, Val Loss: 0.6596, Train Acc: 0.8898, Val Acc: 0.8462, Dice: 0.7240, IoU: 0.6287, F1: 0.8061, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 54/60 - Train Loss: 0.4432, Val Loss: 0.6610, Train Acc: 0.9136, Val Acc: 0.8376, Dice: 0.7245, IoU: 0.6295, F1: 0.7896, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 55/60 - Train Loss: 0.4568, Val Loss: 0.6641, Train Acc: 0.9179, Val Acc: 0.8462, Dice: 0.7240, IoU: 0.6292, F1: 0.8061, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 56/60 - Train Loss: 0.4494, Val Loss: 0.6688, Train Acc: 0.9114, Val Acc: 0.8376, Dice: 0.7236, IoU: 0.6288, F1: 0.7896, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 57/60 - Train Loss: 0.4710, Val Loss: 0.6721, Train Acc: 0.8942, Val Acc: 0.8291, Dice: 0.7234, IoU: 0.6289, F1: 0.7702, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 58/60 - Train Loss: 0.4379, Val Loss: 0.6763, Train Acc: 0.9158, Val Acc: 0.8291, Dice: 0.7232, IoU: 0.6290, F1: 0.7702, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 59/60 - Train Loss: 0.4839, Val Loss: 0.6787, Train Acc: 0.9114, Val Acc: 0.8291, Dice: 0.7236, IoU: 0.6297, F1: 0.7702, Malignant Recall: 0.8438, Time: 5.7s
+Epoch 60/60 - Train Loss: 0.4528, Val Loss: 0.6804, Train Acc: 0.9222, Val Acc: 0.8291, Dice: 0.7238, IoU: 0.6299, F1: 0.7702, Malignant Recall: 0.8438, Time: 5.7s
+Training finished in 5.8 minutes, best epoch: 31
+Fold 4/5
+==================================================
+TRAINING STARTED
+==================================================
+Using device: cuda
+GPU: NVIDIA GeForce RTX 4070 (12.0 GB)
+Training images: 463, validation images: 117
+Parameters: 31,699,268
+Epoch 1/60 - Train Loss: 3.0072, Val Loss: 3.7311, Train Acc: 0.4147, Val Acc: 0.5299, Dice: 0.1309, IoU: 0.0758, F1: 0.3737, Malignant Recall: 0.6452, Time: 5.7s (best)
+Epoch 2/60 - Train Loss: 1.7692, Val Loss: 1.9863, Train Acc: 0.3952, Val Acc: 0.4786, Dice: 0.1607, IoU: 0.0933, F1: 0.3780, Malignant Recall: 0.6774, Time: 5.7s (best)
+Epoch 3/60 - Train Loss: 1.5458, Val Loss: 1.4148, Train Acc: 0.4255, Val Acc: 0.5214, Dice: 0.3201, IoU: 0.2057, F1: 0.4273, Malignant Recall: 0.7742, Time: 5.7s (best)
+Epoch 4/60 - Train Loss: 1.4748, Val Loss: 1.2815, Train Acc: 0.4276, Val Acc: 0.3333, Dice: 0.4378, IoU: 0.3111, F1: 0.3220, Malignant Recall: 0.7419, Time: 5.7s (best)
+Epoch 5/60 - Train Loss: 1.3812, Val Loss: 1.1924, Train Acc: 0.4579, Val Acc: 0.4188, Dice: 0.4831, IoU: 0.3591, F1: 0.4070, Malignant Recall: 0.7097, Time: 5.7s (best)
+Epoch 6/60 - Train Loss: 1.3227, Val Loss: 1.1504, Train Acc: 0.4233, Val Acc: 0.4274, Dice: 0.5284, IoU: 0.4004, F1: 0.4433, Malignant Recall: 0.6774, Time: 5.7s (best)
+Epoch 7/60 - Train Loss: 1.2666, Val Loss: 1.0878, Train Acc: 0.4816, Val Acc: 0.4615, Dice: 0.5619, IoU: 0.4337, F1: 0.4776, Malignant Recall: 0.7419, Time: 5.7s (best)
+Epoch 8/60 - Train Loss: 1.2480, Val Loss: 1.0386, Train Acc: 0.5054, Val Acc: 0.4444, Dice: 0.5901, IoU: 0.4618, F1: 0.4537, Malignant Recall: 0.7742, Time: 5.7s (best)
+Epoch 9/60 - Train Loss: 1.1940, Val Loss: 1.0165, Train Acc: 0.5184, Val Acc: 0.4359, Dice: 0.6006, IoU: 0.4762, F1: 0.4336, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 10/60 - Train Loss: 1.1686, Val Loss: 0.9948, Train Acc: 0.4946, Val Acc: 0.4274, Dice: 0.6068, IoU: 0.4824, F1: 0.4267, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 11/60 - Train Loss: 1.1288, Val Loss: 0.9648, Train Acc: 0.5572, Val Acc: 0.4872, Dice: 0.6116, IoU: 0.4866, F1: 0.4856, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 12/60 - Train Loss: 1.1502, Val Loss: 0.9367, Train Acc: 0.5400, Val Acc: 0.5385, Dice: 0.6199, IoU: 0.4928, F1: 0.5355, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 13/60 - Train Loss: 1.0894, Val Loss: 0.8963, Train Acc: 0.5745, Val Acc: 0.6581, Dice: 0.6290, IoU: 0.5041, F1: 0.6375, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 14/60 - Train Loss: 1.0138, Val Loss: 0.8693, Train Acc: 0.5853, Val Acc: 0.6838, Dice: 0.6335, IoU: 0.5097, F1: 0.6660, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 15/60 - Train Loss: 0.9939, Val Loss: 0.8364, Train Acc: 0.6695, Val Acc: 0.6838, Dice: 0.6443, IoU: 0.5221, F1: 0.6572, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 16/60 - Train Loss: 1.0112, Val Loss: 0.8167, Train Acc: 0.6242, Val Acc: 0.6752, Dice: 0.6538, IoU: 0.5312, F1: 0.6403, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 17/60 - Train Loss: 0.9714, Val Loss: 0.8083, Train Acc: 0.6091, Val Acc: 0.6752, Dice: 0.6623, IoU: 0.5378, F1: 0.6451, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 18/60 - Train Loss: 0.9876, Val Loss: 0.7957, Train Acc: 0.6566, Val Acc: 0.6838, Dice: 0.6654, IoU: 0.5420, F1: 0.6539, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 19/60 - Train Loss: 0.8956, Val Loss: 0.7785, Train Acc: 0.6695, Val Acc: 0.7009, Dice: 0.6692, IoU: 0.5458, F1: 0.6602, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 20/60 - Train Loss: 0.8704, Val Loss: 0.7509, Train Acc: 0.7300, Val Acc: 0.7009, Dice: 0.6805, IoU: 0.5581, F1: 0.6488, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 21/60 - Train Loss: 0.8308, Val Loss: 0.7348, Train Acc: 0.7063, Val Acc: 0.7436, Dice: 0.6869, IoU: 0.5649, F1: 0.7085, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 22/60 - Train Loss: 0.8567, Val Loss: 0.7220, Train Acc: 0.7192, Val Acc: 0.7350, Dice: 0.6909, IoU: 0.5707, F1: 0.6933, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 23/60 - Train Loss: 0.8233, Val Loss: 0.7046, Train Acc: 0.7451, Val Acc: 0.7436, Dice: 0.6969, IoU: 0.5777, F1: 0.6943, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 24/60 - Train Loss: 0.8147, Val Loss: 0.6885, Train Acc: 0.7279, Val Acc: 0.7778, Dice: 0.6992, IoU: 0.5807, F1: 0.7480, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 25/60 - Train Loss: 0.7962, Val Loss: 0.6744, Train Acc: 0.7430, Val Acc: 0.7778, Dice: 0.7019, IoU: 0.5839, F1: 0.7480, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 26/60 - Train Loss: 0.8110, Val Loss: 0.6643, Train Acc: 0.7387, Val Acc: 0.7949, Dice: 0.7040, IoU: 0.5861, F1: 0.7682, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 27/60 - Train Loss: 0.7731, Val Loss: 0.6507, Train Acc: 0.7408, Val Acc: 0.7949, Dice: 0.7061, IoU: 0.5904, F1: 0.7758, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 28/60 - Train Loss: 0.7638, Val Loss: 0.6426, Train Acc: 0.7624, Val Acc: 0.7863, Dice: 0.7098, IoU: 0.5940, F1: 0.7659, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 29/60 - Train Loss: 0.7606, Val Loss: 0.6344, Train Acc: 0.7797, Val Acc: 0.7863, Dice: 0.7140, IoU: 0.5983, F1: 0.7730, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 30/60 - Train Loss: 0.7487, Val Loss: 0.6250, Train Acc: 0.7516, Val Acc: 0.8034, Dice: 0.7146, IoU: 0.5998, F1: 0.7897, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 31/60 - Train Loss: 0.6970, Val Loss: 0.6261, Train Acc: 0.7927, Val Acc: 0.8034, Dice: 0.7155, IoU: 0.6009, F1: 0.7937, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 32/60 - Train Loss: 0.7504, Val Loss: 0.6200, Train Acc: 0.7603, Val Acc: 0.8120, Dice: 0.7140, IoU: 0.6002, F1: 0.8058, Malignant Recall: 0.8710, Time: 6.4s (best)
+Epoch 33/60 - Train Loss: 0.6899, Val Loss: 0.6077, Train Acc: 0.7775, Val Acc: 0.8120, Dice: 0.7205, IoU: 0.6072, F1: 0.8045, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 34/60 - Train Loss: 0.6842, Val Loss: 0.6040, Train Acc: 0.7883, Val Acc: 0.8034, Dice: 0.7206, IoU: 0.6079, F1: 0.7897, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 35/60 - Train Loss: 0.6656, Val Loss: 0.5982, Train Acc: 0.8164, Val Acc: 0.8120, Dice: 0.7220, IoU: 0.6100, F1: 0.8014, Malignant Recall: 0.8710, Time: 6.3s
+Epoch 36/60 - Train Loss: 0.6782, Val Loss: 0.5907, Train Acc: 0.7991, Val Acc: 0.8205, Dice: 0.7277, IoU: 0.6169, F1: 0.8080, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 37/60 - Train Loss: 0.6529, Val Loss: 0.5772, Train Acc: 0.8013, Val Acc: 0.8205, Dice: 0.7317, IoU: 0.6220, F1: 0.8080, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 38/60 - Train Loss: 0.6318, Val Loss: 0.5746, Train Acc: 0.8143, Val Acc: 0.8205, Dice: 0.7336, IoU: 0.6251, F1: 0.7992, Malignant Recall: 0.8710, Time: 6.3s
+Epoch 39/60 - Train Loss: 0.6445, Val Loss: 0.5700, Train Acc: 0.8207, Val Acc: 0.8205, Dice: 0.7358, IoU: 0.6283, F1: 0.7928, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 40/60 - Train Loss: 0.6480, Val Loss: 0.5685, Train Acc: 0.8186, Val Acc: 0.8120, Dice: 0.7359, IoU: 0.6290, F1: 0.8014, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 41/60 - Train Loss: 0.5807, Val Loss: 0.5616, Train Acc: 0.8575, Val Acc: 0.8376, Dice: 0.7391, IoU: 0.6324, F1: 0.8329, Malignant Recall: 0.9032, Time: 5.7s (best)
+Epoch 42/60 - Train Loss: 0.6040, Val Loss: 0.5611, Train Acc: 0.8510, Val Acc: 0.8291, Dice: 0.7416, IoU: 0.6352, F1: 0.8187, Malignant Recall: 0.9032, Time: 5.7s
+Epoch 43/60 - Train Loss: 0.5331, Val Loss: 0.5635, Train Acc: 0.8596, Val Acc: 0.8291, Dice: 0.7419, IoU: 0.6363, F1: 0.8187, Malignant Recall: 0.9032, Time: 5.7s
+Epoch 44/60 - Train Loss: 0.5406, Val Loss: 0.5621, Train Acc: 0.8769, Val Acc: 0.8462, Dice: 0.7446, IoU: 0.6388, F1: 0.8464, Malignant Recall: 0.9032, Time: 5.7s (best)
+Epoch 45/60 - Train Loss: 0.5543, Val Loss: 0.5580, Train Acc: 0.8769, Val Acc: 0.8462, Dice: 0.7471, IoU: 0.6421, F1: 0.8396, Malignant Recall: 0.9032, Time: 5.7s
+Epoch 46/60 - Train Loss: 0.5426, Val Loss: 0.5570, Train Acc: 0.8531, Val Acc: 0.8462, Dice: 0.7473, IoU: 0.6423, F1: 0.8389, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 47/60 - Train Loss: 0.5042, Val Loss: 0.5576, Train Acc: 0.9006, Val Acc: 0.8547, Dice: 0.7489, IoU: 0.6442, F1: 0.8456, Malignant Recall: 0.8710, Time: 5.7s (best)
+Epoch 48/60 - Train Loss: 0.5296, Val Loss: 0.5602, Train Acc: 0.8726, Val Acc: 0.8547, Dice: 0.7499, IoU: 0.6452, F1: 0.8513, Malignant Recall: 0.9032, Time: 5.7s (best)
+Epoch 49/60 - Train Loss: 0.5163, Val Loss: 0.5569, Train Acc: 0.8963, Val Acc: 0.8462, Dice: 0.7526, IoU: 0.6489, F1: 0.8370, Malignant Recall: 0.9032, Time: 5.7s
+Epoch 50/60 - Train Loss: 0.5154, Val Loss: 0.5604, Train Acc: 0.8898, Val Acc: 0.8462, Dice: 0.7528, IoU: 0.6489, F1: 0.8370, Malignant Recall: 0.9032, Time: 5.7s
+Epoch 51/60 - Train Loss: 0.4704, Val Loss: 0.5660, Train Acc: 0.9071, Val Acc: 0.8462, Dice: 0.7534, IoU: 0.6490, F1: 0.8447, Malignant Recall: 0.9032, Time: 5.7s
+Epoch 52/60 - Train Loss: 0.4633, Val Loss: 0.5709, Train Acc: 0.8920, Val Acc: 0.8291, Dice: 0.7539, IoU: 0.6492, F1: 0.8138, Malignant Recall: 0.9032, Time: 5.7s
+Epoch 53/60 - Train Loss: 0.4666, Val Loss: 0.5724, Train Acc: 0.9028, Val Acc: 0.8205, Dice: 0.7548, IoU: 0.6499, F1: 0.7995, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 54/60 - Train Loss: 0.4785, Val Loss: 0.5749, Train Acc: 0.9006, Val Acc: 0.8205, Dice: 0.7552, IoU: 0.6504, F1: 0.7995, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 55/60 - Train Loss: 0.4394, Val Loss: 0.5746, Train Acc: 0.9244, Val Acc: 0.8205, Dice: 0.7567, IoU: 0.6520, F1: 0.7995, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 56/60 - Train Loss: 0.4509, Val Loss: 0.5758, Train Acc: 0.9071, Val Acc: 0.8205, Dice: 0.7578, IoU: 0.6531, F1: 0.7995, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 57/60 - Train Loss: 0.4586, Val Loss: 0.5764, Train Acc: 0.9071, Val Acc: 0.8120, Dice: 0.7597, IoU: 0.6554, F1: 0.7931, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 58/60 - Train Loss: 0.4539, Val Loss: 0.5771, Train Acc: 0.9071, Val Acc: 0.8120, Dice: 0.7607, IoU: 0.6564, F1: 0.8029, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 59/60 - Train Loss: 0.4682, Val Loss: 0.5773, Train Acc: 0.9287, Val Acc: 0.8120, Dice: 0.7614, IoU: 0.6569, F1: 0.8029, Malignant Recall: 0.8710, Time: 5.7s
+Epoch 60/60 - Train Loss: 0.4298, Val Loss: 0.5781, Train Acc: 0.9093, Val Acc: 0.8120, Dice: 0.7615, IoU: 0.6569, F1: 0.8029, Malignant Recall: 0.8710, Time: 5.7s
+Training finished in 5.7 minutes, best epoch: 48
+Fold 5/5
+==================================================
+TRAINING STARTED
+==================================================
+Using device: cuda
+GPU: NVIDIA GeForce RTX 4070 (12.0 GB)
+Training images: 464, validation images: 116
+Parameters: 31,699,268
+Epoch 1/60 - Train Loss: 3.0166, Val Loss: 3.5847, Train Acc: 0.4030, Val Acc: 0.5690, Dice: 0.1457, IoU: 0.0877, F1: 0.4269, Malignant Recall: 0.7143, Time: 6.2s (best)
+Epoch 2/60 - Train Loss: 1.7615, Val Loss: 1.9619, Train Acc: 0.3685, Val Acc: 0.4914, Dice: 0.1618, IoU: 0.0960, F1: 0.4320, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 3/60 - Train Loss: 1.5852, Val Loss: 1.4928, Train Acc: 0.4181, Val Acc: 0.4828, Dice: 0.2827, IoU: 0.1779, F1: 0.4109, Malignant Recall: 0.6429, Time: 5.7s (best)
+Epoch 4/60 - Train Loss: 1.4598, Val Loss: 1.3080, Train Acc: 0.4289, Val Acc: 0.5517, Dice: 0.4080, IoU: 0.2859, F1: 0.4854, Malignant Recall: 0.6786, Time: 5.7s (best)
+Epoch 5/60 - Train Loss: 1.3784, Val Loss: 1.2057, Train Acc: 0.4634, Val Acc: 0.4310, Dice: 0.4854, IoU: 0.3600, F1: 0.4258, Malignant Recall: 0.7500, Time: 5.7s (best)
+Epoch 6/60 - Train Loss: 1.3510, Val Loss: 1.1210, Train Acc: 0.4310, Val Acc: 0.4914, Dice: 0.5541, IoU: 0.4328, F1: 0.4801, Malignant Recall: 0.6071, Time: 5.7s (best)
+Epoch 7/60 - Train Loss: 1.2936, Val Loss: 1.0695, Train Acc: 0.5000, Val Acc: 0.6466, Dice: 0.5696, IoU: 0.4498, F1: 0.5932, Malignant Recall: 0.6071, Time: 5.7s (best)
+Epoch 8/60 - Train Loss: 1.1875, Val Loss: 1.0201, Train Acc: 0.4849, Val Acc: 0.6121, Dice: 0.5959, IoU: 0.4759, F1: 0.5698, Malignant Recall: 0.6071, Time: 5.7s (best)
+Epoch 9/60 - Train Loss: 1.1668, Val Loss: 0.9684, Train Acc: 0.5194, Val Acc: 0.6207, Dice: 0.6277, IoU: 0.5158, F1: 0.5815, Malignant Recall: 0.6071, Time: 5.7s (best)
+Epoch 10/60 - Train Loss: 1.1522, Val Loss: 0.9263, Train Acc: 0.5151, Val Acc: 0.6121, Dice: 0.6512, IoU: 0.5430, F1: 0.5807, Malignant Recall: 0.5714, Time: 5.7s (best)
+Epoch 11/60 - Train Loss: 1.0830, Val Loss: 0.8991, Train Acc: 0.6164, Val Acc: 0.6207, Dice: 0.6685, IoU: 0.5608, F1: 0.5966, Malignant Recall: 0.6071, Time: 5.7s (best)
+Epoch 12/60 - Train Loss: 1.0288, Val Loss: 0.8692, Train Acc: 0.6509, Val Acc: 0.5948, Dice: 0.6790, IoU: 0.5726, F1: 0.5712, Malignant Recall: 0.6071, Time: 5.7s
+Epoch 13/60 - Train Loss: 1.0117, Val Loss: 0.8402, Train Acc: 0.6315, Val Acc: 0.6293, Dice: 0.6826, IoU: 0.5779, F1: 0.6001, Malignant Recall: 0.6071, Time: 5.7s (best)
+Epoch 14/60 - Train Loss: 0.9416, Val Loss: 0.8163, Train Acc: 0.6897, Val Acc: 0.6466, Dice: 0.6850, IoU: 0.5806, F1: 0.6111, Malignant Recall: 0.5714, Time: 5.7s (best)
+Epoch 15/60 - Train Loss: 1.0008, Val Loss: 0.7963, Train Acc: 0.6703, Val Acc: 0.6724, Dice: 0.6912, IoU: 0.5874, F1: 0.6400, Malignant Recall: 0.6071, Time: 5.7s (best)
+Epoch 16/60 - Train Loss: 0.9141, Val Loss: 0.7704, Train Acc: 0.6810, Val Acc: 0.6897, Dice: 0.7002, IoU: 0.5970, F1: 0.6523, Malignant Recall: 0.5714, Time: 5.7s (best)
+Epoch 17/60 - Train Loss: 0.9357, Val Loss: 0.7614, Train Acc: 0.6875, Val Acc: 0.7069, Dice: 0.7010, IoU: 0.5981, F1: 0.6718, Malignant Recall: 0.6429, Time: 5.7s (best)
+Epoch 18/60 - Train Loss: 0.9313, Val Loss: 0.7439, Train Acc: 0.7155, Val Acc: 0.6983, Dice: 0.7071, IoU: 0.6037, F1: 0.6607, Malignant Recall: 0.6071, Time: 5.7s
+Epoch 19/60 - Train Loss: 0.8236, Val Loss: 0.7399, Train Acc: 0.7414, Val Acc: 0.6983, Dice: 0.7038, IoU: 0.6017, F1: 0.6639, Malignant Recall: 0.6429, Time: 5.7s
+Epoch 20/60 - Train Loss: 0.8590, Val Loss: 0.7286, Train Acc: 0.7435, Val Acc: 0.7328, Dice: 0.7100, IoU: 0.6071, F1: 0.6928, Malignant Recall: 0.6429, Time: 5.7s (best)
+Epoch 21/60 - Train Loss: 0.8076, Val Loss: 0.7278, Train Acc: 0.7565, Val Acc: 0.7328, Dice: 0.7109, IoU: 0.6088, F1: 0.6933, Malignant Recall: 0.6429, Time: 5.7s (best)
+Epoch 22/60 - Train Loss: 0.7989, Val Loss: 0.7304, Train Acc: 0.7672, Val Acc: 0.7328, Dice: 0.7041, IoU: 0.6024, F1: 0.6955, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 23/60 - Train Loss: 0.7615, Val Loss: 0.7233, Train Acc: 0.7716, Val Acc: 0.7328, Dice: 0.7068, IoU: 0.6052, F1: 0.6924, Malignant Recall: 0.6429, Time: 5.7s
+Epoch 24/60 - Train Loss: 0.7765, Val Loss: 0.7144, Train Acc: 0.7672, Val Acc: 0.7500, Dice: 0.7086, IoU: 0.6076, F1: 0.7151, Malignant Recall: 0.6429, Time: 5.7s (best)
+Epoch 25/60 - Train Loss: 0.7548, Val Loss: 0.7245, Train Acc: 0.7888, Val Acc: 0.7500, Dice: 0.7041, IoU: 0.6035, F1: 0.7151, Malignant Recall: 0.6429, Time: 5.7s
+Epoch 26/60 - Train Loss: 0.7495, Val Loss: 0.7118, Train Acc: 0.7392, Val Acc: 0.7328, Dice: 0.7146, IoU: 0.6152, F1: 0.7002, Malignant Recall: 0.6429, Time: 5.7s
+Epoch 27/60 - Train Loss: 0.7268, Val Loss: 0.6977, Train Acc: 0.7888, Val Acc: 0.7759, Dice: 0.7158, IoU: 0.6169, F1: 0.7505, Malignant Recall: 0.6786, Time: 5.7s (best)
+Epoch 28/60 - Train Loss: 0.7592, Val Loss: 0.6943, Train Acc: 0.7909, Val Acc: 0.7759, Dice: 0.7125, IoU: 0.6153, F1: 0.7505, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 29/60 - Train Loss: 0.7181, Val Loss: 0.6919, Train Acc: 0.7996, Val Acc: 0.7759, Dice: 0.7143, IoU: 0.6186, F1: 0.7505, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 30/60 - Train Loss: 0.7245, Val Loss: 0.6964, Train Acc: 0.7759, Val Acc: 0.7759, Dice: 0.7176, IoU: 0.6231, F1: 0.7505, Malignant Recall: 0.6786, Time: 5.7s (best)
+Epoch 31/60 - Train Loss: 0.6980, Val Loss: 0.7013, Train Acc: 0.8060, Val Acc: 0.7500, Dice: 0.7175, IoU: 0.6235, F1: 0.7202, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 32/60 - Train Loss: 0.7051, Val Loss: 0.7038, Train Acc: 0.8125, Val Acc: 0.7500, Dice: 0.7178, IoU: 0.6238, F1: 0.7202, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 33/60 - Train Loss: 0.6707, Val Loss: 0.7056, Train Acc: 0.8103, Val Acc: 0.7586, Dice: 0.7178, IoU: 0.6239, F1: 0.7275, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 34/60 - Train Loss: 0.6834, Val Loss: 0.7066, Train Acc: 0.8082, Val Acc: 0.7672, Dice: 0.7161, IoU: 0.6224, F1: 0.7444, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 35/60 - Train Loss: 0.6543, Val Loss: 0.6986, Train Acc: 0.8190, Val Acc: 0.7672, Dice: 0.7160, IoU: 0.6226, F1: 0.7444, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 36/60 - Train Loss: 0.6049, Val Loss: 0.6906, Train Acc: 0.8297, Val Acc: 0.7672, Dice: 0.7168, IoU: 0.6233, F1: 0.7444, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 37/60 - Train Loss: 0.6250, Val Loss: 0.6895, Train Acc: 0.8405, Val Acc: 0.7672, Dice: 0.7177, IoU: 0.6251, F1: 0.7444, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 38/60 - Train Loss: 0.6014, Val Loss: 0.6861, Train Acc: 0.8190, Val Acc: 0.7586, Dice: 0.7169, IoU: 0.6253, F1: 0.7329, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 39/60 - Train Loss: 0.5932, Val Loss: 0.6884, Train Acc: 0.8405, Val Acc: 0.7759, Dice: 0.7207, IoU: 0.6307, F1: 0.7542, Malignant Recall: 0.7143, Time: 5.7s (best)
+Epoch 40/60 - Train Loss: 0.5914, Val Loss: 0.6851, Train Acc: 0.8384, Val Acc: 0.7759, Dice: 0.7196, IoU: 0.6298, F1: 0.7542, Malignant Recall: 0.7143, Time: 5.7s
+Epoch 41/60 - Train Loss: 0.5752, Val Loss: 0.6881, Train Acc: 0.8448, Val Acc: 0.7672, Dice: 0.7219, IoU: 0.6334, F1: 0.7459, Malignant Recall: 0.7143, Time: 5.7s
+Epoch 42/60 - Train Loss: 0.5413, Val Loss: 0.6953, Train Acc: 0.8707, Val Acc: 0.7586, Dice: 0.7211, IoU: 0.6327, F1: 0.7361, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 43/60 - Train Loss: 0.5205, Val Loss: 0.6973, Train Acc: 0.8534, Val Acc: 0.7672, Dice: 0.7232, IoU: 0.6350, F1: 0.7459, Malignant Recall: 0.7143, Time: 5.7s
+Epoch 44/60 - Train Loss: 0.5499, Val Loss: 0.6949, Train Acc: 0.8664, Val Acc: 0.7586, Dice: 0.7254, IoU: 0.6364, F1: 0.7361, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 45/60 - Train Loss: 0.5279, Val Loss: 0.6936, Train Acc: 0.8836, Val Acc: 0.7586, Dice: 0.7290, IoU: 0.6398, F1: 0.7329, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 46/60 - Train Loss: 0.5478, Val Loss: 0.6898, Train Acc: 0.8707, Val Acc: 0.7672, Dice: 0.7311, IoU: 0.6409, F1: 0.7432, Malignant Recall: 0.6786, Time: 5.8s
+Epoch 47/60 - Train Loss: 0.4895, Val Loss: 0.6876, Train Acc: 0.8728, Val Acc: 0.7586, Dice: 0.7292, IoU: 0.6403, F1: 0.7361, Malignant Recall: 0.6786, Time: 6.4s
+Epoch 48/60 - Train Loss: 0.4853, Val Loss: 0.6795, Train Acc: 0.8944, Val Acc: 0.7672, Dice: 0.7273, IoU: 0.6386, F1: 0.7432, Malignant Recall: 0.6786, Time: 6.0s
+Epoch 49/60 - Train Loss: 0.5208, Val Loss: 0.6850, Train Acc: 0.8556, Val Acc: 0.7586, Dice: 0.7269, IoU: 0.6387, F1: 0.7319, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 50/60 - Train Loss: 0.4937, Val Loss: 0.6919, Train Acc: 0.8944, Val Acc: 0.7672, Dice: 0.7285, IoU: 0.6406, F1: 0.7392, Malignant Recall: 0.6786, Time: 5.8s
+Epoch 51/60 - Train Loss: 0.4852, Val Loss: 0.6948, Train Acc: 0.8728, Val Acc: 0.7672, Dice: 0.7284, IoU: 0.6408, F1: 0.7401, Malignant Recall: 0.6786, Time: 6.3s
+Epoch 52/60 - Train Loss: 0.4564, Val Loss: 0.6911, Train Acc: 0.8793, Val Acc: 0.7672, Dice: 0.7327, IoU: 0.6451, F1: 0.7392, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 53/60 - Train Loss: 0.4624, Val Loss: 0.6872, Train Acc: 0.8944, Val Acc: 0.7759, Dice: 0.7352, IoU: 0.6483, F1: 0.7466, Malignant Recall: 0.6786, Time: 5.7s (best)
+Epoch 54/60 - Train Loss: 0.4554, Val Loss: 0.6851, Train Acc: 0.8901, Val Acc: 0.7672, Dice: 0.7338, IoU: 0.6469, F1: 0.7392, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 55/60 - Train Loss: 0.4368, Val Loss: 0.6894, Train Acc: 0.9116, Val Acc: 0.7672, Dice: 0.7307, IoU: 0.6439, F1: 0.7392, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 56/60 - Train Loss: 0.4473, Val Loss: 0.6929, Train Acc: 0.9030, Val Acc: 0.7672, Dice: 0.7273, IoU: 0.6401, F1: 0.7392, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 57/60 - Train Loss: 0.4577, Val Loss: 0.6970, Train Acc: 0.8922, Val Acc: 0.7672, Dice: 0.7249, IoU: 0.6377, F1: 0.7392, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 58/60 - Train Loss: 0.4367, Val Loss: 0.6981, Train Acc: 0.8922, Val Acc: 0.7672, Dice: 0.7237, IoU: 0.6368, F1: 0.7392, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 59/60 - Train Loss: 0.4607, Val Loss: 0.6982, Train Acc: 0.9073, Val Acc: 0.7672, Dice: 0.7234, IoU: 0.6366, F1: 0.7392, Malignant Recall: 0.6786, Time: 5.7s
+Epoch 60/60 - Train Loss: 0.4184, Val Loss: 0.6984, Train Acc: 0.9267, Val Acc: 0.7672, Dice: 0.7231, IoU: 0.6364, F1: 0.7392, Malignant Recall: 0.6786, Time: 5.7s
+Training finished in 5.7 minutes, best epoch: 53
+CROSS VALIDATION RESULTS
+fold                       0      1      2      3      4   mean    std
+score                  0.788  0.773  0.768  0.801  0.741  0.774  0.023
+last_epoch_score       0.774  0.757  0.747  0.782  0.731  0.758  0.020
+lesion_iou             0.617  0.619  0.617  0.645  0.648  0.629  0.016
+lesion_dice            0.709  0.725  0.720  0.750  0.735  0.728  0.015
+normal_clean_rate      0.353  0.412  0.200  0.312  0.632  0.382  0.160
+accuracy               0.858  0.838  0.838  0.855  0.776  0.833  0.033
+macro_f1               0.868  0.820  0.816  0.851  0.747  0.820  0.047
+malignant_recall       0.844  0.750  0.875  0.903  0.679  0.810  0.093
+malignant_specificity  0.877  0.988  0.906  0.872  0.932  0.915  0.048
+malignant_auc          0.903  0.936  0.944  0.919  0.886  0.918  0.024

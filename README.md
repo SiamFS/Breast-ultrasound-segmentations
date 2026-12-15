@@ -1,415 +1,259 @@
-# Breast Ultrasound Image Segmentation and Classification
+# Breast Ultrasound Segmentation and Classification
 
-## Project Overview
+[![Live demo](https://img.shields.io/badge/Live_demo-Hugging_Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/spaces/SiamFS/breast-ultrasound-segmentation)
+[![Model](https://img.shields.io/badge/Model-Hugging_Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/SiamFS/breast-ultrasound-segmentation)
+[![Test and deploy](https://github.com/SiamFS/Breast-ultrasound-segmentations/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/SiamFS/Breast-ultrasound-segmentations/actions/workflows/deploy.yml)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.6+-EE4C2C?logo=pytorch&logoColor=white)
+![Dataset](https://img.shields.io/badge/Dataset-BUSI-14679a)
 
-This project implements a deep learning solution for automated breast cancer detection and analysis using ultrasound imaging. The system employs a multi-task U-Net architecture that simultaneously performs two critical tasks: segmenting breast lesions in ultrasound images and classifying them into three categories - normal, benign, or malignant. This dual approach enables comprehensive analysis of breast ultrasound scans, providing both localization and diagnostic information that can assist radiologists in early breast cancer detection.
+A multi-task U-Net in PyTorch. From one breast ultrasound image it **outlines the lesion** and **classifies the image** as normal, benign or malignant.
 
-The implementation is based on a classic U-Net architecture that has been extended with multi-task learning capabilities, allowing the model to learn both segmentation and classification tasks simultaneously. This approach is particularly powerful in medical imaging applications where both localization of abnormalities and their characterization are equally important for clinical decision-making. The model processes grayscale ultrasound images and outputs both a segmentation mask highlighting the lesion boundaries and a classification prediction indicating the likelihood of malignancy.
+**[Try the live demo](https://huggingface.co/spaces/SiamFS/breast-ultrasound-segmentation)** with the sample scans, no installation needed.
 
-## Why This Project Matters
+[![Gradio demo with a scan, the outlined lesion and the class](assets/demo.png)](https://huggingface.co/spaces/SiamFS/breast-ultrasound-segmentation)
 
-Breast cancer remains one of the most common causes of death among women worldwide, with early detection being crucial for improving survival rates. Traditional ultrasound examination relies heavily on the expertise of radiologists, which can be subjective and time-consuming. This project addresses these challenges by developing an automated system that can analyze breast ultrasound images with high accuracy, potentially serving as a second opinion tool or assisting less experienced practitioners.
+> **Research project, not a medical device.** The model was trained on one small public dataset and can miss a malignant lesion. Only a doctor and a biopsy can diagnose cancer.
 
-The significance of this work extends beyond mere automation. By providing both segmentation and classification in a single framework, the system offers a comprehensive diagnostic tool that can help reduce diagnostic variability between different radiologists and institutions. The multi-task learning approach ensures that the segmentation and classification tasks inform each other, leading to more robust and clinically relevant predictions. Furthermore, the system's ability to process images quickly makes it suitable for integration into clinical workflows where rapid assessment is often required.
+**Highlights**
 
-## Dataset Information
+- **0.77 lesion Dice, 84% accuracy and 0.95 malignant AUC** on 104 test images
+- **No copied scans between training and test.** BUSI contains many copies of the same scan. In the first version of this project, 29 of 78 test images had a copy in the training set. Now all copies stay in the same split.
+- **Settings chosen with 5-fold cross-validation**, the test set was kept for the end
+- **Wrong images are refused.** In a test, all photos, X-ray, CT, MRI and mammogram images got no result.
 
-The project utilizes the Breast Ultrasound Images Dataset (BUSI), a comprehensive collection of breast ultrasound images specifically designed for computer-aided diagnosis research. The dataset was collected from 600 female patients aged between 25 and 75 years old at baseline in 2018. It contains 780 ultrasound images with an average resolution of 500×500 pixels, categorized into three classes:
+[Results](#results) | [Quick start](#quick-start) | [Model](#model) | [Data](#data) | [Unknown images](#unknown-images) | [Automatic tests](#automatic-tests-and-updates) | [Limitations](#limitations) | [Project structure](#project-structure)
 
-- **Normal**: 133 images showing healthy breast tissue
-- **Benign**: 437 images with benign lesions (non-cancerous growths)
-- **Malignant**: 210 images with malignant lesions (cancerous tumors)
+## Results
 
-Each image in the benign and malignant categories includes corresponding ground truth segmentation masks that outline the lesion boundaries. The dataset represents real clinical scenarios and includes various imaging conditions, making it suitable for developing robust deep learning models.
+| Metric | Test set | 95% CI | 5-fold cross-validation |
+|---|---|---|---|
+| Lesion Dice | **0.774** | 0.720 - 0.823 | 0.738 ± 0.020 |
+| Lesion IoU | **0.670** | 0.612 - 0.723 | 0.648 ± 0.017 |
+| Accuracy | **0.837** | 0.750 - 0.915 | 0.852 ± 0.039 |
+| Macro F1 | **0.826** | 0.722 - 0.913 | 0.838 ± 0.047 |
+| Malignant recall | **0.893** | 0.724 - 1.000 | 0.799 ± 0.046 |
+| Malignant AUC | **0.954** | 0.896 - 0.994 | 0.932 ± 0.023 |
 
-The BUSI dataset is particularly valuable for medical image analysis research because it provides both classification labels and pixel-level segmentation masks, enabling the development of comprehensive computer-aided diagnosis systems. The images were acquired using different ultrasound machines and settings, reflecting the variability encountered in real clinical practice. This diversity helps ensure that models trained on this dataset can generalize to different imaging conditions and equipment types.
+25 of the 28 malignant test images were found. The test set is small, so the confidence intervals are wide. In cross-validation about 1 of 5 malignant images was missed.
 
-## Data Preprocessing and Statistics
+**Outlines.** Best, middle and worst result for benign (top) and malignant (bottom) lesions:
 
-The preprocessing pipeline transforms the raw dataset into a format suitable for deep learning training. After preprocessing, the dataset contains 771 unique images (9 duplicates were removed). The images are resized to 256×256 pixels for computational efficiency while maintaining diagnostic quality. The dataset is split into training (80%), validation (10%), and test (10%) sets with the following distribution:
+![Ground truth mask and predicted mask for six test images](results/test/examples.png)
 
-- **Training Set**: 616 images (346 benign, 167 malignant, 103 normal)
-- **Validation Set**: 77 images (43 benign, 21 malignant, 13 normal)
-- **Test Set**: 78 images (44 benign, 21 malignant, 13 normal)
+**Classification.** Confusion matrix and ROC curves of the test set:
 
-The preprocessing also handles multiple masks per image (17 cases found) by combining them into single binary masks, ensuring consistent data format for the segmentation task.
+<p align="center">
+  <img src="results/test/confusion_matrix.png" width="32%" alt="Confusion matrix of the test set">
+  <img src="results/test/roc_curves.png" width="66%" alt="ROC and precision-recall curves of the test set">
+</p>
 
-The preprocessing steps are carefully designed to preserve the diagnostic information while preparing the data for efficient neural network training. Image resizing uses bicubic interpolation to maintain image quality, and the train-validation-test split is stratified to ensure balanced class distributions across all sets. The duplicate removal process uses perceptual hashing to identify visually similar images, preventing data leakage and ensuring the model's ability to generalize to new cases.
+<details>
+<summary><b>How the metrics are calculated</b></summary>
 
-## Model Architecture and Performance
+- **Lesion Dice and IoU** are calculated for each image and only for images with a lesion. An empty mask on a normal image would count as a perfect score and make the average too high.
+- **Malignant recall** is the share of malignant images that were found.
+- **Training accuracy** is measured on augmented images during training, so it can be lower than the validation accuracy.
 
-### Architecture
-The model implements a classic Multi-Task U-Net architecture with:
-- **Encoder**: Four convolutional blocks with max pooling for feature extraction
-- **Bottleneck**: Additional convolutional layers for deep feature processing
-- **Decoder**: Four upsampling blocks with skip connections for precise segmentation
-- **Segmentation Head**: Final convolutional layer producing binary lesion masks
-- **Classification Head**: Fully connected layers for three-class classification
+</details>
 
-The multi-task design allows simultaneous optimization of both segmentation and classification objectives, with configurable loss weights (85% segmentation, 15% classification) to balance the two tasks.
+<details>
+<summary><b>How the settings were chosen</b></summary>
 
-The U-Net architecture was chosen for its proven effectiveness in medical image segmentation tasks. The encoder progressively reduces spatial dimensions while increasing feature depth, capturing both local and global image features. The decoder reconstructs the spatial information through transposed convolutions and skip connections, which concatenate features from the encoder at corresponding scales. This design allows the network to leverage both high-resolution local features and abstract global context for accurate segmentation.
+The score is the mean of lesion Dice and macro F1. A change was only used if the average score was more than 0.01 better and at least 4 of 5 folds improved.
 
-### Performance Metrics
+| Setting | Score | Better folds | Used |
+|---|---|---|---|
+| Normal augmentation, 60 epochs | 0.768 | - | |
+| Strong augmentation, 60 epochs | 0.762 | 2 of 5 | No |
+| Strong augmentation, 100 epochs | **0.788** | 5 of 5 | **Yes** |
+| Random stretch, 60 epochs | 0.774 | 4 of 5 | No |
 
-The model achieves strong performance on both tasks:
+Normal augmentation was not tested with 100 epochs, so it is not known how much of the gain comes only from the longer training.
 
-**Segmentation Performance:**
-- Mean Intersection over Union (IoU): 0.5387
-- Dice Coefficient: 0.6320
-- Pixel Accuracy: 0.9600
+</details>
 
-**Classification Performance:**
-- Overall Accuracy: 0.7179
-- Precision: 0.7475
-- Recall: 0.7179
-- F1 Score: 0.7069
+<details>
+<summary><b>Training curves</b></summary>
 
-**Class-wise Classification Results:**
-- **Normal**: Precision 1.0000, Recall 0.3846, F1 0.5556 (13 samples)
-- **Benign**: Precision 0.7115, Recall 0.8409, F1 0.7708 (44 samples)
-- **Malignant**: Precision 0.6667, Recall 0.6667, F1 0.6667 (21 samples)
+![Training curves of the final model](results/test/training_curves.png)
 
-The model shows particularly strong performance in identifying benign lesions and achieves perfect precision for normal cases, demonstrating its potential clinical utility.
+</details>
 
-The performance metrics indicate that the model performs well on the segmentation task, with high pixel accuracy suggesting good background discrimination. The classification performance shows strong results for benign cases, which is clinically important as these represent the majority of breast lesions. The conservative approach to normal case classification (high precision, lower recall) is preferable in screening scenarios where missing a potential malignancy is more costly than false positives.
+## Quick start
 
-## System Requirements
+**1. Install.** First install [PyTorch](https://pytorch.org/get-started/locally/) for your GPU, then:
 
-**Hardware Configuration (Tested):**
-- CPU: Intel i5-13600KF
-- GPU: NVIDIA RTX 4070
-- RAM: 32GB
-- OS: Windows 11
-
-
-## Setup and Installation
-
-### **IMPORTANT: Dataset and Model File Locations**
-
-Before running any commands, you must place the downloaded files in the correct locations:
-
-**Dataset Location:**
-- Download the BUSI dataset from: [Original Source](https://scholar.cu.edu.eg/?q=afahmy/pages/dataset)
-- **Extract and place the dataset in:** `Dataset_BUSI_with_GT/` (in the root directory of this project)
-- The folder should contain subfolders: `benign/`, `malignant/`, `normal/`
-
-**Example Project Structure After Setup:**
-```
-breast-ultrasound-segmentations/
-├── Dataset_BUSI_with_GT/          # ← PLACE DATASET HERE
-│   ├── benign/
-│   ├── malignant/
-│   └── normal/
-├── models/
-│   └── best_model.pth            # ← PLACE MODEL HERE
-├── data_preparation.py
-├── multitask_unet.py
-└── README.md
-```
-
-### 1. Clone Repository
 ```bash
-git clone https://github.com/SiamFS/breast-ultrasound-segmentations.git
-cd breast-ultrasound-segmentations
-```
-
-### 2. Install Dependencies
-```bash
+git clone https://github.com/SiamFS/Breast-ultrasound-segmentations.git
+cd Breast-ultrasound-segmentations
 pip install -r requirements.txt
 ```
 
-### 3. Download Dataset and Model
-Due to GitHub file size limitations, download these separately:
+**2. Start the demo.** The trained model is downloaded automatically from [Hugging Face](https://huggingface.co/SiamFS/breast-ultrasound-segmentation).
 
-**Dataset:**
-- Primary: [Original BUSI Dataset](https://scholar.cu.edu.eg/?q=afahmy/pages/dataset)
-- Alternative: [Kaggle Mirror](https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset)
-
-** File Placement:** See the **IMPORTANT** section at the top of this setup guide for exact file locations.
-
-## Usage Instructions
-
-** Reminder:** Ensure dataset is in `Dataset_BUSI_with_GT/` and model is in `models/best_model.pth` before proceeding.
-
-### Step 1: Data Preparation
 ```bash
-python data_preparation.py --dataset_path Dataset_BUSI_with_GT
+python run.py app
 ```
 
-This script:
-- Resizes images to 256×256 pixels
-- Creates binary segmentation masks
-- Handles multiple masks per image
-- Removes duplicate images
-- Splits data into train/validation/test sets (80/10/10)
-- Generates dataset visualizations
+A scan can be uploaded, pasted with Ctrl+V or loaded from an image link.
 
-**Verify processed dataset:**
+### Train the model
+
+Download the [BUSI dataset](https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset) and extract it into the project folder:
+
+```
+Dataset_BUSI_with_GT/
+├── benign/
+├── malignant/
+└── normal/
+```
+
+Then create the split and train. This takes about 10 minutes on an RTX 4070. The demo uses the new model afterwards.
+
 ```bash
-python data_preparation.py --dataset_path Dataset_BUSI_with_GT --verify
+python run.py prepare
+python run.py train
 ```
 
-### Step 2: Train Model
-```bash
-python multitask_unet.py --mode train --dataset_path Dataset_BUSI_with_GT --epochs 50 --batch_size 16
+### All steps
+
+`python run.py` without a name opens a menu with all steps.
+
+| Command | What it does |
+|---|---|
+| `python run.py prepare` | Resizes the images and creates the split |
+| `python run.py cross` | Trains 5 models to compare settings |
+| `python run.py train` | Trains the final model |
+| `python run.py val` | Evaluates on the validation set and saves all plots |
+| `python run.py test` | Evaluates on the test set, creates the results above |
+| `python run.py predict --images my_scan.png` | Predicts new images |
+| `python run.py app` | Starts the Gradio demo |
+| `python run.py check` | Runs the automatic tests |
+
+All settings are simple variables in [`config.py`](config.py). They can also be changed for one run, for example `python run.py train --run_name test --epochs 20`. The Python files have `# %%` cells, so they also run step by step like a notebook in VS Code.
+
+## Model
+
+![U-Net with encoder, bottleneck, decoder and classification head](assets/model.png)
+
+The U-Net has 31.7 million parameters. The decoder creates the mask, and the classification head uses the bottleneck features. Both are trained together.
+
+| Part | Choice |
+|---|---|
+| Loss | BCE + Dice for the mask, cross-entropy with class weights for the class |
+| Optimizer | AdamW with warmup and cosine learning rate |
+| Weight averaging | A running average of the weights is validated and saved, because single epochs are noisy on a small dataset |
+| Early stopping | Stops after 30 epochs without a better score, the best epoch is saved |
+| Speed | bf16 mixed precision with the dataset in GPU memory, about 6 seconds for one epoch on an RTX 4070 |
+
+## Data
+
+BUSI has 780 images. 96 are not used, the other 684 are split like this:
+
+| | Benign | Malignant | Normal | Total |
+|---|---|---|---|---|
+| Training | 277 | 123 | 67 | **467** |
+| Validation | 64 | 32 | 17 | **113** |
+| Test | 58 | 28 | 18 | **104** |
+
+- **Duplicates:** many images show the same scan with a different crop, size or brightness. [`duplicates.py`](data/duplicates.py) finds these copies by comparing the images and also uses a published list.
+- **Preprocessing:** images are converted to grayscale and resized to 256×256 with padding, so lesions keep their shape. Several masks of one image are combined.
+- **Augmentation:** horizontal flip, rotation, zoom, shift, brightness, contrast, blur, low resolution and speckle noise. Images are never flipped vertically, because the skin is always at the top.
+
+<details>
+<summary><b>Why 96 images were removed</b></summary>
+
+The lists come from Pawłowska et al. (2023):
+
+- 70 images show the armpit, not the breast
+- 7 images show a biopsy needle
+- 19 images have a copy with a different class label
+
+The model is weaker on armpit images, so scores on all 780 images would be lower.
+
+</details>
+
+## Unknown images
+
+A classifier always gives one of its classes, also for a photo of a cat. So the demo and `predict.py` check every image first:
+
+1. Broken, blank and very small images are refused. White borders around a scan are removed.
+2. The image is compared with the training scans, using the middle layers of the U-Net. If it looks a bit different, only the outline is shown. If it looks very different, there is no result.
+3. If the model is not sure, or the class and the mask disagree, the result is "uncertain".
+
+| Tested images | Refused | Uncertain | Got a class |
+|---|---|---|---|
+| Photos, text, noise, X-ray, CT, MRI, mammogram, skin | All | 0 | 0 |
+| 64 ultrasound images of other organs | 34 | 21 | 9 |
+| 113 validation scans | 0 | 45 | 68 (62 correct) |
+
+## Automatic tests and updates
+
+[GitHub Actions](.github/workflows/deploy.yml) runs the tests for every pull request. After a merge into `main`, it also updates the live demo, but only if all tests pass. Nothing is trained there. The tests check:
+
+- **Code:** preprocessing, loss functions, metrics, training loop and demo, with small generated images
+- **Data:** no scan is in two splits
+- **Model:** the published model gives no wrong class on the sample scans and refuses an image that is not a scan
+- **Results:** the numbers in this README belong to the published model, and the validation scores are not below a minimum
+
+A new model is uploaded with `python huggingface/upload_model.py v2`. The demo uses it after `MODEL_VERSION` in `config.py` is changed and merged.
+
+## Limitations
+
+- **Other ultrasound machines:** on 1,875 scans from the BUS-BRA dataset (Brazil), the model still found the lesions (Dice 0.73), but was much worse at separating benign and malignant (AUC 0.70). The demo refuses about 41% of these scans.
+- **Small dataset:** the model fits the training images better than new ones. In cross-validation the accuracy was 0.97 on training images and 0.85 on validation images.
+- **Normal images:** a lesion was outlined on 13 of the 18 normal test images, so a small outline alone does not mean there is a lesion.
+- **No patient IDs in BUSI:** copies of a scan are kept together, but different scans of one patient can still be in different splits.
+- **Image size and shape** alone already say something about the class in BUSI. The model may use this instead of the tissue.
+- **Masks:** some ground truth masks are incomplete or do not agree between copies of the same scan.
+
+The results can not be compared with the first version (branch [`v1-original`](https://github.com/SiamFS/Breast-ultrasound-segmentations/tree/v1-original)), because its test set had copies of training images.
+
+## Project structure
+
+```
+├── run.py                 Menu to start every step
+├── config.py              All settings
+├── prepare_data.py        Create the split
+├── cross_validate.py      Compare settings
+├── train.py               Train the final model
+├── evaluate.py            Evaluate and save all plots
+├── predict.py             Predict new images
+├── app.py                 Gradio demo, with app.css and app.js
+├── data/                  Preprocessing, duplicates, split, augmentation
+├── models/                U-Net and loss functions
+├── utils/                 Training loop, metrics, plots, image check
+├── results/               Plots and numbers of the final model
+├── logs/                  Log files of every run
+├── test_images/           Sample images from the test set
+├── huggingface/           Files for the live demo and the model upload
+└── tests/                 Automatic tests
 ```
 
-**Optional arguments:**
-- `--image_size`: Image dimension (default: 256)
-- `--patience`: Early stopping patience (default: 3)
+<details>
+<summary><b>Files saved by each step</b></summary>
 
-Training results save to `models/` and evaluation metrics to `results/`.
+Each training saves its model, `log.csv` and `curves.png` in `runs/<run_name>/`. Each run also saves a short log and a `_verbose` log with all details in `logs/`. Cross-validation saves `folds.png` with the results of all folds.
 
-### Step 3: Live Demo
-```bash
-python multitask_unet.py --mode live_demo
-```
+The evaluation saves these files in `results/val/` or `results/test/`:
 
-When prompted, provide:
-- Single image: `path/to/image.png`
-- Directory: `path/to/images/`
-- Pattern: `path/to/images/*.png`
+| File | What it shows |
+|---|---|
+| `confusion_matrix.png` | Which classes are mixed up |
+| `roc_curves.png` | ROC and precision-recall curves of each class |
+| `calibration.png` | If the confidence of the model can be trusted |
+| `dice.png` | Dice of each lesion, by class and lesion size |
+| `examples.png` | Best, middle and worst outlines |
+| `missed_malignant.png` | All malignant lesions with a wrong class |
+| `training_curves.png` | Training curves of the model |
+| `metrics.json`, `predictions.csv` | All numbers and the result of each image |
 
-Results save to `live_demo_results/` with predictions, confidence scores, and visualizations.
+</details>
 
-## Project Structure
+## References
 
-```
-├── data_preparation.py          # Data preprocessing and augmentation
-├── multitask_unet.py           # Model architecture, training, evaluation
-├── models/                     # Saved models and training metrics
-│   ├── best_model.pth         # Pre-trained model weights
-│   └── metrics.csv            # Training progress metrics
-├── results/                    # Evaluation results and plots
-│   └── evaluation_results.txt # Final performance metrics
-├── live_demo_results/          # Live prediction results
-├── test_images/               # Test images for demonstration
-├── requirements.txt           # Python dependencies
-├── data_result.txt            # Data preprocessing summary
-└── README.md                  # This documentation
-```
-
-## Dependencies
-
-Core libraries include:
-- **PyTorch**: Deep learning framework with CUDA support
-- **OpenCV**: Image processing and computer vision
-- **NumPy**: Numerical computing
-- **Pandas**: Data manipulation
-- **Matplotlib/Seaborn**: Visualization
-- **Scikit-learn**: Machine learning utilities
-- **Tqdm**: Progress bars
-
-## Methodology
-
-### Multi-Task Learning Approach
-
-The project employs a multi-task learning paradigm where a single neural network simultaneously learns to:
-1. **Segment lesions**: Pixel-level binary classification to identify lesion boundaries
-2. **Classify lesions**: Image-level multi-class classification (normal/benign/malignant)
-
-This approach offers several advantages:
-- **Parameter efficiency**: Shared feature extraction reduces model complexity
-- **Improved generalization**: Joint learning captures correlations between tasks
-- **Computational efficiency**: Single forward pass for both predictions
-- **Clinical relevance**: Provides comprehensive diagnostic information
-
-The multi-task learning framework is particularly well-suited for medical imaging applications where both localization and characterization of abnormalities are clinically important. By sharing the encoder layers between segmentation and classification tasks, the model can learn rich feature representations that are beneficial for both objectives. The segmentation task provides spatial context that can improve classification accuracy, while the classification task provides semantic guidance that can refine segmentation boundaries.
-
-
-### Data Processing Pipeline
-
-1. **Image Loading**: PNG format with variable resolutions (average 500×500px)
-2. **Grayscale Conversion**: RGB to single-channel grayscale
-3. **Resize**: Bicubic interpolation to 256×256 pixels
-4. **Mask Processing**: Binary thresholding and morphological operations
-5. **Normalization**: Pixel values scaled to [0,1] range
-6. **Channel Addition**: Single-channel images expanded to 3D tensors (1×256×256)
-
-The data processing pipeline is designed to maintain image quality while preparing data for efficient neural network processing. Grayscale conversion reduces computational complexity while preserving the diagnostic information in ultrasound images. The resizing operation uses bicubic interpolation to minimize artifacts that could affect segmentation accuracy. Mask processing ensures binary segmentation masks are properly formatted, and normalization standardizes the input range for stable training.
-
-### Model Architecture Details
-
-**Convolutional Block Structure:**
-```
-Conv2D (3×3, padding=1) → BatchNorm → ReLU → Conv2D (3×3, padding=1) → BatchNorm → ReLU
-```
-
-**U-Net Encoder Path:**
-- Block 1: 64 filters, input → 128×128
-- Block 2: 128 filters, 128×128 → 64×64
-- Block 3: 256 filters, 64×64 → 32×32
-- Block 4: 512 filters, 32×32 → 16×16
-
-**Bottleneck:**
-- Block 5: 1024 filters, 16×16 → 16×16
-
-**U-Net Decoder Path:**
-- Up1: TransposeConv2D, 1024 → 512 filters, 16×16 → 32×32
-- Block 6: 512 filters (concatenated with encoder features)
-- Up2: TransposeConv2D, 512 → 256 filters, 32×32 → 64×64
-- Block 7: 256 filters (concatenated with encoder features)
-- Up3: TransposeConv2D, 256 → 128 filters, 64×64 → 128×128
-- Block 8: 128 filters (concatenated with encoder features)
-- Up4: TransposeConv2D, 128 → 64 filters, 128×128 → 256×256
-- Block 9: 64 filters (concatenated with encoder features)
-
-**Segmentation Head:**
-- Final Conv2D: 64 → 1 filter, 1×1 kernel
-- Sigmoid activation for binary segmentation
-
-**Classification Head:**
-- Global Average Pooling: 1024 features
-- FC1: 1024 → 512 neurons, ReLU, Dropout(0.5)
-- FC2: 512 → 256 neurons, ReLU, Dropout(0.3)
-- FC3: 256 → 3 neurons (no activation, logits)
-
-The U-Net architecture follows the classic design with symmetric encoder-decoder paths and skip connections. Each convolutional block consists of two 3×3 convolutions with batch normalization and ReLU activation, providing rich feature extraction at each scale. The skip connections preserve spatial information from the encoder, enabling precise localization in the decoder. The bottleneck layer processes the most abstract features before reconstruction. The segmentation head produces pixel-level predictions, while the classification head aggregates global features for image-level classification.
-
-### Training Strategy
-
-**Optimization:**
-- **Optimizer**: Adam (lr=0.001, weight_decay=1e-5)
-- **Learning Rate Schedule**: Cosine Annealing (T_max=50, eta_min=1e-6)
-- **Early Stopping**: Patience=3 epochs, monitored on validation loss
-
-**Regularization Techniques:**
-- Batch Normalization in all convolutional blocks
-- Dropout (0.5, 0.3) in classification head
-- Weight decay (L2 regularization)
-- Early stopping to prevent overfitting
-
-**Mixed Precision Training:**
-- Automatic mixed precision (AMP) for faster training
-- Gradient scaling to prevent underflow
-
-The training strategy employs several techniques to ensure stable and efficient learning. Adam optimizer with weight decay provides adaptive learning rates and regularization. Cosine annealing gradually reduces the learning rate, allowing fine-tuning in later epochs. Early stopping prevents overfitting by monitoring validation loss. Mixed precision training accelerates computation while maintaining accuracy.
-
-### Evaluation Metrics
-
-**Segmentation Metrics:**
-- **IoU (Intersection over Union)**: Measures overlap between predicted and ground truth masks
-- **Dice Coefficient**: Harmonic mean of precision and recall for segmentation
-- **Pixel Accuracy**: Percentage of correctly classified pixels
-
-**Classification Metrics:**
-- **Accuracy**: Overall correct predictions
-- **Precision**: True positives / (True positives + False positives)
-- **Recall**: True positives / (True positives + False negatives)
-- **F1 Score**: Harmonic mean of precision and recall
-- **Confusion Matrix**: Detailed class-wise performance
-
-The evaluation metrics provide comprehensive assessment of both segmentation and classification performance. IoU and Dice coefficient measure spatial accuracy of lesion segmentation, while pixel accuracy assesses overall image-level correctness. Classification metrics evaluate diagnostic accuracy across different lesion types, with the confusion matrix providing detailed insights into classification errors.
-
-## Implementation Details
-
-### Code Structure
-
-**`data_preparation.py`:**
-- Dataset loading and preprocessing
-- Duplicate detection using perceptual hashing
-- Train/validation/test splitting with stratification
-- Data integrity verification
-- Visualization generation
-
-**`multitask_unet.py`:**
-- Model architecture definition
-- Training loop with progress tracking
-- Evaluation and metrics calculation
-- Live demo functionality
-- Results visualization and saving
-
-### Hyperparameters
-
-| Parameter | Value | Description |
-|-----------|-------|-------------|
-| Image Size | 256×256 | Input resolution |
-| Batch Size | 16 | Training batch size |
-| Learning Rate | 0.001 | Initial learning rate |
-| Epochs | 50 | Maximum training epochs |
-| Patience | 3 | Early stopping patience |
-| Segmentation Weight | 0.85 | Loss weight for segmentation |
-| Classification Weight | 0.15 | Loss weight for classification |
-| Dropout (FC1) | 0.5 | Dropout in first FC layer |
-| Dropout (FC2) | 0.3 | Dropout in second FC layer |
-| Weight Decay | 1e-5 | L2 regularization strength |
-
-## Training Procedure
-
-### Data Preparation Phase
-1. Download and extract BUSI dataset
-2. Run preprocessing: `python data_preparation.py --dataset_path Dataset_BUSI_with_GT`
-3. Verify preprocessing: `python data_preparation.py --dataset_path Dataset_BUSI_with_GT --verify`
-
-### Model Training Phase
-1. Initialize model with Xavier/Kaiming weight initialization
-2. Set up data loaders with appropriate batch sizes
-3. Configure optimizer, scheduler, and loss functions
-4. Train for up to 50 epochs with early stopping
-5. Save best model based on validation loss
-6. Generate training progress plots
-
-### Evaluation Phase
-1. Load best model checkpoint
-2. Evaluate on held-out test set
-3. Calculate comprehensive metrics
-4. Generate confusion matrix and performance plots
-5. Save detailed results to files
-
-## Results Analysis
-
-### Segmentation Performance Analysis
-
-The multi-task U-Net model demonstrates moderate segmentation performance with an Intersection over Union (IoU) score of 0.5387 and a Dice coefficient of 0.6320. These metrics indicate that the model can identify approximately 54% of the true lesion boundaries correctly, which is a reasonable performance for medical image segmentation tasks where precise boundary detection is challenging due to the irregular shapes and varying contrast of breast lesions in ultrasound images.
-
-The high pixel accuracy of 0.9600 reveals an interesting characteristic of the model's performance: it excels at correctly identifying background pixels (non-lesion areas) but struggles with the precise delineation of lesion boundaries. This is a common phenomenon in medical imaging segmentation where the majority of pixels belong to the background class, making pixel accuracy a less informative metric compared to region-based metrics like IoU and Dice. The model's conservative approach to lesion detection prioritizes precision over recall, meaning it tends to under-segment lesions rather than including excessive background pixels within the predicted lesion masks.
-
-### Classification Performance Analysis
-
-The classification component of the multi-task model achieves an overall accuracy of 71.79%, successfully categorizing breast ultrasound images into normal, benign, and malignant classes. The model's performance shows strong discriminative ability, particularly for benign cases with an F1-score of 0.7708, indicating balanced precision and recall for this class. The perfect precision (1.0000) for normal cases suggests the model is highly confident when predicting normal tissue, though the low recall (0.3846) indicates that some normal cases are being misclassified as abnormal.
-
-This classification behavior reflects a clinically acceptable trade-off: in breast cancer screening, it is generally preferable to have false positives (normal cases flagged as abnormal) rather than false negatives (malignant cases missed). The model's conservative approach to normal classification ensures that potentially suspicious cases receive further clinical evaluation, which aligns with the sensitivity requirements of medical diagnostic systems.
-
-**Class-wise Performance Insights:**
-- **Normal Class**: The high precision (1.0000) demonstrates the model's ability to correctly identify truly normal tissue when it makes a normal prediction. However, the low recall suggests that some normal images exhibit features that the model associates with abnormalities, possibly due to imaging artifacts or subtle findings that require expert interpretation.
-- **Benign Class**: This class shows the best overall performance (F1=0.7708), likely benefiting from the largest training set size (437 images) and clearer distinguishing features compared to malignant lesions.
-- **Malignant Class**: With balanced precision (0.6667) and recall (0.6667), the model demonstrates reasonable performance for the most critical class in clinical decision-making, though there remains room for improvement in detecting all malignant cases.
-
-### Training Dynamics and Model Convergence
-
-The training process reveals important insights into the model's learning behavior and convergence patterns. The segmentation metrics show steady improvement throughout the training epochs, with both IoU and Dice coefficients gradually increasing as the model learns to better capture the complex spatial relationships within ultrasound images. This progressive improvement suggests that the U-Net architecture effectively learns hierarchical features from the encoder-decoder structure, with skip connections helping preserve spatial information during upsampling.
-
-The classification accuracy stabilizes after approximately 10 epochs, reaching a plateau that indicates the model has learned the discriminative features necessary for tissue classification. The use of early stopping at epoch 12, triggered by validation loss monitoring, prevents overfitting and ensures the model generalizes well to unseen data. The absence of significant overfitting is evidenced by the close alignment between training and validation performance curves, suggesting that the regularization techniques (dropout, batch normalization) and data augmentation strategies are effective.
-
-The multi-task learning approach appears beneficial, as both segmentation and classification tasks improve simultaneously. The shared encoder likely learns generic ultrasound image features that are useful for both tasks, while the task-specific decoders specialize in their respective objectives. This joint optimization may contribute to the model's overall robustness and clinical utility.
-
-## Limitations and Challenges
-
-### Dataset Limitations
-- **Class Imbalance**: Normal class underrepresented (133 vs 437 benign)
-- **Limited Sample Size**: Only 780 images from single institution
-- **No External Validation**: Tested only on BUSI dataset
-- **Annotation Quality**: Manual segmentation may have inter-observer variability
-
-### Technical Limitations
-- **Resolution Constraints**: 256×256 may lose fine details
-- **Single Modality**: Ultrasound only, no multimodal fusion
-- **Binary Segmentation**: Cannot distinguish lesion subtypes
-- **Computational Requirements**: Requires GPU for practical training times
-
-### Clinical Limitations
-- **Not FDA Approved**: Not validated for clinical use
-- **Operator Dependent**: Ultrasound quality varies with technician skill
-- **Population Bias**: Trained on specific demographic (Egyptian patients)
-- **No Temporal Analysis**: Cannot track lesion changes over time
-
-## Future Improvements
-
-Potential enhancements include:
-- Integration with larger datasets
-- Cross-validation for robust evaluation
-- Attention mechanisms in U-Net architecture
-- Ensemble methods for improved accuracy
-- Real-time processing optimization
-- Clinical validation studies
+- Al-Dhabyani W, Gomaa M, Khaled H, Fahmy A. *Dataset of breast ultrasound images.* Data in Brief 28:104863 (2020).
+- Pawłowska A et al. *Letter to the Editor. Re: "Dataset of breast ultrasound images by W. Al-Dhabyani, M. Gomaa, H. Khaled & A. Fahmy".* Data in Brief 48:109247 (2023).
+- Gómez-Flores W, Gregorio-Calas MJ, Pereira WCA. *BUS-BRA: A breast ultrasound dataset for assessing computer-aided diagnosis systems.* Medical Physics 51:3110-3123 (2024).
+- Ronneberger O, Fischer P, Brox T. *U-Net: Convolutional Networks for Biomedical Image Segmentation.* MICCAI (2015).

@@ -1,0 +1,5 @@
+# Versions for the tests on GitHub. Add a package of the app to requirements.txt, not here
+-r requirements.txt
+gradio==6.33.0
+spaces==0.53.0
+pytest==9.2.0
