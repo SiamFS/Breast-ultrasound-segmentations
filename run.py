@@ -58,7 +58,7 @@ def find_step(choice):
 
 def show_menu():
     """Print all steps"""
-    print("\nBREAST ULTRASOUND SEGMENTATION\n")
+    print("\nBREAST TUMOR DETECTION\n")
     for number, (name, text, _) in enumerate(STEPS, start=1):
         print(f"  {number}  {name:<9}{text}")
     print("  0  exit\n")

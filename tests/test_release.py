@@ -44,7 +44,7 @@ def test_clear_sample_scans_get_a_class(predictor):
 
 def test_an_image_that_is_not_a_scan_is_refused(predictor):
     noise = np.random.default_rng(0).integers(0, 255, (300, 300, 3), np.uint8)
-    with pytest.raises(ValueError, match="does not look like a breast ultrasound"):
+    with pytest.raises(ValueError, match="does not look like the ultrasound images"):
         predictor.predict(noise)
 
 

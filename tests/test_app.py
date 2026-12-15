@@ -40,7 +40,7 @@ def test_a_clear_result_shows_outline_class_and_all_probabilities(demo):
     _force(2, True)
     overlay, text = app.analyze(str(demo / "scan.png"))
     assert overlay.shape == (90, 140, 3)
-    assert "Looks suspicious (malignant)" in text and "Lesion area" in text and "biopsy" in text
+    assert "Looks suspicious (malignant)" in text and "Tumor area" in text and "biopsy" in text
     assert all(name in text for name in ["Normal", "Harmless (benign)", "Suspicious (malignant)", "over 99%"])
 
 
@@ -64,7 +64,7 @@ def test_an_unknown_image_shows_nothing_from_the_model(demo):
     assert "No result" in text and "Mammograms" in text
 
 
-@pytest.mark.parametrize("name, expected", [(None, "Add a scan"), ("bad.png", "bad.png")])
+@pytest.mark.parametrize("name, expected", [(None, "Add an ultrasound image"), ("bad.png", "bad.png")])
 def test_missing_and_bad_files_are_explained(demo, name, expected):
     (demo / "bad.png").write_bytes(b"nope")
     overlay, text = app.analyze(str(demo / name) if name else None)
@@ -161,7 +161,7 @@ def test_test_results_come_from_the_evaluation_file(tmp_path):
 
 def test_app_builds_and_carries_the_medical_notice():
     page = str(app.create_app().get_config_file())
-    assert "not a medical device" in page and "armpit" in page and "Mammograms (breast X-rays), CT and MRI do not work" in page
+    assert "not a medical device" in page and "armpit" in page and "Mammograms (X-rays), CT and MRI do not work" in page
 
 
 def test_uploaded_images_are_deleted_and_never_saved_in_the_history():

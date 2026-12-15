@@ -24,13 +24,13 @@ DELETE_IMAGES = (600, 3600)  # Every 10 minutes, delete images older than 1 hour
 # ------------------- TEXT -------------------
 
 HEADER = """<header>
-<h1>Breast ultrasound demo</h1>
-<p>Upload a breast ultrasound. The model outlines a lesion (an unusual area) and estimates if it looks harmless or suspicious.</p>
-<p class="notice"><strong>This is a research demo, not a medical device.</strong> It can miss a dangerous lesion.
+<h1>Breast Tumor Detection in Ultrasound Images</h1>
+<p>Upload an ultrasound image to detect a tumor. The model marks the tumor and classifies it as benign (harmless) or malignant (suspicious).</p>
+<p class="notice"><strong>This is a research demo, not a medical device.</strong> It can miss a malignant tumor.
 Do not use it for diagnosis, and do not upload images that identify a patient.</p>
 </header>"""
 
-HELP = """**What to upload:** one upright breast ultrasound image as PNG or JPG, not a photo of a screen.
+HELP = """**What to upload:** one upright ultrasound image as PNG or JPG, not a photo of a screen.
 
 **Please check it yourself:** other pictures are usually refused, but ultrasound of the armpit or another organ
 can look similar and may still get a wrong result. Scans from other machines are often refused,
@@ -44,8 +44,8 @@ CLASS_NAMES = {
 }
 
 ADVICE = {
-    'normal': 'The model sees no sign of a lesion. It can miss one, so this is not a diagnosis.',
-    'benign': 'The model sees no signs of a dangerous lesion. It can be wrong, so this is not a diagnosis.',
+    'normal': 'The model found no tumor. It can miss one, so this is not a diagnosis.',
+    'benign': 'The model sees no signs of a malignant tumor. It can be wrong, so this is not a diagnosis.',
     'malignant': 'This is not proof of cancer. A doctor should check it, and only a biopsy can tell.'
 }
 
@@ -56,7 +56,7 @@ def make_message(title, text, style='none'):
     return f'<div class="result {style}" role="status"><h2>{escape(title)}</h2><p>{escape(text)}</p></div>'
 
 
-EMPTY = make_message('Your result appears here', 'Add a breast ultrasound and press Analyze.')
+EMPTY = make_message('Your result appears here', 'Add an ultrasound image and press Analyze.')
 
 
 def percent(prob):
@@ -71,9 +71,9 @@ def percent(prob):
 def make_result(result):
     """Create the result text for one prediction"""
     if result['mask'].any():
-        details = f"Lesion area: {result['mask_coverage']:.1f}% of the image"
+        details = f"Tumor area: {result['mask_coverage']:.1f}% of the image"
     else:
-        details = "No lesion outlined"
+        details = "No tumor marked"
     details = f'<p class="details">{details}</p>'
 
     for warning in result['warnings']:
@@ -107,7 +107,7 @@ def get_test_results(path='results/test/metrics.json'):
 
     return (f"**How good is the model?** On {saved['images']} test images it gave the right class for "
             f"{100 * metrics['accuracy']:.0f}% and found {malignant[2]} of {sum(malignant)} suspicious (malignant) scans. "
-            f"Its outlines matched the expert outlines with a score of {metrics['lesion_dice']:.2f} (Dice), where 1 is perfect.")
+            f"The marked tumor areas matched the expert outlines with a score of {metrics['lesion_dice']:.2f} (Dice), where 1 is perfect.")
 
 # ------------------- PREDICTION -------------------
 
@@ -130,7 +130,7 @@ def analyze(image_path):
         There is no image if the upload can not be used.
     """
     if not image_path:
-        return None, make_message('No result', 'Add a scan first.')
+        return None, make_message('No result', 'Add an ultrasound image first.')
 
     try:
         result = get_predictor(MODEL_PATH).predict(read_image(image_path))
@@ -196,27 +196,27 @@ THEME = gr.themes.Base(
 
 def create_app():
     """Create the Gradio page"""
-    with gr.Blocks(title='Breast ultrasound demo', delete_cache=DELETE_IMAGES) as app:
+    with gr.Blocks(title='Breast Tumor Detection in Ultrasound Images', delete_cache=DELETE_IMAGES) as app:
         gr.HTML(HEADER, elem_classes='flat')
 
         # Scan and result next to each other, same size
         with gr.Row(equal_height=True):
             # image_mode=None uses the original file, a converted copy would never be deleted
-            image_input = gr.Image(type='filepath', image_mode=None, label='Your scan', height=IMAGE_HEIGHT, elem_id='scan',
+            image_input = gr.Image(type='filepath', image_mode=None, label='Ultrasound image', height=IMAGE_HEIGHT, elem_id='scan',
                                    elem_classes='viewer', sources=['upload'],
-                                   placeholder='Drop a breast ultrasound here, click to upload or paste it with Ctrl+V')
-            image_output = gr.Image(label='Predicted lesion', height=IMAGE_HEIGHT, elem_classes='viewer',
+                                   placeholder='Drop an ultrasound image here, click to upload or paste it with Ctrl+V')
+            image_output = gr.Image(label='Detected tumor', height=IMAGE_HEIGHT, elem_classes='viewer',
                                     buttons=['download', 'fullscreen'], interactive=False)
 
         with gr.Row():
             with gr.Column():
                 button = gr.Button('Analyze', variant='primary', size='lg')
-                gr.HTML('<p class="note">Only breast ultrasound. Mammograms (breast X-rays), CT and MRI do not work.</p>', elem_classes='flat')
+                gr.HTML('<p class="note">Only ultrasound images. Mammograms (X-rays), CT and MRI do not work.</p>', elem_classes='flat')
                 link_input = gr.Textbox(label='Or paste an image link', placeholder='https://...', max_lines=1,
                                         submit_btn='Load', elem_id='link')
                 if os.path.isdir('test_images'):
                     examples = [os.path.join('test_images', name) for name in sorted(os.listdir('test_images'))]
-                    gr.Examples(examples, image_input, label='Or try a sample, a breast ultrasound looks like these')
+                    gr.Examples(examples, image_input, label='Or try a sample image')
 
             with gr.Column():
                 result_output = gr.HTML(EMPTY, elem_classes='flat')

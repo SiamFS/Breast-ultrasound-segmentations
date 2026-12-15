@@ -9,11 +9,11 @@ tags:
   - multi-task
 ---
 
-# Breast Ultrasound Segmentation
+# Breast Tumor Detection in Ultrasound Images
 
-A multi-task U-Net (31.7 million parameters) for grayscale breast ultrasound images of 256×256 pixels. It outlines the lesion and classifies the image as normal, benign or malignant.
+A multi-task U-Net (31.7 million parameters) for grayscale breast ultrasound images of 256×256 pixels. It marks the tumor (lesion) and classifies the image as normal, benign or malignant.
 
-**This is a research model, not a medical device.** It can miss a malignant lesion and must not be used for diagnosis.
+**This is a research model, not a medical device.** It can miss a malignant tumor and must not be used for diagnosis.
 
 ## Results
 
@@ -41,7 +41,7 @@ The model is downloaded automatically.
 
 ## Limitations
 
-- Trained on one small dataset with 467 images. On scans from other ultrasound machines (BUS-BRA dataset) it still finds lesions (Dice 0.73), but separates benign and malignant much worse (AUC 0.70).
+- Trained on one small dataset with 467 images. On scans from other ultrasound machines (BUS-BRA dataset) it still finds tumors (Dice 0.73), but separates benign and malignant much worse (AUC 0.70).
 - It only works for breast ultrasound, not for mammograms, CT or MRI.
 
 Code, training and all results: [GitHub](https://github.com/SiamFS/Breast-ultrasound-segmentations)

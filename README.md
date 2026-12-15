@@ -1,4 +1,4 @@
-# Breast Ultrasound Segmentation and Classification
+# Breast Tumor Detection in Ultrasound Images
 
 [![Live demo](https://img.shields.io/badge/Live_demo-Hugging_Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/spaces/SiamFS/breast-ultrasound-segmentation)
 [![Model](https://img.shields.io/badge/Model-Hugging_Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/SiamFS/breast-ultrasound-segmentation)
@@ -7,13 +7,16 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.6+-EE4C2C?logo=pytorch&logoColor=white)
 ![Dataset](https://img.shields.io/badge/Dataset-BUSI-14679a)
 
-A multi-task U-Net in PyTorch. From one breast ultrasound image it **outlines the lesion** and **classifies the image** as normal, benign or malignant.
+This project detects breast tumors in ultrasound images with a multi-task U-Net in PyTorch. One model does two tasks:
+
+- **Segmentation:** marks the exact area of the tumor
+- **Classification:** classifies the image as normal, benign (harmless) or malignant (suspicious)
 
 **[Try the live demo](https://huggingface.co/spaces/SiamFS/breast-ultrasound-segmentation)** with the sample scans, no installation needed.
 
-[![Gradio demo with a scan, the outlined lesion and the class](assets/demo.png)](https://huggingface.co/spaces/SiamFS/breast-ultrasound-segmentation)
+[![Gradio demo with a scan, the marked tumor and the class](assets/demo.png)](https://huggingface.co/spaces/SiamFS/breast-ultrasound-segmentation)
 
-> **Research project, not a medical device.** The model was trained on one small public dataset and can miss a malignant lesion. Only a doctor and a biopsy can diagnose cancer.
+> **Research project, not a medical device.** The model was trained on one small public dataset and can miss a malignant tumor. Only a doctor and a biopsy can diagnose cancer.
 
 **Highlights**
 
@@ -25,6 +28,8 @@ A multi-task U-Net in PyTorch. From one breast ultrasound image it **outlines th
 [Results](#results) | [Quick start](#quick-start) | [Model](#model) | [Data](#data) | [Unknown images](#unknown-images) | [Automatic tests](#automatic-tests-and-updates) | [Limitations](#limitations) | [Project structure](#project-structure)
 
 ## Results
+
+A *lesion* is the medical word for the tumor area that the model marks.
 
 | Metric | Test set | 95% CI | 5-fold cross-validation |
 |---|---|---|---|
@@ -179,7 +184,7 @@ The model is weaker on armpit images, so scores on all 780 images would be lower
 A classifier always gives one of its classes, also for a photo of a cat. So the demo and `predict.py` check every image first:
 
 1. Broken, blank and very small images are refused. White borders around a scan are removed.
-2. The image is compared with the training scans, using the middle layers of the U-Net. If it looks a bit different, only the outline is shown. If it looks very different, there is no result.
+2. The image is compared with the training scans, using the middle layers of the U-Net. If it looks a bit different, only the marked area is shown. If it looks very different, there is no result.
 3. If the model is not sure, or the class and the mask disagree, the result is "uncertain".
 
 | Tested images | Refused | Uncertain | Got a class |
@@ -201,9 +206,9 @@ A new model is uploaded with `python huggingface/upload_model.py v2`. The demo u
 
 ## Limitations
 
-- **Other ultrasound machines:** on 1,875 scans from the BUS-BRA dataset (Brazil), the model still found the lesions (Dice 0.73), but was much worse at separating benign and malignant (AUC 0.70). The demo refuses about 41% of these scans.
+- **Other ultrasound machines:** on 1,875 scans from the BUS-BRA dataset (Brazil), the model still found the tumors (Dice 0.73), but was much worse at separating benign and malignant (AUC 0.70). The demo refuses about 41% of these scans.
 - **Small dataset:** the model fits the training images better than new ones. In cross-validation the accuracy was 0.97 on training images and 0.85 on validation images.
-- **Normal images:** a lesion was outlined on 13 of the 18 normal test images, so a small outline alone does not mean there is a lesion.
+- **Normal images:** a tumor was marked on 13 of the 18 normal test images, so a small marked area alone does not mean there is a tumor.
 - **No patient IDs in BUSI:** copies of a scan are kept together, but different scans of one patient can still be in different splits.
 - **Image size and shape** alone already say something about the class in BUSI. The model may use this instead of the tissue.
 - **Masks:** some ground truth masks are incomplete or do not agree between copies of the same scan.

@@ -15,7 +15,7 @@ MIN_CONTRAST = 5
 OUTLINE_ONLY = 1.08  # Up to 8% over the distance limit, show the outline but no class
 WHITE_BORDER = 235  # Rows and columns brighter than this at the edge are a border
 
-NOT_A_SCAN = ("This does not look like a breast ultrasound that the model knows. "
+NOT_A_SCAN = ("This does not look like the ultrasound images that the model knows. "
               "Mammograms and other X-rays, CT, MRI, photos and other organs do not work. "
               "A rotated scan or a scan from a different machine can also be refused.")
 
@@ -170,13 +170,13 @@ class Predictor:
         if is_color_photo(image):
             warnings.append("The image has colors. Use the original ultrasound image, not a photo of a screen.")
         if is_different:
-            warnings.append("This scan looks a bit different from the training scans, so only the outline is shown.")
+            warnings.append("This scan looks a bit different from the training scans, so only the marked area is shown, without a class.")
         if max(probs) < self.scan_check['min_confidence']:
             warnings.append("The model is not sure about the class.")
         if class_name == 'normal' and mask.any():
-            warnings.append("The results disagree: class is normal, but a lesion was found.")
+            warnings.append("The results disagree: class is normal, but a tumor was marked.")
         if class_name != 'normal' and not mask.any():
-            warnings.append(f"The results disagree: class is {class_name}, but no lesion was found.")
+            warnings.append(f"The results disagree: class is {class_name}, but no tumor was marked.")
 
         # Do not trust the class of a different scan, or if the model is not sure or the two results disagree
         uncertain = (is_different or max(probs) < self.scan_check['min_confidence']

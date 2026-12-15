@@ -144,7 +144,7 @@ def test_a_slightly_different_scan_gets_only_the_outline(checkpoint):
     p.scan_check["limit"] = distance / 1.04
     result = p.predict(GRAY)
     assert result["uncertain"] and result["mask"].any()
-    assert "only the outline" in " ".join(result["warnings"])
+    assert "only the marked area" in " ".join(result["warnings"])
     p.scan_check["limit"] = distance / 1.2
     with pytest.raises(ValueError, match="does not look like"):
         p.predict(GRAY)

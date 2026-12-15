@@ -54,7 +54,8 @@ body, .gradio-container {
 
 .flat header p {
     margin: 0;
-    max-width: 75ch;
+    max-width: 80ch;
+    text-wrap: balance;
     font-size: 1.05rem;
     line-height: 1.5;
     color: var(--soft-ink);
